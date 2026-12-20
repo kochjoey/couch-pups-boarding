@@ -1,0 +1,8 @@
+<div class="update-options" role="radiogroup" aria-labelledby="update-title" aria-describedby="update-help">
+  <h2 id="update-title">{{ updates_form.daily_updates.label }}</h2>
+  <p id="update-help">Choose where your team tracks updates sent to dog owners.</p>
+  {{ updates_form.daily_updates.errors }}
+  {% for option in updates_form.daily_updates %}
+    <label>{{ option.tag }}{{ option.choice_label }}</label>
+  {% endfor %}
+</div>

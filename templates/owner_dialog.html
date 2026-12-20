@@ -1,0 +1,15 @@
+<dialog id="owner-dialog" aria-labelledby="owner-title">
+  <form method="post" action="/dog/owners/new/" class="editor">
+    {% csrf_token %}
+    <div class="section">
+      <h2 id="owner-title">New owner</h2>
+      <button type="button" class="plain" data-close aria-label="Close">{% include "icon.html" with i="x" %}</button>
+    </div>
+    <p id="owner-error" class="error" role="alert" hidden></p>
+    {% include "profile_fields.html" %}
+    <div class="actions">
+      <button type="submit">Save owner</button>
+      <button type="button" class="alt" data-close>Cancel</button>
+    </div>
+  </form>
+</dialog>

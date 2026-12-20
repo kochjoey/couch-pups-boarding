@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load cash %}
+{% block subtitle %}<p>Booking #{{ s.pk }} · {{ s.status }} · {% if s.service == "Daycare" %}Daycare{% else %}{{ s.nights }} night{{ s.nights|pluralize }}{% endif %}</p>{% endblock %}
+{% block actions %}{% if user.is_superuser %}<a class="btn alt" href="/stay/{{ s.pk }}/invoice/">Invoice</a>{% endif %}
+{% if request.can_manage and s.status != "Cancelled" %}<a class="btn alt" href="/stay/{{ s.pk }}/edit/">Edit booking</a>{% endif %}
+{% if s.status == "Booked" %}<form method="post" action="/stay/{{ s.pk }}/state/Checked-in/">{% csrf_token %}<button>Check in</button></form>{% elif s.status == "Checked in" %}<form class="tools checkout" method="post" action="/stay/{{ s.pk }}/state/Completed/">{% csrf_token %}{{ checkout.pickup.label_tag }}{{ checkout.pickup }}{% if user.is_superuser %}<input type="hidden" name="checkout" value="review">{% endif %}<button>Check out</button></form>{% endif %}
+{% endblock %}
+{% block content %}{% include "warnings.html" %}
+<div{% if request.can_manage %} class="split"{% endif %}>
+<section class="panel list"><h2>{{ s.start|date:"M j, Y" }} – {{ s.end|date:"M j, Y" }}</h2><p>Drop-off at {{ s.arrival|time:"g:i A" }} · Scheduled pickup {{ s.departure|time:"g:i A" }}{% if s.actual %}<br>Actual pickup {{ s.actual|time:"g:i A" }}{% endif %}</p>
+{% for d in s.dogs.all %}<a href="/dog/{{ d.id }}/" class="row">{% include "avatar.html" with dog=d %}<div class="grow">{{ d.name }}<span>{{ d.owner.name }} · {{ d.owner.phone }}</span></div>View profile →</a>{% endfor %}
+<p>{{ s.notes|linebreaksbr }}</p>
+{% if request.can_manage and s.status != "Cancelled" %}{% if s.credit_applied %}<p>Undoing checkout restores the owner credit. Payments stay recorded.</p>{% endif %}{% if user.is_superuser or not s.credit_applied %}<form class="confirm" action="/stay/{{ s.id }}/state/{% if s.status == 'Booked' %}Cancelled{% elif s.status == 'Checked in' %}Booked{% else %}Checked-in{% endif %}/" method="post">{% csrf_token %}<button class="plain warn">{% if s.status == 'Booked' %}Cancel booking{% elif s.status == 'Checked in' %}Undo check-in{% else %}Undo check-out{% endif %}</button></form>{% endif %}{% endif %}</section>
+{% if request.can_manage %}<section class="panel bill"><h2>Booking total</h2>
+{% include "quote.html" %}<div class="line">Booking payments, less refunds<b>${{ s.paid }}</b></div>
+{% if s.credit_applied %}<div class="line">Owner credit applied<b>−${{ s.credit_applied|floatformat:"2g" }}</b></div>{% endif %}
+<div class="line balance">{% if s.balance < 0 %}Refund due{% else %}Balance{% endif %}<b>{{ s.balance|usd:"absolute" }}</b></div>
+{% if s.status != "Cancelled" %}
+{% if s.deposit_received %}<p>Deposit received · {{ s.deposit_received|usd }}</p>
+{% elif s.due %}<p>Deposit {{ s.due|usd }} · {% if s.deposit_left %}{{ s.deposit_left|usd }} due{% else %}Covered{% endif %}</p>{% endif %}
+{% endif %}
+{% if user.is_superuser %}<div class="line">Tip<b>{% if s.tips %}${{ s.tips|floatformat:2 }}{% else %}No tip recorded{% endif %}</b></div>{% endif %}
+</section>{% endif %}</div>
+{% if user.is_superuser %}<div class="section outer"><h2>Transactions</h2><a class="btn" href="/stay/{{ s.pk }}/payment/">Record payment, tip or refund</a></div>
+{% include "entries.html" with rows=s.entries.all %}{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% if inbox.confirmations %}<h3>Awaiting confirmation · Earlier dates</h3>
+{% for item in inbox.confirmations %}
+<div class="schedule-row carryover" data-key="{{ item.key }}" data-state="{{ item.state }}">
+  <a class="event grow" data-event="booking" aria-haspopup="dialog" href="/stay/{{ item.stay.pk }}/">
+    <time datetime="{{ item.day|date:'Y-m-d' }}">{{ item.day|date:"M j" }}</time>
+    {% include "avatar.html" with dog=item.stay.dogs.all.0 %}
+    <div class="grow"><strong>{{ item.stay.names }}</strong><span>{{ item.stay.dogs.all.0.owner.name }}</span></div>
+    <b class="tag">{{ item.title }}</b>
+  </a>
+  <button type="button" class="plain" data-action="clear" aria-label="Delete {{ item.kind }} reminder for {{ item.stay.names }}" title="Delete notification">{% include "icon.html" with i="x" %}</button>
+</div>
+{% endfor %}{% endif %}

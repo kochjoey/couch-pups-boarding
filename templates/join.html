@@ -1,0 +1,12 @@
+{% extends "public.html" %}
+{% block box %}
+{% if form %}
+<form class="panel editor" method="post">{% csrf_token %}
+<h1>Join the team</h1>
+<p>Set a password for <strong>{{ employee.username }}</strong>, then sign in with that username. You can enable two-factor authentication from your account.</p>
+{{ form.as_p }}<button>Set password</button>
+</form>
+{% else %}
+<section class="panel"><h1>Invitation unavailable</h1><p>Ask your administrator for a fresh link or <a href="/login/">sign in</a> if you already set a password.</p></section>
+{% endif %}
+{% endblock %}

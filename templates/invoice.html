@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block appearance %}{% endblock %}
+{% block shell %}
+<div class="public invoice"><div class="section no-print"><a href="/stay/{{ s.pk }}/">← Booking</a><button id="print">Print or save PDF</button></div>
+<article class="panel bill">
+<div class="section"><div class="brand"><img src="/couch-pups.svg?v=0231" alt="">{{ request.biz.name }}</div><h1>Invoice</h1></div>
+<div class="line"><div><span>Bill to</span><h2>{{ owner.name }}</h2>{{ owner.email }}</div><div><strong>INV-{{ s.pk|stringformat:"06d" }}</strong><span>Issued {{ today }}</span>{{ s.status }}</div></div>
+<h2 class="outer">{{ s.names }}</h2>
+<p>{{ s.start }}{% if s.service == "Boarding" %} – {{ s.end }} · {{ s.nights }} night{{ s.nights|pluralize }}{% else %} · Daycare{% endif %}</p>
+{% include "quote.html" %}
+{% if s.status == "Cancelled" %}<div class="line">Cancellation adjustment<b>−${{ s.total }}</b></div>{% endif %}
+<h3>Payment history</h3>
+{% for e in s.entries.all %}{% if e.amount %}<div class="line">{{ e.day }} · {{ e.kind }} · {{ e.method }}<b>{% if e.kind == "Refund" %}−{% endif %}${{ e.amount|floatformat:"2g" }}</b></div>{% endif %}
+{% if e.tip %}<div class="line">{{ e.day }} · Tip{% if e.kind == "Refund" %} refund{% endif %} · {{ e.method }}<b>{% if e.kind == "Refund" %}−{% endif %}${{ e.tip|floatformat:"2g" }}</b></div>{% endif %}
+{% empty %}{% if not s.credit_applied %}<p>No payments recorded.</p>{% endif %}{% endfor %}
+{% if s.tips %}<div class="line">Net received including tips<b>${{ s.received|floatformat:"2g" }}</b></div>{% endif %}
+{% if s.credit_applied %}<div class="line">Owner credit applied<b>−${{ s.credit_applied|floatformat:"2g" }}</b></div>{% endif %}
+<div class="line balance">{% if credit > 0 %}Refund due<b>${{ credit|floatformat:2 }}</b>{% else %}Balance due<b>${{ s.balance|floatformat:2 }}</b>{% endif %}</div>
+{% if s.deposit_left %}<p>Includes remaining deposit of ${{ s.deposit_left }}.</p>{% endif %}</article></div>
+{% endblock %}

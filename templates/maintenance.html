@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block actions %}<a href="/settings/">← Settings</a>{% endblock %}
+{% block content %}
+{% if not managed %}<p class="notice">Start the app with serve.py to enable automated backups and installation.</p>{% endif %}
+{% if pending %}<p class="notice">Maintenance in progress. <a href="/maintenance/">Refresh status</a></p>{% elif status %}<p class="notice">{{ status.message }} · {{ status.time }} UTC</p>{% endif %}
+<div class="split equal">
+<section class="panel"><div class="section"><h2>Local backups</h2>
+{% if managed and not pending %}<form method="post">{% csrf_token %}<button name="action" value="backup">Back up now</button></form>{% endif %}</div>
+<p>Daily after 3 AM {{ request.biz.zone }} · 14 daily snapshots. Manual and pre-update backups are kept separately. Copy backups off this device for disaster recovery.</p>
+{% for name,created,size in backups %}<div class="row"><div class="grow">{{ created }}<span>{{ name }}</span></div>{{ size|filesizeformat }}</div>{% empty %}<p>No local backups yet.</p>{% endfor %}</section>
+<div><section class="panel"><div class="section"><h2>Couch Pups Boarding</h2><b class="tag in">{{ installed }}</b></div>
+{% if repo %}<p>Only signed version tags from the configured public repository can be installed.</p>
+<form method="post">{% csrf_token %}<button class="alt" name="action" value="check">Check GitHub</button></form>
+{% if not signed %}<p>Installation disabled until a trusted release signer is configured on the server.</p>{% endif %}
+{% if available %}<h3 class="outer"><a href="{{ repo }}/releases/tag/{{ available }}" rel="noreferrer">Review {{ available }} ↗</a></h3>
+{% if managed and signed and not pending %}<form class="editor confirm" method="post">{% csrf_token %}<input type="hidden" name="tag" value="{{ available }}">{% include 'verify.html' %}<button name="action" value="install">Back up and install {{ available }}</button></form>{% endif %}{% endif %}
+{% else %}<p>Set BOARD_REPOSITORY on the server to check GitHub for releases.</p>{% endif %}</section>
+{% if previous and managed and not pending %}<section class="panel outer"><h2>Roll back to {{ previous }}</h2><p>Restores the previous app and its database. Later changes will be absent from the restored database. A new safety backup is kept first.</p><form class="editor confirm" method="post">{% csrf_token %}{% include "verify.html" %}<label><input name="restore" value="yes" type="checkbox" required>Restore the earlier database and sign everyone out</label><button name="action" value="rollback">Restore {{ previous }}</button></form></section>{% endif %}</div></div>{% endblock %}

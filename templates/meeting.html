@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block actions %}{% if request.can_manage %}<a class="btn" href="/meet/{{ meeting.pk }}/edit/">Edit</a>{% endif %}{% include "meet_action.html" %}{% endblock %}
+{% block content %}
+<section class="panel meeting-record">
+  <div class="section wrap">
+    <h2>{{ meeting.day }} at {{ meeting.time|time:"g:i A" }}</h2>
+    <b class="tag meet">{{ meeting.completed|yesno:"Completed,Scheduled" }}</b>
+  </div>
+  <div class="row wrap">
+    {% include "avatar.html" with dog=meeting.dog %}
+    <div class="grow"><a href="/dog/{{ meeting.dog.pk }}/">{{ meeting.dog.name }}</a><span>{{ meeting.dog.breed }}</span></div>
+    <div><a href="/owner/{{ meeting.dog.owner.pk }}/">{{ meeting.dog.owner.name }}</a><span><a href="tel:{{ meeting.dog.owner.phone }}">{{ meeting.dog.owner.phone }}</a></span></div>
+  </div>
+  {% if meeting.start or meeting.end %}<h3>Requested stay</h3><p>{{ meeting.start|default:"TBD" }} – {{ meeting.end|default:"TBD" }}</p>{% endif %}
+  <h3>Notes</h3><p>{{ meeting.notes|default:"No notes recorded."|linebreaksbr }}</p>
+</section>
+{% endblock %}

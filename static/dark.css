@@ -1,0 +1,69 @@
+/* Loaded for signed-in screens only. Shared semantic colors also reach dialogs. */
+:root{
+  color-scheme:dark;
+  --cash-in:#76b5ff;--cash-out:#ffbd6e;
+  --ink:#f0f5ff;--muted:#b1c3dd;--accent:#91c5ff;--line:#2c4161;
+  --paper:#0c1525;--surface:#142238;--raised:#1d304e;--accent-soft:#203d65;
+  --action:#275fbb;--action-hover:#306bcb;--amber:#ffca87;--alert:#ffaba1;
+  --amber-bg:#442f1c;--purple-bg:#372f4c;--purple:#d8c5ff;
+}
+a:hover{color:#cbe5ff}
+button:hover,.btn:hover{background:var(--action-hover)}
+.alt{background:var(--raised);border-color:#405b80}
+.alt:hover,.event:hover,.chosen-dog button:hover{background:var(--accent-soft)}
+.plain,.plain:hover{background:transparent}
+aside,.mobile,.panel,.card,.stats>div,dialog,.picker,.add-event>div,
+.dog-lookup [role=listbox],.upcoming-pages a,
+[data-day-list] button,[data-day-list] span,.code-row code,
+[data-record-view] form.editor>.actions:last-child{background:var(--surface)}
+:is(#owner-dialog,.modal)::backdrop{background:#030918b8}
+nav small{color:#99b0d0}
+nav a,.switcher a,.metrics h3{color:#c9d8ed}
+nav a[aria-current]{color:var(--accent)}
+.row,.schedule-row,td{border-color:var(--line)}
+th,.setup-help,.tabs a,.tag{background:var(--raised);color:var(--muted)}
+em,.notice,.apply-credit,.forecast-total{background:var(--accent-soft);color:#c1dfff;border-color:#365884}
+.tabs a.on,.tabs a:hover,.upcoming-pages a[aria-current],.picker button[aria-pressed],
+.cash-options button[aria-pressed=true],#appearance button[aria-pressed=true]{background:var(--action);color:white}
+input,select,textarea{background:#0d1a30;border-color:#496386}
+input::placeholder,textarea::placeholder{color:#95adcc;opacity:1}
+.picker button:disabled{color:#8095b3}
+.guide progress{background:var(--raised)}
+.warn,.editor .errorlist,.error,.fee-remove,.record-error:not(:empty){color:var(--alert)}
+.notice.warn,.notice.error{background:#432825;color:var(--alert)}
+.editor .hours-warning,.hours-warning,.ledger-amount.negative{color:var(--amber)}
+.hours-warning:not(:empty),.load.warn,.money-icon.amber,#booking-vaccines:not(:empty){
+  background:var(--amber-bg);color:var(--amber)
+}
+/* Keep the same color cues for care, services and calendar events. */
+.avatar,.shadea{background:#52402a}
+.shadeb,.tone5{background:#224574}
+.tone3,.tone8{background:#413867}
+.tone4,.tone7{background:#623e43}
+.tone6,.tone9{background:#224d64}
+.pic b{color:#f2f7ffed}
+.care-flags i{border-color:var(--surface);background:var(--amber-bg);color:var(--amber)}
+.care-flags .med-flag,.meet{background:var(--purple-bg);color:var(--purple)}
+.in,.Checked,.cal-bar.boarding,.calendar-key .boarding{background:#12443f;color:#86efda}
+.out{background:var(--amber-bg);color:var(--amber)}
+.daycare,.Booked{background:#203e6b;color:#b6d9ff}
+.cal-bar.checked-in,.calendar-key .checked-in{background:#136966;color:white}
+.cal-bar.checked-out,.calendar-key .checked-out{background:#2f415c;color:#d1def0}
+.cal-bar.meet.finished{background:#342f41;color:#c8bedc}
+.cal-bar .departure{color:#ffda96}
+.week-dates .today{background:#393223}
+.week-dates .muted{background:var(--paper)}
+.care-item:hover{background:#ffffff12}
+.care-status{color:#86efda}
+.care-status.skipped{color:var(--amber)}
+
+/* Financial summaries, ledger and charts. */
+.cash-period,.cash-overview .chart-types,.switcher,.forecast-bar,.rank-row svg{background:var(--paper)}
+.switcher a:hover,.period-nav .period-select:hover,.forecast-month summary:hover,
+.forecast-visit:hover,.visit-option:has(:checked),.bar-pair:hover,.bar-pair[aria-pressed=true]{background:var(--accent-soft)}
+.switcher a[aria-current],.cash-period a[aria-current],.chart-types button[aria-pressed=true]{background:#28436a}
+.highlight h3,.highlight p{color:#daeaff}
+.money-icon{background:var(--accent-soft)}
+.money-icon.amber{background:var(--amber-bg)}
+.gridlines i{border-color:#354e70}
+.line-mode .bar-pair circle{stroke:var(--surface)}

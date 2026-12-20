@@ -1,0 +1,41 @@
+{% load cash %}
+<section class="panel owner-credit" id="credit">
+  <div class="section">
+    <div>
+      <h2>Owner credit</h2>
+      <p>Use at checkout for any dog on this account.</p>
+    </div>
+    <strong class="credit-available">{{ owner.available_credit|usd }}</strong>
+  </div>
+  <details class="adjust-credit" {% if credit_form.errors %}open{% endif %}>
+    <summary class="btn">{% include "icon.html" with i="plus" %}{% if owner.available_credit %}Add or adjust credit{% else %}Add credit{% endif %}</summary>
+    <form method="post" action="/owner/{{ owner.pk }}/credit/#credit" class="editor">
+      {% csrf_token %}{{ credit_form.request_id }}{{ credit_form.request_id.errors }}
+      {{ credit_form.non_field_errors }}
+      <div class="fields">
+        {% for field in credit_form.visible_fields %}
+        <div class="field {% if field.name == 'note' %}wide{% endif %}">
+          {{ field.label_tag }}{{ field.errors }}{{ field }}
+        </div>
+        {% endfor %}
+      </div>
+      <p>Credit changes don’t record a payment or refund.</p>
+      <button>Save credit</button>
+    </form>
+  </details>
+  {% if owner.credits.all %}
+  <details class="credit-history">
+    <summary>Credit history ({{ owner.credits.all|length }})</summary>
+    {% for item in owner.credits.all %}
+    <div class="row">
+      <div class="grow">
+        <b>{{ item.description }}</b>{% if item.stay_id %} · <a href="/stay/{{ item.stay_id }}/">Booking #{{ item.stay_id }}</a>{% endif %}
+        <span>{{ item.created|date:"M j, Y · g:i A" }}{% if item.recorded_by %} · {{ item.recorded_by.username }}{% endif %}</span>
+        {% if item.note %}<span>{{ item.note }}</span>{% endif %}
+      </div>
+      <b>{% if item.amount > 0 %}+{% endif %}{{ item.amount|usd }}</b>
+    </div>
+    {% endfor %}
+  </details>
+  {% endif %}
+</section>

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block subtitle %}<p>Owner profile</p>{% endblock %}
+{% block actions %}{% if request.can_manage %}
+{% if user.is_superuser %}{% include "record_payment.html" %}{% endif %}
+<a class="btn alt" href="/owner/{{ owner.pk }}/edit/">Edit profile</a>
+<a class="btn" href="/dog/new/?owner={{ owner.pk }}">{% include "icon.html" with i="plus" %}Add dog</a>
+{% endif %}{% endblock %}
+{% block content %}
+<div class="split dashboard{% if not request.can_manage %} quiet{% endif %}">
+  <section class="panel contact-card">
+    <div>
+      <h2>Contact details</h2>
+      {% if owner.phone %}<a href="tel:{{ owner.phone }}">{{ owner.phone }}</a>{% else %}<span>No phone on file</span>{% endif %}
+      {% if request.can_manage and owner.address %}<span>{{ owner.address }}</span>{% endif %}
+      {% if owner.email %}<a href="mailto:{{ owner.email }}">{{ owner.email }}</a>{% else %}<span>No email on file</span>{% endif %}
+    </div>
+    <div>
+      <h2>Emergency contact</h2>
+      {% if owner.emergency %}{{ owner.emergency }}{% endif %}
+      {% if owner.emergency_phone %}<a href="tel:{{ owner.emergency_phone }}">{{ owner.emergency_phone }}</a>{% else %}<span>No emergency phone on file</span>{% endif %}
+    </div>
+  </section>
+  {% if request.can_manage %}<section class="panel bill">
+    <h2>Account summary</h2>
+    <div class="line">Outstanding balance<b>${{ outstanding|floatformat:2 }}</b></div>
+    {% if user.is_superuser %}<div class="line">Tips received<b>{% if tips %}${{ tips|floatformat:2 }}{% else %}No tips recorded{% endif %}</b></div>{% endif %}
+    {% if deposits %}<div class="line">Included deposits due<b>${{ deposits|floatformat:2 }}</b></div>{% endif %}
+    {% if credits %}<div class="line">Refunds due<b>${{ credits|floatformat:2 }}</b></div>{% endif %}
+  </section>{% endif %}
+</div>
+{% if user.is_superuser %}{% include "owner_credit.html" %}{% endif %}
+{% if daycare_invoices %}
+<details class="panel outer list">
+  <summary>Daycare invoices <em>{{ daycare_invoices|length }}</em></summary>
+  {% for invoice in daycare_invoices %}
+  <a class="row" href="{% url 'daycare-invoice' invoice.pk %}">
+    <div class="grow">DC-{{ invoice.pk|stringformat:"06d" }} · {{ invoice.paid_on|date:"M j, Y" }}<span>{{ invoice.visit_count }} visit{{ invoice.visit_count|pluralize }}</span></div>
+    ${{ invoice.received|floatformat:"2g" }} {% include "icon.html" with i="chevron-right" %}
+  </a>
+  {% endfor %}
+</details>
+{% endif %}
+<h2 class="outer">Dogs <em>{{ dogs|length }}</em></h2>
+<section class="panel list">
+  {% for d in dogs %}
+  <div class="row">
+    <a class="person grow" href="/dog/{{ d.pk }}/">{% include "avatar.html" with dog=d %}
+      <div>{{ d.name }}<span>{% if d.breed %}{{ d.breed }} · {% endif %}{{ d.age }}</span>{% if d.co_owner_id == owner.pk %}<span>Billing owner · {{ d.owner.name }}</span>{% endif %}</div>
+    </a>
+    {% if request.can_manage %}<a href="/stay/new/?dog={{ d.pk }}">New booking →</a>{% endif %}
+  </div>
+  {% empty %}<p class="empty">No dogs yet. {% if request.can_manage %}<a href="/dog/new/?owner={{ owner.pk }}">Add a dog →</a>{% endif %}</p>{% endfor %}
+</section>
+{% if meetings %}
+<h2 class="outer">Upcoming meet &amp; greets</h2>
+<section class="panel list">
+  {% for m in meetings %}<a class="row" href="/meet/{{ m.pk }}/{% if request.can_manage %}edit/{% endif %}">{{ m.dog.name }} · {{ m.day }} at {{ m.time|time:"g:i A" }}</a>{% endfor %}
+</section>
+{% endif %}
+<h2 class="outer">Current &amp; upcoming bookings</h2>
+{% if upcoming %}{% include "bookingrows.html" with rows=upcoming %}{% else %}<p>No current or upcoming bookings.</p>{% endif %}
+{% if history %}<h2 class="outer">Booking history</h2>{% include "bookingrows.html" with rows=history %}{% endif %}
+{% endblock %}

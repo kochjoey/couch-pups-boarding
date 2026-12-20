@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load cash %}
+{% block actions %}{% if kind == "stay" or kind == "meet" %}<a href="/dog/new/">+ New dog</a>{% elif kind == "dog" %}<a href="/owner/new/" {% if owner_form %}id="open-owner" aria-haspopup="dialog"{% endif %}>+ New owner</a>{% endif %}{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="panel editor">{% csrf_token %}
+{% if kind == "stay" %}<p id="nightly">${{ request.biz.rate }} / night per dog{% if request.biz.holiday %} · ${{ request.biz.holiday }} on configured holidays{% endif %}{% if request.biz.discount and request.biz.minimum %} · {{ request.biz.discount|floatformat:"-2" }}% off {{ request.biz.minimum }}+ nights{% endif %}{% if request.biz.deposit %} · {{ request.biz.deposit|floatformat:"-2" }}% deposit{% endif %}{% if request.biz.extra %} · {{ request.biz.extra|floatformat:"-2" }}% off additional dogs{% endif %}</p><p id="dayrate">Daycare · ${{ request.biz.daycare }} per dog for one day{% if request.biz.day_deposit %} · {{ request.biz.day_deposit|floatformat:"-2" }}% deposit{% endif %}</p>{% if not form.dogs.field.queryset.exists %}<p class="notice"><a href="/owner/new/">Add an owner</a> and <a href="/dog/new/">dog</a> before booking.</p>{% endif %}{% endif %}
+{% if s %}<p>{{ s.names }} · {% if s.balance < 0 %}Refund due{% else %}Balance{% endif %} {{ s.balance|usd:"absolute" }}{% if s.deposit_left %} · Deposit due {{ s.deposit_left|usd }}{% endif %}</p><p>Only record money already exchanged.</p>{% endif %}
+{% include "warnings.html" %}
+{% if vaccine_alerts %}<div id="quote-vaccines">{% include "warnings.html" with warnings=vaccine_alerts %}</div>{% endif %}
+{% if quote %}
+<div class="notice bill">
+  {% if visits|length > 1 %}
+    <h2>{{ visits|length }} daycare bookings · {{ combined_total|usd }}</h2>
+    <p>{% for visit in visits %}{{ visit.start|date:"M j, Y" }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+    <h3>Price per day</h3>
+  {% else %}<h2>Quote · {{ quote.rates.count }} dog{{ quote.rates.count|pluralize }}</h2>{% endif %}
+  {% include 'quote.html' with s=quote %}
+  {% if visits|length > 1 %}<div class="line">All {{ visits|length }} days<b>{{ combined_total|usd }}</b></div>{% endif %}
+  <p>Deposit {{ combined_deposit|usd }}</p>
+  <button data-save>Save booking{{ visits|length|pluralize }}</button>
+</div>
+{% endif %}
+{% if kind == "owner" or kind == "dog" %}{% include "profile_fields.html" %}{% else %}{% include "fields.html" %}{% endif %}
+{% if kind == "entry" and not s %}{% include "methods.html" %}{% endif %}
+{% if s %}{% include "transaction_total.html" %}{% endif %}
+{% if obj and kind == "stay" %}<p><label><input type="checkbox" name="refresh" value="yes" {% if request.POST.refresh %}checked{% endif %}> Recalculate at current rates</label><br>Changing dates or dogs automatically uses current rates.</p>{% endif %}
+<div class="actions"><button data-save>Save</button>
+{% if kind == "meet" and obj %}
+  {% if obj.completed %}<button class="alt" name="completion" value="0">Save &amp; reopen</button>
+  {% else %}<button class="alt" name="completion" value="1">Save &amp; mark complete</button>{% endif %}
+{% endif %}{% if kind == "stay" %}<button class="alt" name="preview" value="1">Preview price</button>{% endif %}<a href="{% if request.record_dialog and obj and kind == 'stay' %}/stay/{{ obj.pk }}/{% elif request.record_dialog and obj and kind == 'meet' %}/meet/{{ obj.pk }}/{% elif kind == 'owner' and obj %}/owner/{{ obj.pk }}/{% elif kind == 'dog' and obj %}/dog/{{ obj.pk }}/{% elif s %}/stay/{{ s.pk }}/{% elif active == 'settings' %}/settings/{% else %}/{{ active }}/{% endif %}">Cancel</a></div></form>
+{% if owner_form %}{% include "owner_dialog.html" with form=owner_form %}{% endif %}
+{% if obj %}{% if kind == 'entry' or kind == 'meet' or kind == 'holiday' or kind == 'late' %}<form action="/{{ kind }}/{{ obj.pk }}/remove/" method="post" class="confirm">{% csrf_token %}<button class="plain warn">Delete this record</button></form>{% endif %}{% endif %}
+{% endblock %}

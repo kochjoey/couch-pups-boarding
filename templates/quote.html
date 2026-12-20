@@ -1,0 +1,7 @@
+<p>{{ s.rates.count }} dog{{ s.rates.count|pluralize }} · ${{ s.rates.normal }} per {% if s.service == "Daycare" %}day{% else %}night{% endif %}{% if s.rates.days %}<br>{{ s.rates.days }} holiday night{{ s.rates.days|pluralize }} at ${{ s.rates.special }}{% endif %}</p>
+<div class="line">{{ s.service }} charges{% if quote and s.service == "Boarding" %} × {{ s.nights }} night{{ s.nights|pluralize }}{% endif %}<b>${{ s.subtotal }}</b></div>
+{% if s.savings %}<div class="line">Long stay ({{ s.rates.discount }}%)<b>−${{ s.savings }}</b></div>{% endif %}
+{% if s.extra_savings %}<div class="line">Additional dogs<b>−${{ s.extra_savings }}</b></div>{% endif %}
+{% if s.late %}<div class="line">Late pickup<b>${{ s.late }}</b></div>{% endif %}
+{% if s.fee %}<div class="line">Fees · {{ s.fee_note }}<b>${{ s.fee }}</b></div>{% endif %}
+<div class="line">Total{% if s.status == 'Cancelled' %} (waived){% endif %}<b>${{ s.total }}</b></div>

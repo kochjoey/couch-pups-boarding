@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block subtitle %}<p>{{ dog.breed }} · {{ dog.age }} {% if dog.weight %} · {{ dog.weight|floatformat:"-2" }} lb{% endif %}</p>{% endblock %}
+{% block actions %}{% if request.can_manage %}<a class="btn alt" href="/dog/{{ dog.id }}/edit/">Edit profile</a><a class="btn" href="/stay/new/?dog={{ dog.pk }}">New booking</a>{% endif %}{% endblock %}
+{% block content %}
+{% if visit %}<p class="notice">{{ visit.service }} · Checked in · Pickup {{ visit.end|date:"M j, Y" }} at {{ visit.departure|time:"g:i A" }} · <a href="/stay/{{ visit.pk }}/">View booking</a></p>{% endif %}
+<div class="split dog-panels">
+<section class="panel profile"><h2>Care instructions</h2>
+{% if dog.allergies %}<p class="notice warn">Allergies · {{ dog.allergies }}</p>{% endif %}
+<h3>Feeding</h3><p>{{ dog.feeding|default:"—"|linebreaksbr }}</p>
+<h3>Medications</h3><p>{{ dog.meds|default:"—"|linebreaksbr }}</p>
+<h3>Medical notes</h3><p>{{ dog.medical|default:"—"|linebreaksbr }}</p>
+<h3>Special instructions</h3><p>{{ dog.notes|default:"—"|linebreaksbr }}</p>
+<h3>Veterinarian</h3><p>{{ dog.vet|default:"—" }} {{ dog.vet_phone }}</p></section>
+<section class="panel profile">{% include "avatar.html" %}<p>{{ dog.sex|default:"Sex unknown" }} · {{ dog.fixed|yesno:"Fixed,Fixed status unchecked" }}<br>Born {{ dog.dob|default:"—" }}</p>
+<h3>{% if dog.co_owner %}Billing owner{% else %}Owner{% endif %}</h3><a href="/owner/{{ dog.owner.pk }}/">{{ dog.owner.name }}</a><p>{{ dog.owner.phone }}<br>{{ dog.owner.email }}</p>
+{% if dog.co_owner %}<h3>Co-owner</h3><a href="/owner/{{ dog.co_owner.pk }}/">{{ dog.co_owner.name }}</a><p>{{ dog.co_owner.phone }}<br>{{ dog.co_owner.email }}</p>{% endif %}
+<h3>Emergency contact</h3><p>{{ dog.owner.emergency|default:"—" }} {{ dog.owner.emergency_phone }}</p></section></div>
+<div class="split outer dog-panels{% if not request.record_dialog %} equal{% endif %}">
+<section class="panel"><div class="section"><h2>Vaccinations</h2>{% if request.can_manage %}<a href="/dog/{{ dog.pk }}/vaccine/new/">+ Add</a>{% endif %}</div>
+{% for v in dog.vaccines.all %}<a class="row"{% if request.can_manage %} href="/dog/{{ dog.pk }}/vaccine/{{ v.pk }}/"{% endif %}><div class="grow">{{ v.name }}<span>Valid through {{ v.expires }} · {{ v.notes }}</span></div><b class="tag {% if v.status != 'Current' %}out{% else %}in{% endif %}">{{ v.status }}</b></a>{% empty %}<p>No records yet.</p>{% endfor %}</section>
+<section class="panel"><div class="section"><h2>Medication schedule</h2>{% if request.can_manage %}<a href="/dog/{{ dog.pk }}/medication/new/">+ Add</a>{% endif %}</div>
+{% for m in dog.schedule.all %}<a class="row"{% if request.can_manage %} href="/dog/{{ dog.pk }}/medication/{{ m.pk }}/"{% endif %}><div>{{ m.name }} · {{ m.scheduled|time:"g:i A" }}{% if not m.active %} · Inactive{% endif %}<span>{{ m.instructions }}</span><span>{{ m.begins }} – {{ m.ends|default:"Ongoing" }}</span></div></a>{% empty %}<p>{% if request.can_manage %}Add a time for each daily dose to include it in Daily care.{% else %}No scheduled doses.{% endif %}</p>{% endfor %}</section></div>
+{% if history %}<details class="panel"><summary>Recent medication log</summary>{% for d in history %}<div class="row"><div>{{ d.at }} · {{ d.action }} by {{ d.user.username }}<span>{{ d.description }} · Scheduled {{ d.scheduled }} · {{ d.note }}</span></div></div>{% endfor %}</details>{% endif %}
+<h2 class="outer">Booking history</h2>{% include "bookingrows.html" with rows=bookings %}
+{% endblock %}

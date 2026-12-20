@@ -1,0 +1,10 @@
+<div class="fee-row">
+{{ fee.id }}{{ fee.non_field_errors }}
+<div class="fee-controls">
+{% for field in fee.visible_fields %}{% if field.name != 'DELETE' and field.name != 'per_dog' %}
+<div class="field">{{ field.label_tag }}{{ field.errors }}{{ field }}</div>
+{% endif %}{% endfor %}
+<label class="fee-basis">{{ fee.per_dog }} Charge per dog <span>Uncheck to charge once per booking.</span></label>
+</div>
+<label class="fee-remove">{{ fee.DELETE }} Remove this fee</label>
+</div>

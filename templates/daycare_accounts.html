@@ -1,0 +1,22 @@
+{% extends "money_base.html" %}
+{% load cash %}
+{% block subtitle %}<p>Choose an owner to record one payment across multiple daycare visits.</p>{% endblock %}
+{% block actions %}<a href="/payments/">Back to payments</a>{% endblock %}
+{% block content %}
+<div class="money-page">
+  <section class="panel money-list" data-list>
+    {% if accounts %}
+    <div class="report-controls"><h2>Owners with unpaid daycare</h2>
+      <div class="ledger-search"><input type="search" placeholder="Search owner or phone" aria-label="Search owner or phone" data-search></div>
+    </div>
+    {% for account in accounts %}
+      <a class="row" href="/owner/{{ account.pk }}/daycare-payment/" data-item>
+        <div class="grow">{{ account.name }}<span>{{ account.phone }} · {{ account.count }} visit{{ account.count|pluralize }}</span></div>
+        {{ account.due|usd }} {% include "icon.html" with i="chevron-right" %}
+      </a>
+    {% endfor %}
+    {% include "list_controls.html" %}
+    {% else %}<h2>No unpaid daycare visits</h2><p>Daycare bookings with an open balance will appear here.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

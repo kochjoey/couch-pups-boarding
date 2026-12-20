@@ -1,0 +1,41 @@
+.daycare-invoice{max-width:850px;padding-block:32px;font-variant-numeric:tabular-nums}
+.daycare-invoice header,.invoice-meta{display:flex;justify-content:space-between;gap:16px}
+.daycare-invoice header{align-items:center;border-bottom:2px solid var(--accent);padding-bottom:18px}
+.daycare-invoice .brand{margin:0;justify-content:start;font-size:20px}
+.daycare-invoice header>div:last-child,.invoice-meta>div:last-child{text-align:right}
+.daycare-invoice h1{font-size:25px;letter-spacing:-.8px}
+.invoice-meta{margin:18px 0;color:var(--muted);font-size:14px}
+.invoice-meta strong{display:block;font-size:16px;color:var(--ink)}
+.daycare-invoice caption{text-align:left;font-weight:700;padding-bottom:7px}
+.daycare-invoice th,.daycare-invoice td{padding:8px 6px}
+.daycare-invoice th{background:#edf4fe;color:var(--accent)}
+.daycare-invoice td:nth-child(2){white-space:normal}
+.daycare-invoice :is(th,td):nth-last-child(-n+2){text-align:right}
+.daycare-invoice tr{break-inside:avoid}
+.invoice-summary{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;margin-top:0;padding:18px 0 0;break-inside:avoid;font-size:14px}
+.invoice-summary h2{font-size:15px;margin-bottom:6px;letter-spacing:0}
+.invoice-summary .line{padding:3px 0}
+.invoice-summary .total{border-top:1px solid var(--line);color:var(--accent);font-size:16px;font-weight:700;margin-top:5px;padding-top:6px}
+@media screen and (max-width:620px){
+  .daycare-invoice{padding:14px 8px}
+  .daycare-invoice header{display:block}
+  .daycare-invoice header>div:last-child{text-align:left;margin-top:12px}
+  .daycare-invoice .panel{padding:12px}
+  .invoice-summary{grid-template-columns:1fr;gap:18px}
+  .daycare-invoice table,.daycare-invoice th,.invoice-meta{font-size:12px}
+  .daycare-invoice :is(td,th){padding:7px 3px}
+  .daycare-invoice td:first-child{white-space:normal}
+  .invoice-meta strong{font-size:14px}
+}
+@media print{
+  @page{margin:14mm}
+  .daycare-invoice{max-width:none;padding:0}
+  .daycare-invoice .panel{padding:0}
+  .daycare-invoice header{padding-bottom:8px}
+  .daycare-invoice h1{font-size:18pt}
+  .invoice-meta{margin:10px 0}
+  .daycare-invoice :is(td,th){font-size:10pt;padding:4px}
+  .daycare-invoice thead{display:table-header-group}
+  .invoice-summary{padding-top:10px;font-size:10pt;gap:24px}
+  .invoice-summary .line{padding:1px 0}
+}

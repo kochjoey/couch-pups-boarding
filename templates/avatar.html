@@ -1,0 +1,1 @@
+{% if dog.has_photo %}<img class="pic" src="/dog/{{ dog.id }}/photo/" alt="">{% else %}<div class="pic shade{{ dog.pk|divisibleby:2|yesno:'b,a' }} tone{{ dog.pk|stringformat:'s'|last }}"><b aria-hidden="true">{{ dog.first_name|first|upper }}</b></div>{% endif %}

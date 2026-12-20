@@ -1,0 +1,21 @@
+{{ form.non_field_errors }}
+<div class="fields">
+{% for f in form %}
+{% if f.name == 'remove_receipts' %}
+  <div class="field wide">
+    <h3>Attached receipts</h3>
+    {{ f.errors }}
+    {% for receipt in form.attachments %}
+      <div class="line">
+        {% include "receipt_link.html" %}
+        <label class="warn"><input type="checkbox" name="{{ f.html_name }}" value="{{ receipt.pk }}">Remove on save</label>
+      </div>
+    {% endfor %}
+  </div>
+{% elif f.name == 'extra_dates' %}
+  {% include 'daycare_dates.html' %}
+{% else %}
+<div class="field {% if f.field.widget.input_type == 'checkbox' or f.field.widget.input_type == 'file' or f.field.widget.attrs.rows or f.name == 'dogs' or f.name == 'zone' or f.name == 'capacity' %}wide{% endif %}">{% if f.name == "dogs" %}{% include "booking_dogs.html" %}{% else %}{{ f.label_tag }}{% if f.field.required %} *{% endif %}{{ f.errors }}{{ f }}{% if f.help_text %}<span>{{ f.help_text }}</span>{% endif %}{% endif %}</div>
+{% endif %}
+{% endfor %}
+</div>

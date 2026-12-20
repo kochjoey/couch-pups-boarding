@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}{% if guided %}<p><a href="/welcome/6/">← Back to setup</a></p>{% endif %}
+<div class="split equal"><form class="panel editor" method="post">{% csrf_token %}<h2>Two-factor authentication</h2>
+{% if enabled %}<p>Enabled. Enter your password and a fresh code to turn it off.</p>{% else %}<p>Scan this QR code with your authenticator, or enter the key manually. Keep a secure backup of the key.</p><img src="data:image/png;base64,{{ qr }}" class="qr" alt="Authenticator QR code"><code>{{ secret }}</code>{% endif %}
+<label>Current password<input type="password" name="password" autocomplete="current-password" required></label><label>Six-digit code<input name="code" pattern="[0-9]{6}" inputmode="numeric" required></label><button name="action" value="{% if enabled %}disable{% else %}enable{% endif %}">{% if enabled %}Disable{% else %}Enable{% endif %} two-factor</button></form>
+<form class="panel editor" method="post">{% csrf_token %}<h2>Change password</h2>{{ form.as_p }}<button name="action" value="password">Update password</button></form></div>{% endblock %}

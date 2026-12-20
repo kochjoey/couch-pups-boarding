@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block actions %}{% if request.can_manage %}{% if active == 'dogs' or active == 'owners' %}<a class="btn alt" href="/invites/">Client intake</a>{% endif %}<a class="btn" href="/{{ url }}/new/">{% include "icon.html" with i="plus" %}{{ button }}</a>{% endif %}{% endblock %}
+{% block content %}
+<form class="tools"><input type="search" name="q" placeholder="Search {{ title|lower }}…" aria-label="Search" value="{{ q }}">
+{% if active == 'bookings' or active == 'meets' %}<select name="show" aria-label="Show"><option value="active">Active & upcoming</option>{% if active == "meets" %}<option value="completed" {% if mode == "completed" %}selected{% endif %}>Completed</option>{% endif %}<option value="all" {% if mode == "all" %}selected{% endif %}>All dates</option></select>{% endif %}<button class="alt">Search</button></form>
+{% if active == "bookings" %}{% include "bookingrows.html" %}
+{% else %}<div class="panel list">
+{% for row in rows %}
+{% if active == "dogs" %}
+<a class="row" href="/dog/{{ row.pk }}/">{% include 'avatar.html' with dog=row %}<div class="grow"><strong>{{ row.name }}</strong><span>{{ row.breed }} · {{ row.age }}</span></div>{{ row.owner.name }}{% include 'icon.html' with i='chevron-right' %}</a>
+{% elif active == "owners" %}
+<div class="row wrap">
+  <a class="grow" href="/owner/{{ row.pk }}/">{{ row.name }}<span>{{ row.phone }}{% if row.email %} · {{ row.email }}{% endif %}</span></a>
+  {% for d in row.shared_dogs.all %}<a href="/dog/{{ d.pk }}/">{{ d.name }} (co-owner)</a>{% endfor %}
+  {% for d in row.dogs.all %}<a href="/dog/{{ d.pk }}/">{{ d.name }}</a>{% endfor %}
+  {% if request.can_manage %}<a href="/dog/new/?owner={{ row.pk }}">+ Add dog</a>{% endif %}
+</div>
+{% else %}
+<div class="row wrap meeting-row"><div class="grow"><a href="/meet/{{ row.pk }}/{% if request.can_manage %}edit/{% endif %}">{{ row.dog.name }} · {{ row.dog.owner.name }}</a><span>{{ row.day }} · {{ row.time|time:"g:i A" }}{% if row.completed %} · Completed{% endif %}</span>{% if row.start %}Requested {{ row.start }} – {{ row.end|default:"TBD" }}{% endif %}</div>
+{% include "meet_action.html" with meeting=row %}
+{% if request.can_manage %}<a href="/stay/new/?dog={{ row.dog.pk }}&start={{ row.start|date:'Y-m-d' }}&end={{ row.end|date:'Y-m-d' }}">Create booking →</a>{% endif %}</div>
+{% endif %}{% empty %}<p class="empty">No matching records. {% if request.can_manage %}<a href="/{{ url }}/new/">{{ button }} →</a>{% endif %}</p>{% endfor %}</div>{% endif %}
+{% endblock %}

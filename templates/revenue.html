@@ -1,0 +1,45 @@
+{% load cash %}
+<div role="navigation" class="metrics revenue-metrics" aria-label="Financial reports">
+  {% for metric in metrics %}
+    <a class="panel{% if method == metric.key %} highlight{% endif %}" {% if method == metric.key %}aria-current="page"{% endif %}
+       href="?month={{ first|date:'Y-m' }}&amp;range={{ year|yesno:'year,month' }}&amp;view={{ metric.key }}">
+      <h3><i class="money-icon">
+        {% if metric.key == "cash" %}{% include "icon.html" with i="wallet" %}
+        {% elif metric.key == "earned" %}{% include "icon.html" with i="calendar-check" %}
+        {% else %}{% include "icon.html" with i="calendar-days" %}{% endif %}
+      </i>{{ metric.label }}{% include "icon.html" with i="chevron-right" %}</h3>
+      <strong>{{ metric.amount|usd }}</strong>
+      <p>{% if metric.key == "cash" %}Payments, tips and other income{% elif metric.key == "earned" %}Boarding and daycare provided{% else %}Booked services still to come{% endif %}</p>
+    </a>
+  {% endfor %}
+</div>
+{% if method != "cash" %}
+<section class="panel service-report">
+  <h2>{% if method == "earned" %}Revenue earned{% else %}Projected revenue{% endif %} by {% if year %}month{% else %}week{% endif %}</h2>
+  <p>{% if method == "earned" %}Each night counts on the date it starts, once it’s over. Daycare counts at checkout.{% else %}Includes tonight and upcoming visits, even if already paid. Daycare stays here until checkout.{% endif %} Fees count on pickup day. Totals include discounts and exclude tips.</p>
+  {% for group in revenue_groups %}
+  <details class="forecast-month">
+    <summary class="service-row">
+      <span class="month-name">{% include "icon.html" with i="chevron-right" %}{% if year %}{{ group.start|date:"F" }}{% else %}{{ group.start|date:"M j" }}{% if group.start != group.end %}–{{ group.end|date:"j" }}{% endif %}{% endif %}</span>
+      <span class="forecast-bar"><svg width="100%" height="10" aria-hidden="true"><rect width="{{ group.width }}%" height="10" class="source-1"></rect></svg></span>
+      <b>{{ group.total|usd }}</b>
+    </summary>
+    {% for visit in group.visits %}
+    <a href="/stay/{{ visit.stay.pk }}/" class="forecast-visit">
+      <div>{{ visit.stay.names }}<span>{{ visit.stay.service }} #{{ visit.stay.pk }} · {{ visit.first|date:"M j" }}{% if visit.last != visit.first %} – {{ visit.last|date:"M j" }}{% endif %}</span></div>
+      <b>{{ visit.total|usd }}</b>
+      {% include "icon.html" with i="chevron-right" %}
+    </a>
+    {% endfor %}
+  </details>
+  {% empty %}
+  <p class="report-empty">{% if method == "earned" %}No completed services in this period.{% else %}No remaining booked services in this period.{% endif %}</p>
+  {% endfor %}
+</section>
+{% endif %}
+<div class="panel cash-summary">
+  <div>Expenses <b>{{ spent|usd }}</b></div>
+  <div>Refunds <b>{{ returned|usd }}</b></div>
+  <div>Money out <b>{{ paid_out|usd }}</b></div>
+  <div>Net cash flow <b>{{ net|usd }}</b></div>
+</div>

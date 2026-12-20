@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load cash %}
+{% block assets %}<link rel="stylesheet" href="/daycare-invoice.css?v=0231">{% endblock %}
+{% block appearance %}{% endblock %}
+{% block shell %}
+<div class="public invoice daycare-invoice">
+  <div class="section no-print">
+    <a href="{% url 'daycare-receipt' batch.pk %}">← Payment</a>
+    <button id="print">Print or save PDF</button>
+  </div>
+  <article class="panel">
+    <header>
+      <div class="brand"><img src="/couch-pups.svg?v=0231" alt="">{{ request.biz.name }}</div>
+      <div><h1>Daycare invoice</h1><strong>{{ number }}</strong></div>
+    </header>
+    <div class="invoice-meta">
+      <div>Bill to<strong>{{ batch.owner.name }}</strong>{{ batch.owner.email }}</div>
+      <div>Payment received<strong>{{ lines.0.day|date:"M j, Y" }}</strong>{{ lines.0.method }}</div>
+    </div>
+    <table>
+      <caption>{{ lines|length }} daycare visit{{ lines|length|pluralize }}</caption>
+      <thead><tr><th scope="col">Date</th><th scope="col">Dog</th><th scope="col">Charge</th><th scope="col">Applied</th></tr></thead>
+      <tbody>
+      {% for line in lines %}
+        <tr><td>{{ line.stay.start|date:"M j, Y" }}</td><td>{{ line.stay.names }}{% if line.stay.status == 'Cancelled' %} (cancelled){% endif %}</td><td>{{ line.charge|usd }}</td><td>{{ line.amount|usd }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <footer class="invoice-summary">
+      <div>
+        <h2>This payment</h2>
+        <div class="line">Applied to visits<b>{{ applied|usd }}</b></div>
+        {% if tip %}<div class="line">Tip<b>{{ tip|usd }}</b></div>{% endif %}
+        <div class="line total">Received<b>{{ received|usd }}</b></div>
+      </div>
+      <div>
+        <h2>Visit balances · {{ today|date:"M j, Y" }}</h2>
+        <div class="line">Total charges<b>{{ charges|usd }}</b></div>
+        <div class="line">This payment<b>−{{ applied|usd }}</b></div>
+        {% if other %}<div class="line">{% if other > 0 %}Other payments, net<b>−{{ other|usd }}</b>{% else %}Net refunds<b>+{{ other|usd:"absolute" }}</b>{% endif %}</div>{% endif %}
+        {% if credits %}<div class="line">Credit applied<b>−{{ credits|usd }}</b></div>{% endif %}
+        {% if refund %}<div class="line">Refund due<b>{{ refund|usd }}</b></div>{% endif %}
+        <div class="line total">{% if due or refund %}Balance due{% else %}Paid in full{% endif %}<b>{{ due|usd }}</b></div>
+      </div>
+    </footer>
+  </article>
+</div>
+{% endblock %}

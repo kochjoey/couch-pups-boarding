@@ -1,0 +1,129 @@
+{% extends 'money_base.html' %}
+{% load cash %}
+{% block subtitle %}<p>Select a total to see its breakdown. <a href="/settings/#reporting">Set default report</a></p>{% endblock %}
+{% block actions %}
+<a class="btn alt" href="?month={{ first|date:'Y-m' }}&amp;range={% if year %}year{% else %}month{% endif %}&amp;csv=1" title="Download every transaction in this period">{% include "icon.html" with i="download" %}Export CSV</a>
+<details class="add-event">
+  <summary class="btn">{% include "icon.html" with i="plus" %}Add transaction{% include "icon.html" with i="chevron-right" %}</summary>
+  <div>
+    <a href="/entry/new/">{% include "icon.html" with i="receipt-text" %}Expense</a>
+    <a href="/entry/new/?type=income">{% include "icon.html" with i="arrow-down-left" %}Other income</a>
+    <a href="/payments/boarding/">{% include "icon.html" with i="moon" %}Boarding payment</a>
+    <a href="/payments/daycare/">{% include "icon.html" with i="sun" %}Daycare payment</a>
+    <a href="/payments/?show=all">{% include "icon.html" with i="wallet" %}Tip or refund</a>
+  </div>
+</details>
+{% endblock %}
+{% block content %}
+<div class="money-page">
+  <div class="report-controls">
+    <div class="period-nav">
+      {% with range=year|yesno:"year,month" %}
+      <a class="btn alt" href="?view={{ method }}&amp;month={{ prev|date:'Y-m' }}&amp;range={{ range }}" aria-label="Previous {{ range }}">{% include 'icon.html' with i="chevron-left" %}</a>
+      {% if periods|length > 1 %}
+      <select class="period-select" aria-label="Jump to {{ range }}" data-jump="{{ range }}" data-view="{{ method }}">
+        {% for period in periods %}
+        <option value="{{ period|date:'Y-m' }}"{% if period == selected_period %} selected{% endif %}>{% if year %}{{ period|date:"Y" }}{% else %}{{ period|date:"F Y" }}{% endif %}</option>
+        {% endfor %}
+      </select>
+      {% else %}
+      <h2>{% if year %}{{ first|date:"Y" }}{% else %}{{ first|date:"F Y" }}{% endif %}</h2>
+      {% endif %}
+      <a class="btn alt" href="?view={{ method }}&amp;month={{ following|date:'Y-m' }}&amp;range={{ range }}" aria-label="Next {{ range }}">{% include 'icon.html' with i="chevron-right" %}</a>
+      {% if not current %}<a href="?view={{ method }}&amp;range={{ range }}">This {{ range }}</a>{% endif %}
+      {% endwith %}
+    </div>
+    <div class="period-actions">
+      <a href="#forecast">Pickups ↓</a>
+      <a href="#transactions">Transactions ↓</a>
+      <div class="switcher">
+        <a href="?view={{ method }}&amp;month={{ first|date:'Y-m' }}" {% if not year %}aria-current="page"{% endif %}>Month</a>
+        <a href="?view={{ method }}&amp;month={{ first|date:'Y-m' }}&amp;range=year" {% if year %}aria-current="page"{% endif %}>Year</a>
+      </div>
+    </div>
+  </div>
+  {% include "revenue.html" %}
+  {% if rows %}
+  <div class="chart-grid">
+    {% include 'cash_chart.html' %}
+    <section class="panel sources">
+      <h2>Money in by source</h2>
+      <p>Before refunds, including deposits.</p>
+      {% if received %}
+      <div class="source-body">
+        <svg class="donut" viewBox="0 0 120 120" aria-hidden="true">
+          {% for item in sources %}{% if item.amount %}
+          <circle cx="60" cy="60" r="49" class="source-{{ forloop.counter }}" pathLength="100" stroke-dasharray="{{ item.size }} 100" stroke-dashoffset="{{ item.offset }}"><title>{{ item.name }} · {{ item.amount|usd }}</title></circle>
+          {% endif %}{% endfor %}
+        </svg>
+        <div class="source-labels">
+          {% for item in sources %}
+          <div><i class="swatch source-{{ forloop.counter }}"></i>{{ item.name }}<b>{{ item.amount|usd }}</b></div>
+          {% endfor %}
+        </div>
+      </div>
+      {% else %}<p class="report-empty">No money received in this period.</p>{% endif %}
+    </section>
+  </div>
+  <div class="breakdowns">
+    <section class="panel">
+      <div class="line"><h2>Expenses by category</h2><strong>{{ spent|usd }}</strong></div>
+      <p>Business spending, excluding refunds.</p>
+      {% include "ranked_amounts.html" with items=expenses empty="No expenses recorded." %}
+    </section>
+    <section class="panel">
+      <div class="line"><h2>Net by payment method</h2><strong>{{ income|usd }}</strong></div>
+      <p>Money in minus refunds, including {{ tips|usd }} in net tips</p>
+      {% include "ranked_amounts.html" with items=methods empty="No payments recorded." %}
+    </section>
+  </div>
+  {% endif %}
+  {% include "forecast.html" %}
+  <section class="panel money-list" id="transactions" data-list>
+    <div class="report-controls">
+      <div><h2>Transactions <em data-count>{{ rows|length }}</em></h2>
+        <button type="button" class="plain clear-period" data-clear hidden></button>
+      </div>
+      {% if rows %}
+      <div class="ledger-search">
+        <input type="search" placeholder="Search transactions" aria-label="Search transactions" data-search>
+        <select aria-label="Transaction type" data-type>
+          <option value="">All types</option><option>Payment</option><option>Refund</option><option>Expense</option><option>Other income</option>
+        </select>
+      </div>
+      {% endif %}
+    </div>
+    {% if rows %}
+    <div class="ledger-head"><div>Transaction</div><div>Date</div><div>Method</div><div>Amount</div><div></div></div>
+    {% for entry in rows %}
+    <div class="ledger-item" data-item data-period="{{ entry.chart_index }}" data-kind="{{ entry.kind }}">
+      <div class="item-label">
+        <i class="money-icon {% if entry.cash_flow < 0 %}amber{% endif %}">{% if entry.cash_flow < 0 %}{% include "icon.html" with i="arrow-up-right" %}{% else %}{% include "icon.html" with i="arrow-down-left" %}{% endif %}</i>
+        <div>{% if entry.batch_id %}<a href="/payments/daycare/{{ entry.batch_id }}/">{{ entry.stay.dogs.all.0.owner.name }} · {{ entry.visit_count }} daycare visit{{ entry.visit_count|pluralize }}</a>{% elif entry.stay %}<a href="/stay/{{ entry.stay_id }}/">{{ entry.stay.names }} · {{ entry.stay.dogs.all.0.owner.name }}</a>{% else %}<strong>{{ entry.category }}</strong>{% endif %}
+          <span>{{ entry.kind }}{% if entry.batch_id %} · Daycare payment #{{ entry.batch_id }}{% elif entry.stay %} #{{ entry.stay_id }}{% endif %}{% if entry.stay and entry.category and not entry.batch_id %} · {{ entry.category }}{% endif %}{% if entry.notes %} · {{ entry.notes }}{% endif %}</span>
+          {% if entry.kind == "Expense" %}
+            {% for receipt in entry.receipts.all %}<span>{% include "receipt_link.html" %}</span>{% endfor %}
+          {% endif %}
+        </div>
+      </div>
+      <time>{{ entry.day|date:"M j, Y" }}</time>
+      <div class="ledger-method">{{ entry.method|default:"—" }}</div>
+      <div class="ledger-amount {% if entry.cash_flow < 0 %}negative{% endif %}">{{ entry.cash_flow|usd }}{% if entry.tip %}<span>{{ entry.tip|usd }} tip{% if entry.kind == "Refund" %} refund{% endif %}</span>{% endif %}</div>
+      {% if entry.batch_id %}<a class="edit-link" href="/payments/daycare/{{ entry.batch_id }}/">View</a>{% else %}<a class="edit-link" href="/entry/{{ entry.pk }}/edit/" aria-label="Edit {{ entry.kind }} for {{ entry.cash_flow|usd }}">Edit</a>{% endif %}
+    </div>
+    {% endfor %}
+    {% include "list_controls.html" %}
+    <p class="export-note">Filters only affect this list. CSV exports include the full {% if year %}year{% else %}month{% endif %}.</p>
+    {% else %}
+    <div class="money-empty">
+      {% include "icon.html" with i="chart-no-axes-combined" %}
+      <h3>No transactions in {% if year %}{{ first|date:"Y" }}{% else %}{{ first|date:"F Y" }}{% endif %}</h3>
+      <p>Cash charts appear once you record a payment, expense or other income.</p>
+      {% if latest %}<a href="?month={{ latest|date:'Y-m' }}{% if year %}&amp;range=year{% endif %}">View latest activity in {% if year %}{{ latest|date:"Y" }}{% else %}{{ latest|date:"F Y" }}{% endif %} →</a>{% endif %}
+      <div class="actions"><a class="btn alt" href="/entry/new/">Add expense</a>{% include "record_payment.html" %}</div>
+    </div>
+    {% endif %}
+  </section>
+  <a class="report-link" href="/payments/">See unpaid bookings, refunds and owner credits {% include "icon.html" with i="arrow-right" %}</a>
+</div>
+{% endblock %}

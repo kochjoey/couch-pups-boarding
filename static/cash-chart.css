@@ -1,0 +1,30 @@
+.plot{display:flex;gap:10px;margin:26px 0 43px;height:176px}
+.axis,.gridlines{display:flex;flex-direction:column;justify-content:space-between}
+.axis{margin-block:-9px;text-align:right}
+.axis span,.bar-pair span{font-size:12px;line-height:18px}
+.graph{position:relative;flex:1;min-width:0;display:flex}
+.gridlines{position:absolute;inset:0}
+.gridlines i{border-top:1px dashed #d7e2f2}
+.gridlines i:last-child{border-top-style:solid}
+.bar-pair{display:block;position:relative;border:none;min-width:0;flex:1;padding:0;height:100%;background:transparent;border-radius:6px}
+.bar-pair span{position:absolute;left:0;right:0;top:calc(100% + 8px);white-space:nowrap}
+.bar-pair svg{display:block;width:68%;max-width:58px;margin:auto;transform:scaleY(-1)}
+.plot rect{fill:var(--color)}
+.bar-pair:hover,.bar-pair[aria-pressed=true]{background:#3275ce12}
+.bar-pair[aria-pressed=true] span{font-weight:750;color:var(--in)}
+@media(max-width:680px){
+  .plot{height:148px;gap:4px}
+  .annual .bar-pair span{font-size:10px}
+  .annual .bar-pair:nth-child(odd) span{visibility:hidden}
+  .axis span{font-size:10px}
+}
+.chart-types button{min-height:31px;background:transparent;color:var(--muted);padding:5px 13px;font-size:13px;border-radius:9px}
+.chart-types button[aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 4px #12346e1c}
+.chart-caption{display:flex;align-items:baseline;justify-content:space-between;gap:5px 12px;flex-wrap:wrap}
+.cash-lines,.bar-pair circle,.line-mode .bar-pair rect{display:none}
+.line-mode .cash-lines{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke-width:2.5;stroke-linejoin:round}
+.cash-lines polyline{stroke:var(--color)}
+.cash-lines .out-color{stroke-dasharray:6 3}
+.line-mode .bar-pair svg{width:100%;max-width:none;overflow:visible;pointer-events:none}
+.line-mode .bar-pair circle{display:block;fill:var(--color);stroke:white;stroke-width:1}
+.line-mode .bar-pair:is(:hover,:focus-visible,[aria-pressed=true]) circle{stroke:var(--ink);stroke-width:1.5}

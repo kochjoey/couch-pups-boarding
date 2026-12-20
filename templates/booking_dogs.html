@@ -1,0 +1,23 @@
+<label for="dog-query">Dogs *</label>
+{{ f.errors }}
+<div id="booking-dogs">
+  <div id="chosen-dogs">
+    {% for dog in form.selected_dogs %}
+    <div class="chosen-dog">
+      <input type="hidden" name="dogs" value="{{ dog.pk }}">
+      <strong>{{ dog.name }}</strong> · {{ dog.owner.name }}
+      <button type="button" aria-label="Remove {{ dog.name }}">×</button>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="dog-lookup">
+    {% include 'icon.html' with i='search' %}
+    <input type="search" id="dog-query" placeholder="Search by dog or owner name" autocomplete="off"
+           role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dog-options"
+           aria-describedby="dog-result" maxlength="120">
+    <div id="dog-options" role="listbox" aria-label="Matching dogs" hidden></div>
+  </div>
+  <span id="dog-result" role="status" aria-live="polite"></span>
+  {% if form.instance.status != "Completed" %}<div id="booking-vaccines" role="status"></div>{% endif %}
+  <noscript>To start a booking, open a <a href="/dogs/">dog profile</a>. Enable JavaScript to search or change dogs here.</noscript>
+</div>

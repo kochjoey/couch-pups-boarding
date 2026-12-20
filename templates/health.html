@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block subtitle %}<p>Review vaccination records and upcoming expirations.</p>{% endblock %}
+{% block actions %}<a class="btn" href="/dogs/">Choose a dog</a>{% endblock %}
+{% block content %}
+<div class="stats"><div>Expired<strong>{{ expired }}</strong></div><div>Due within 30 days<strong>{{ soon }}</strong></div><div>Dogs without records<strong>{{ missing|length }}</strong></div></div>
+<div class="panel list">{% for v in records %}<a class="row" href="/dog/{{ v.dog_id }}/{% if request.can_manage %}vaccine/{{ v.pk }}/{% endif %}">{% include 'avatar.html' with dog=v.dog %}<div class="grow">{{ v.dog.name }} · {{ v.name }}<span>{{ v.dog.owner.name }} · Valid through {{ v.expires }}</span></div><b class="tag {% if v.status != 'Current' %}out{% else %}in{% endif %}">{{ v.status }}</b></a>
+{% empty %}<p>No records yet.</p>{% endfor %}</div>
+{% if missing %}<h2 class="outer">Missing records</h2><div class="panel">{% for dog in missing %}<a class="row" href="/dog/{{ dog.pk }}/{% if request.can_manage %}vaccine/new/{% endif %}">{{ dog.name }} · {{ dog.owner.name }} →</a>{% endfor %}</div>{% endif %}
+{% endblock %}

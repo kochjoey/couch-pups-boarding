@@ -1,0 +1,16 @@
+{% extends 'public.html' %}
+{% block box %}
+<form class="panel editor" method="post">{% csrf_token %}
+<h1>Set up Couch Pups Boarding</h1>
+<p>Create the first administrator account. You’ll need a one-time code from the server.</p>
+<section class="setup-help">
+<h2>Get your setup code</h2>
+{% if docker %}<p>Run this on your Docker host. Replace <strong>couch-pups</strong> if you chose another container name.</p>
+{% elif proxmox %}<p>In Proxmox, select the boarding LXC and open <strong>Console</strong>. Sign in as the installation user or root and run this command inside the container.</p>
+{% else %}<p>Open the server terminal as the installation user or root. Run this command there.</p>{% endif %}
+<div class="code-row"><code id="setup-command">{{ command }}</code><button type="button" id="copy-command" class="alt">Copy command</button></div>
+<p>Paste the code it prints into the field below. Keep it private. You only need it once.</p>
+</section>
+<label>Setup code<input name="token" type="password" required autocomplete="off"></label>{{ form.as_p }}
+<label>Time zone<select {% if detect %}id="detect"{% endif %} name="zone">{% for zone,name in zones %}<option value="{{ zone }}" {% if zone == request.biz.zone %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+<button>Create account</button></form>{% endblock %}

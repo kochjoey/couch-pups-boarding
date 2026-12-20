@@ -1,0 +1,7 @@
+<details class="add-event record-payment">
+  <summary class="btn">{% include "icon.html" with i="plus" %}Record payment{% include "icon.html" with i="chevron-right" %}</summary>
+  <div>
+    <a href="{% if owner %}/owner/{{ owner.pk }}/boarding-payment/{% else %}/payments/boarding/{% endif %}">{% include "icon.html" with i="moon" %}Boarding</a>
+    <a href="{% if owner %}/owner/{{ owner.pk }}/daycare-payment/{% else %}/payments/daycare/{% endif %}">{% include "icon.html" with i="sun" %}Daycare</a>
+  </div>
+</details>

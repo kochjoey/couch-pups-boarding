@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block subtitle %}<p>{{ today|date:"l, F j" }} · {% if task and groups %}{{ groups.0.count }} of {{ groups.0.rows|length }} {% if task == "update" %}sent{% else %}fed{% endif %}{% elif task == "medications" %}{% if pending %}{{ pending }} due now{% elif upcoming_doses %}{{ upcoming_doses }} upcoming{% elif medications %}Up to date{% else %}No doses today{% endif %}{% else %}{{ dogs|length }} checked in{% endif %}</p>{% endblock %}
+{% block actions %}{% if not task %}<a class="btn alt" href="/bookings/">Manage check-ins</a>{% endif %}{% endblock %}
+{% block content %}
+{% if dogs %}
+{% if not task or task == "medications" %}
+<div id="dose-status" data-refresh="{{ refresh_doses|default:'' }}">
+{% if not task %}<div class="tabs">{% if medications %}<a href="#medications">Medications · {% if pending %}{{ pending }} due{% elif upcoming_doses %}{{ upcoming_doses }} upcoming{% else %}Up to date{% endif %}</a>{% endif %}{% for g in groups %}<a href="#{{ g.code }}">{{ g.label }} · {{ g.count }}/{{ g.rows|length }}</a>{% endfor %}</div>{% endif %}
+{% if medications %}<section class="panel care" id="medications">{% if not task %}<h2>Medications <em>{% if pending %}{{ pending }} due{% elif upcoming_doses %}{{ upcoming_doses }} upcoming{% else %}Up to date{% endif %}</em></h2>{% endif %}
+{% for m in medications %}
+{% if task and forloop.revcounter == handled_doses %}<h3 class="care-divider">Recorded</h3>{% endif %}
+{% if m.upcoming %}
+<div class="row wrap care-upcoming">
+{% else %}
+<form class="row wrap{% if task and not m.pending %} care-done{% endif %}" action="/dose/{{ m.pk }}/" method="post">{% csrf_token %}
+<input type="hidden" name="day" value="{{ today|date:'Y-m-d' }}"><input type="hidden" name="version" value="{{ m.latest.pk|default:0 }}"><input type="hidden" name="description" value="{{ m.name }} · {{ m.instructions }} · {{ m.scheduled|time:'H:i:s' }}">
+{% endif %}
+{% include "avatar.html" with dog=m.dog %}
+<div class="grow">
+<a href="/dog/{{ m.dog_id }}/">{{ m.dog.name }}</a>
+<span class="dose-time">Due at {{ m.scheduled|time:"g:i A" }}</span>
+<p>{{ m.name }} · {{ m.instructions }}</p>
+{% if m.dog.allergies %}<b class="warn">Allergies · {{ m.dog.allergies }}</b>{% endif %}
+{% if m.latest %}
+  <span{% if task and not m.pending %} class="care-status{% if m.latest.action == 'Skipped' %} skipped{% endif %}"{% endif %}>
+    {% if task and not m.pending %}
+      {% if m.latest.action == "Skipped" %}
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>
+      {% else %}{% include "icon.html" with i="circle-check" %}{% endif %}
+    {% endif %}
+    {{ m.latest.action }} at {{ m.latest.at|time:"g:i A" }} by {{ m.latest.user.username }}{% if m.latest.note %} · {{ m.latest.note }}{% endif %}
+  </span>
+{% endif %}
+</div>
+{% if m.upcoming %}
+<span class="dose-upcoming">{% include "icon.html" with i="clock-3" %}Upcoming</span>
+</div>
+{% else %}
+<div class="dose-controls"><input name="note" {% if m.pending %}aria-label="Note or reason" placeholder="Note or reason"{% else %}aria-label="Reason for correction" placeholder="Reason for correction"{% endif %} maxlength="300">
+<div class="actions">{% if m.pending %}<button name="action" value="Given">Mark given</button><button class="alt" name="action" value="Skipped">Skip</button>{% else %}<button class="alt" name="action" value="Corrected">Correct record</button>{% endif %}</div></div></form>
+{% endif %}
+{% endfor %}
+</section>
+{% else %}
+<section class="panel care" id="medications">{% if not task %}<h2>Medications</h2>{% endif %}<p>No scheduled doses today.</p>
+{% for dog in dogs %}{% if dog.meds.strip %}<a class="row" href="/dog/{{ dog.pk }}/">{{ dog.name }} · {{ dog.meds }}</a>{% endif %}{% endfor %}</section>
+{% endif %}
+</div>
+{% endif %}
+{% for g in groups %}<section class="panel list care" id="{{ g.code }}">{% if not task %}<h2>{{ g.label }} <em>{{ g.count }} / {{ g.rows|length }}</em></h2>{% endif %}
+{% for d,at in g.rows %}
+{% if task and forloop.revcounter == g.count %}<h3 class="care-divider">Completed</h3>{% endif %}
+<form class="row{% if task and at %} care-done{% endif %}" method="post" action="/care/{{ d.pk }}/{{ g.code }}/">{% csrf_token %}
+<input type="hidden" name="day" value="{{ today|date:'Y-m-d' }}">
+{% include 'avatar.html' with dog=d %}<div class="grow"><a href="/dog/{{ d.id }}/">{{ d.name }}</a>
+{% if g.code == "update" %}<span>{{ d.owner.name }} · <span class="owner-phone">{{ d.owner.phone }}</span></span>
+{% else %}<p>{{ d.feeding|default:"No instructions recorded"|linebreaksbr }}</p>{% if d.allergies %}<b class="warn">Allergies · {{ d.allergies }}</b>{% endif %}{% if d.meds %}<p>Medications · {{ d.meds }}</p>{% endif %}{% endif %}
+{% if task and at %}
+  <span class="care-status">{% include "icon.html" with i="circle-check" %}{% if g.code == "update" %}Sent{% else %}Fed{% endif %} at {{ at|time:"g:i A" }}</span>
+{% endif %}
+</div>
+<button class="{% if at %}alt{% endif %}" name="done" value="{% if at %}0{% else %}1{% endif %}">{% if at %}{% if not task %}✓ {{ at|time:"g:i A" }} · {% endif %}Undo{% elif g.code == "update" %}Mark sent{% else %}Mark fed{% endif %}</button></form>{% empty %}<p>{% if g.code == "am" %}Breakfast starts the morning after drop-off.{% else %}No dogs scheduled for {{ g.label|lower }} today.{% endif %}</p>{% endfor %}</section>{% endfor %}
+{% else %}<div class="panel empty">Check in a dog to start today’s list. <a href="/bookings/">View bookings →</a></div>{% endif %}
+{% endblock %}

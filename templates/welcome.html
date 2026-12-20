@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block shell %}
+<main class="wizard">
+<div class="section"><div class="brand"><img src="/couch-pups.svg?v=0231" alt="">Couch Pups</div><a href="/">Finish later</a></div>
+<section class="panel guide">
+<div class="section"><strong>Step {{ step }} of {{ steps|length }} · {{ label }}</strong>{% if back %}<a href="/welcome/{{ back }}/">← Back</a>{% endif %}</div>
+<progress max="{{ steps|length }}" value="{{ step }}"></progress>
+<h1>{{ title }}</h1><p>{{ description }}</p>
+{% for message in messages %}<p class="notice">{{ message }}</p>{% endfor %}
+{% if step == 5 %}
+<h2>Holiday nights</h2><p>Include the first and last nights in the date range.</p>
+{% for h in dates %}<form method="post" class="row confirm">{% csrf_token %}<input type="hidden" name="pk" value="{{ h.pk }}"><strong class="grow">{{ h.name }} · {{ h.start }} – {{ h.end }}</strong><button class="alt" name="action" value="remove-holiday">Remove</button></form>{% endfor %}
+<details {% if holiday.errors %}open{% endif %}><summary>+ Add holiday</summary><form method="post">{% csrf_token %}{% include 'fields.html' with form=holiday %}<button class="alt" name="action" value="holiday">Save holiday</button></form></details>
+{% elif step == 6 %}
+<a class="row" href="/welcome/1/"><div class="grow">{{ business.name }}<span>{{ business.zone }}</span></div>Edit</a>
+<a class="row" href="/welcome/2/"><div class="grow">Hours & capacity
+<span>Business opens {{ business.business_opens|time:"g:i A"|default:"—" }} · Pickup by {{ business.pickup_closes|time:"g:i A"|default:"—" }}<br>Drop-off {{ dropoff|default:"any time" }}</span>
+<span>Daycare · {{ daycare_hours|default:"Standard hours" }}</span>
+<span>Daily updates · {{ business.get_daily_updates_display }}</span>
+<span>Dog limit {{ business.capacity|default:"unset" }} · {{ rules|length }} late fee{{ rules|length|pluralize }}</span>
+{% for rule in rules %}<span>{{ rule.service }} · After {{ rule.cutoff|time:'g:i A' }} · ${{ rule.amount }} {{ rule.per_dog|yesno:"per dog,per booking" }}</span>{% endfor %}
+</div>Edit</a>
+<a class="row" href="/welcome/3/"><div class="grow">Rates & deposits<span>Boarding ${{ business.rate }} · {{ business.deposit|floatformat:"-2" }}% deposit<br>Daycare ${{ business.daycare }} · {{ business.day_deposit|floatformat:"-2" }}% deposit</span></div>Edit</a>
+{% if not business.rate and not business.daycare %}<p class="notice">Set at least one service rate before creating a booking.</p>{% endif %}
+<a class="row" href="/welcome/4/"><div class="grow">Discounts<span>Long stay {{ business.discount|floatformat:"-2" }}% · Additional dogs {{ business.extra|floatformat:"-2" }}% boarding, {{ business.day_extra|floatformat:"-2" }}% daycare</span></div>Edit</a>
+<a class="row" href="/welcome/5/"><div class="grow">Holiday nights<span>{{ dates|length }} holiday range{{ dates|length|pluralize }}</span></div>Edit</a>
+<div class="row"><div class="grow"><strong>Two-factor authentication</strong><span>{{ secure|yesno:"Enabled,Optional · Use an authenticator app" }}</span></div>{% if not secure %}<a href="/security/?welcome=1">Set up →</a>{% endif %}</div>
+{% endif %}
+<form method="post">{% csrf_token %}{% if form %}{% include 'fields.html' %}{% endif %}
+{% if step == 2 %}
+{% include "daily_updates.html" %}
+<h2>Late pickup fees</h2>
+<p>Only the latest cutoff fee applies. Fees do not stack.</p>
+{{ fees.management_form }}{{ fees.non_form_errors }}
+<div id="fee-list">{% for fee in fees %}{% include "fee-row.html" %}{% endfor %}</div>
+<template id="fee-template">{% include "fee-row.html" with fee=fees.empty_form %}</template>
+<button type="button" id="add-fee" class="alt">+ Add late fee</button>
+{% endif %}
+{% if step == 4 %}<p>For example, two 5% discounts give 5% off with the better discount, 9.75% in sequence or 10% when added.</p>{% endif %}
+<button name="action" value="next">{% if step == 6 %}Open dashboard{% else %}Save & continue →{% endif %}</button>
+</form></section></main>
+{% endblock %}

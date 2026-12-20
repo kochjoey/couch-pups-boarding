@@ -1,0 +1,19 @@
+{% load cash %}
+<section class="panel cash-chart" data-chart>
+  <div class="line">
+    <h2>Cash flow</h2>
+    {% include "chart_types.html" %}
+  </div>
+  <div class="chart-caption">
+    <p>{% if year %}Monthly totals{% else %}Weekly totals for {{ first|date:"F" }}{% endif %} · Select a period to filter transactions</p>
+    <div class="key"><i class="swatch source-1"></i>In <i class="swatch out-color"></i>Out</div>
+  </div>
+  {% include "cash_plot.html" %}
+  <div class="bar-readout" aria-live="polite">
+    <strong data-key="title">Total</strong>
+    <span>In <b data-key="in">{{ received|usd }}</b></span>
+    <span>Out <b data-key="out">{{ paid_out|usd }}</b></span>
+    <span>Net <b data-key="net">{{ net|usd }}</b></span>
+  </div>
+  <a class="see-period" href="#transactions" hidden></a>
+</section>

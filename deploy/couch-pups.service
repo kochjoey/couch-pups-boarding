@@ -1,0 +1,21 @@
+[Unit]
+Description=Couch Pups Boarding
+After=network.target
+
+[Service]
+User=couchpups
+WorkingDirectory=/opt/couch-pups
+Environment=BOARD_DATA=/var/lib/couch-pups
+EnvironmentFile=-/etc/couch-pups.conf
+StateDirectory=couch-pups
+StateDirectoryMode=0700
+ExecStart=/opt/couch-pups/.venv/bin/python /opt/couch-pups/serve.py
+Restart=on-failure
+UMask=0077
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

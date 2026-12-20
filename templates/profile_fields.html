@@ -1,0 +1,15 @@
+{{ form.non_field_errors }}
+{% for title, fields in form.sections %}
+<section class="profile-group">
+  <h2>{{ title }}</h2>
+  <div class="fields">
+    {% for f in fields %}
+    <div class="field {% if f.name == 'address' or f.name == 'owner' or f.name == 'co_owner' or f.name == 'fixed' or f.name == 'picture' or f.name == 'remove' or f.field.widget.attrs.rows %}wide{% endif %}">
+      {% if f.name == "owner" %}{% include "dog_owner.html" with owner=form.selected_owner %}{% elif f.name == "co_owner" %}{% include "dog_owner.html" with owner=form.selected_co_owner %}{% else %}
+      {{ f.label_tag }}{% if f.field.required %} *{% endif %}{{ f.errors }}{{ f }}
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}

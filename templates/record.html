@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="panel editor">{% csrf_token %}
+{% if kind == "medication" %}<p>Enter one daily time per record. Follow the instructions supplied by the owner or veterinarian. Use a separate record for a different dose.</p>{% endif %}
+{% include "fields.html" %}<div class="actions"><button>Save</button><a href="/dog/{{ dog.pk }}/">Cancel</a></div></form>
+{% if pk %}<form class="confirm" method="post">{% csrf_token %}<button class="plain warn" name="remove" value="1">{% if kind == "vaccine" %}Delete vaccine record{% else %}Deactivate schedule{% endif %}</button></form>{% endif %}
+{% endblock %}

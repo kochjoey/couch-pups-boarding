@@ -1,0 +1,1 @@
+<a href="/receipts/{{ receipt.pk }}/" {% if receipt.is_pdf %}download{% else %}target="_blank" rel="noopener"{% endif %}>{% if receipt.is_pdf %}Download{% else %}View{% endif %} receipt{% if not forloop.first or not forloop.last %} {{ forloop.counter }}{% endif %} ({{ receipt.is_pdf|yesno:"PDF,JPG" }})</a>

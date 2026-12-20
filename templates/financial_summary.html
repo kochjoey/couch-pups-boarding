@@ -1,0 +1,58 @@
+{% load cash %}
+<section id="financial-summary">
+  <div class="section outer wrap">
+    <h2>Financial summary</h2>
+    <a href="/finance/?view=cash&amp;month={{ first|date:'Y-m' }}&amp;range={{ year|yesno:'year,month' }}">Finances {% include "icon.html" with i="chevron-right" %}</a>
+  </div>
+  <div class="panel cash-overview" {% if report.has_entries %}data-chart{% endif %}>
+    <div class="cash-heading">
+      {% with unit=year|yesno:"year,month" %}
+      <div class="cash-nav">
+        {% if report.prev %}<a class="btn alt" aria-label="Previous cash flow {{ unit }}" href="{% querystring cash_date=report.prev|date:'Y-m' %}#financial-summary">{% include 'icon.html' with i='chevron-left' %}</a>{% endif %}
+        <button type="button" class="plain cash-date" aria-haspopup="dialog" aria-controls="cash-picker" data-cash-date="{{ first|date:'Y-m' }}" data-unit="{{ unit }}">
+          {% if year %}{{ first|date:'Y' }}{% else %}{{ first|date:'F Y' }}{% endif %}
+          {% include 'icon.html' with i='chevron-right' %}
+        </button>
+        <dialog class="modal" id="cash-picker" aria-labelledby="cash-picker-title">
+          <div class="section">
+            <h2 id="cash-picker-title">Choose {{ unit }}</h2>
+            <button class="plain" type="button" data-close aria-label="Close">{% include 'icon.html' with i='x' %}</button>
+          </div>
+          <div class="line">
+            <button class="alt" type="button" data-back>{% include 'icon.html' with i='chevron-left' %}</button>
+            <div aria-live="polite">
+              <button class="plain" type="button" data-year><span></span>{% include 'icon.html' with i='chevron-right' %}</button>
+              <strong data-years></strong>
+            </div>
+            <button class="alt" type="button" data-next>{% include 'icon.html' with i='chevron-right' %}</button>
+          </div>
+          <div class="cash-options"></div>
+          <a href="{% querystring cash_date=None %}#financial-summary">This {{ unit }}</a>
+        </dialog>
+        <script src="/cash-picker.js?v=0226" defer></script>
+        {% if report.following %}<a class="btn alt" aria-label="Next cash flow {{ unit }}" href="{% querystring cash_date=report.following|date:'Y-m' %}#financial-summary">{% include 'icon.html' with i='chevron-right' %}</a>{% endif %}
+        {% if not report.current %}<a href="{% querystring cash_date=None %}#financial-summary">This {{ unit }}</a>{% endif %}
+      </div>
+      {% endwith %}
+      <div class="cash-period" role="group" aria-label="Cash flow period">
+        <a href="{% querystring cash='month' %}#financial-summary" {% if not year %}aria-current="true"{% endif %}>Month</a>
+        <a href="{% querystring cash='year' %}#financial-summary" {% if year %}aria-current="true"{% endif %}>Year</a>
+      </div>
+      {% if report.has_entries %}{% include 'chart_types.html' %}{% endif %}
+    </div>
+    {% if report.has_entries %}
+    <div class="cash-layout">
+      <div class="cash-totals" aria-live="polite">
+        <span data-key="title">{% if year %}Full year{% else %}Full month{% endif %}</span>
+        <strong data-key="net">{{ report.net|usd }}</strong>
+        <span>Net cash flow</span>
+        <div><i class="cash-dot source-1"></i>Money in <b data-key="in">{{ report.received|usd }}</b></div>
+        <div><i class="cash-dot out-color"></i>Money out <b data-key="out">{{ report.paid_out|usd }}</b></div>
+      </div>
+      {% include "cash_plot.html" with chart=report.chart %}
+    </div>
+    {% else %}
+    <p class="no-cash">No transactions recorded this {% if year %}year{% else %}month{% endif %}.</p>
+    {% endif %}
+  </div>
+</section>

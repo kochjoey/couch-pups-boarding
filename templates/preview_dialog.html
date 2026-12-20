@@ -1,0 +1,12 @@
+<dialog class="modal" id="schedule-dialog" aria-labelledby="event-title">
+  <div class="record-header">
+    <div class="grow">
+      <h2 id="event-title" tabindex="-1"></h2>
+      <div class="record-subtitle"></div>
+    </div>
+    <button class="plain" type="button" data-close aria-label="Close">{% include "icon.html" with i="x" %}</button>
+  </div>
+  <div class="record-error" role="alert"></div>
+  <div class="event-content"></div>
+</dialog>
+<script src="/record-dialog.js?v=0237" defer></script>

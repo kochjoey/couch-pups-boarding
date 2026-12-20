@@ -1,0 +1,12 @@
+<section id="notification-panel" aria-label="Notifications" tabindex="-1" hidden>
+  <div class="notice-top">
+    <h2>Notifications</h2>
+    <button type="button" data-action="delete-all" hidden>Delete all</button>
+    <button class="plain" type="button" aria-label="Close notifications" data-close-notices>{% include "icon.html" with i="x" %}</button>
+  </div>
+  <div class="notice-list" data-total="{{ inbox.total|default:0 }}" data-snapshot="{{ inbox.snapshot }}">{% if inbox %}{% include 'notifications.html' %}{% endif %}</div>
+  <button type="button" data-more-notices hidden>Load more</button>
+  <p class="notice-empty" role="status" hidden>You’re all caught up.</p>
+</section>
+<div id="notice-error" role="alert" hidden></div>
+<script src="/notifications.js?v=0241" defer></script>

@@ -1,0 +1,29 @@
+{% extends "money_base.html" %}
+{% load cash %}
+{% block subtitle %}<p>{% if owner %}<a href="/owner/{{ owner.pk }}/">{{ owner.name }}</a> · {% endif %}Choose a stay to record a deposit or payment.</p>{% endblock %}
+{% block actions %}<a href="/payments/">Back to payments</a>{% endblock %}
+{% block content %}
+<div class="money-page">
+  <section class="panel money-list" data-list>
+    {% if rows %}
+    <div class="report-controls">
+      <h2>Unpaid boarding stays</h2>
+      <div class="ledger-search"><input type="search" placeholder="Search dog or owner" aria-label="Search dog or owner" data-search></div>
+    </div>
+    {% for stay in rows %}
+      <a class="row" href="/stay/{{ stay.pk }}/payment/" data-item>
+        <div class="grow">{{ stay.names }} · {{ stay.dogs.all.0.owner.name }}
+          <span>{{ stay.start|date:"M j, Y" }} – {{ stay.end|date:"M j, Y" }} · #{{ stay.pk }} · {{ stay.status }}</span>
+        </div>
+        <div class="visit-amount">{{ stay.balance|usd }}{% if stay.deposit_left %}<span>Deposit due {{ stay.deposit_left|usd }}</span>{% endif %}</div>
+        {% include "icon.html" with i="chevron-right" %}
+      </a>
+    {% endfor %}
+    {% include "list_controls.html" %}
+    {% else %}
+      <h2>No unpaid boarding stays</h2>
+      <p>Boarding bookings with an open balance will appear here.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

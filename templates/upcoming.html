@@ -1,0 +1,45 @@
+<div class="section outer wrap">
+  <h2>Upcoming {{ section.label }}</h2>
+  {% if section.key == "meetings" %}
+  <a href="/meets/">All meetings {% include "icon.html" with i="chevron-right" %}</a>
+  {% else %}
+  <a href="/bookings/">All bookings {% include "icon.html" with i="chevron-right" %}</a>
+  {% endif %}
+</div>
+<div class="upcoming-controls">
+  <form method="post" action="/" class="range">
+    {% csrf_token %}
+    <input type="hidden" name="range" value="{{ section.key }}">
+    <select name="days" aria-label="Range for upcoming {{ section.label }}">
+      {% for n in section.options %}<option value="{{ n }}" {% if n == section.days %}selected{% endif %}>Next {{ n }} days</option>{% endfor %}
+    </select>
+    <noscript><button>Apply</button></noscript>
+  </form>
+  {% if upcoming %}
+  <span aria-live="polite">{% if upcoming.has_other_pages %}{{ upcoming.start_index }}–{{ upcoming.end_index }} of {% endif %}{{ upcoming.paginator.count }} {{ section.unit }}{{ upcoming.paginator.count|pluralize }}</span>
+  {% if upcoming.has_other_pages %}
+  <div role="navigation" aria-label="{{ section.singular }} pages" class="upcoming-pages">
+    <a aria-label="Previous {{ section.label }}" {% if upcoming.has_previous %}href="{{ section.previous }}"{% else %}aria-disabled="true"{% endif %}>{% include "icon.html" with i="chevron-left" %}</a>
+    {% for number, url in section.pages %}
+      {% if not url %}<span>…</span>
+      {% elif number == upcoming.number %}<a aria-current="page" tabindex="-1" aria-label="Page {{ number }}">{{ number }}</a>
+      {% else %}<a href="{{ url }}" aria-label="Page {{ number }}">{{ number }}</a>{% endif %}
+    {% endfor %}
+    <a aria-label="Next {{ section.label }}" {% if upcoming.has_next %}href="{{ section.next }}"{% else %}aria-disabled="true"{% endif %}>{% include "icon.html" with i="chevron-right" %}</a>
+  </div>
+  {% endif %}
+  {% else %}
+  <span>No {{ section.label }} in the next {{ section.days }} days.</span>
+  {% endif %}
+</div>
+{% if upcoming %}
+{% if section.key == "meetings" %}
+<div class="panel list">
+  {% for m in upcoming %}
+  <a class="row" href="/meet/{{ m.pk }}/" data-event="meet" aria-haspopup="dialog">{% include "avatar.html" with dog=m.dog %}<div class="grow">{{ m.dog.name }}<span>{{ m.dog.owner.name }}</span></div>{{ m.day }} · {{ m.time|time:"g:i A" }}</a>
+  {% endfor %}
+</div>
+{% else %}
+{% include "bookingrows.html" with rows=upcoming preview=section.key %}
+{% endif %}
+{% endif %}

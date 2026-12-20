@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block subtitle %}<p>Give each employee their own login and dashboard.</p>{% endblock %}
+{% block content %}
+{% if link %}
+<form class="panel team-link">
+  <h2>Invitation for {{ recipient.username }}</h2>
+  <p>Share this one-time link privately. It expires in 24 hours. The recipient sets their own password.</p>
+  <div class="tools"><input readonly aria-label="Invitation link" value="{{ link }}"><button type="button" class="copy">Copy link</button></div>
+  {% if 'http://' in link %}<p>Use this link only on your trusted local network. This connection uses HTTP.</p>{% endif %}
+</form>
+{% endif %}
+<div class="split equal">
+<form class="panel editor" method="post" autocomplete="off">{% csrf_token %}
+  <h2>Invite an employee</h2>
+  {{ form.as_p }}
+  <div class="actions"><button>{% include "icon.html" with i="plus" %}Create invitation</button></div>
+</form>
+<section class="panel team-roles">
+  <h2>Access by role</h2>
+  <h3>Care</h3>
+  <p>View client details and schedules, log daily care, check dogs in and out, and complete meet and greets. Prices are hidden.</p>
+  <h3>Coordinator</h3>
+  <p>Everything in Care, plus client intake, editing profiles and medical schedules, managing meetings and bookings, and viewing booking prices and balances.</p>
+  <h3>Administrator</h3>
+  <p>Full access, including accounts, settings, payments, invoices and reports.</p>
+</section>
+</div>
+<h2 class="outer">Accounts <em>{{ people|length }}</em></h2>
+<section class="panel list">
+{% for person in people %}
+<div class="row wrap member">
+  <div class="grow">
+    <strong>{{ person.username }}{% if person == user %} · You{% endif %}</strong>
+    <span>{% if not person.is_active %}Disabled{% elif not person.has_usable_password %}Awaiting setup{% else %}Active · Two-factor {{ person.secured|yesno:"on,off" }}{% endif %}</span>
+  </div>
+  {% if person.is_superuser %}<strong>Administrator</strong>
+  {% else %}
+  <form class="tools" method="post" action="/team/{{ person.pk }}/">{% csrf_token %}
+    <select name="role" aria-label="Role for {{ person.username }}">
+      <option value="care">Care</option><option value="coordinator" {% if person.is_staff %}selected{% endif %}>Coordinator</option>
+    </select>
+    <button class="alt" name="action" value="role">Save role</button>
+  </form>
+  {% if not person.has_usable_password %}
+  <form method="post" action="/team/{{ person.pk }}/">{% csrf_token %}
+    <button class="alt" name="action" value="invite">{% if person.is_active %}Replace link{% else %}Reinvite{% endif %}</button>
+  </form>
+  {% endif %}
+  {% if person.is_active %}
+  <form class="confirm" method="post" action="/team/{{ person.pk }}/">{% csrf_token %}
+    <button class="plain warn" name="action" value="disable">Disable access</button>
+  </form>
+  {% endif %}
+  {% endif %}
+</div>
+{% endfor %}
+</section>
+<p>Disabling access ends existing sessions. Reinvite the employee to set a new password. Their two-factor settings and history stay intact.</p>
+{% endblock %}

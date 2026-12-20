@@ -1,0 +1,4 @@
+<button type="button" class="alt" id="notice-bell" aria-expanded="false" aria-controls="notification-panel" aria-label="Notifications{% if inbox.unread %}, {{ inbox.unread }} unread{% endif %}" title="Notifications" data-token="{{ csrf_token }}">
+  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21a2.5 2.5 0 0 0 4 0"/></svg>
+  <span {% if not inbox.unread %}hidden{% endif %}>{{ inbox.unread }}</span>
+</button>

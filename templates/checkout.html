@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load l10n cash %}
+{% block subtitle %}<p>{{ s.names }} · Booking #{{ s.pk }} · {{ s.service }}</p>{% endblock %}
+{% block content %}
+<div class="split equal">
+  <section class="panel bill">
+    <div class="section"><h2>Pickup at {{ s.actual|time:"g:i A" }}</h2><a href="/stay/{{ s.pk }}/">Change time</a></div>
+    {% include "quote.html" %}
+    <div class="line">Booking payments, less refunds<b>${{ s.paid }}</b></div>
+    <div class="line balance">{% if credit > 0 %}Refund due<b>${{ credit|floatformat:2 }}</b>{% else %}{% if limit %}Balance before owner credit{% else %}Balance due{% endif %}<b>${{ s.balance|floatformat:2 }}</b>{% endif %}</div>
+    {% if s.tips %}<p>Tips already received · ${{ s.tips|floatformat:2 }}</p>{% endif %}
+  </section>
+  <form method="post" class="panel editor checkout-review">
+    {% csrf_token %}
+    <input type="hidden" name="pickup" value="{{ s.actual|time:'H:i' }}">
+    <input type="hidden" name="balance" value="{{ s.balance|unlocalize }}">
+    <input type="hidden" name="checkout" value="confirm">
+    <h2>Payment at pickup</h2>
+    {% if limit or applying %}
+    <div class="apply-credit" data-available="{{ available|unlocalize }}">
+      <input type="hidden" name="credit_owner" value="{{ credit_owner.pk }}">
+      <label class="record-option">
+        <input type="checkbox" name="use_credit" value="1" {% if applying %}checked{% endif %}>
+        <div>Apply owner credit<span>{{ credit_owner.name }} · {{ available|usd }} available</span></div>
+      </label>
+      <div class="credit-fields">
+        {{ credit_form.credit_amount.label_tag }}{{ credit_form.credit_amount.errors }}{{ credit_form.credit_amount }}
+        <div class="line" aria-live="polite">Balance after credit<b data-after-credit>{{ after_credit|usd }}</b></div>
+        <p data-credit-left></p>
+      </div>
+    </div>
+    {% endif %}
+    <label class="record-option"><input type="checkbox" name="record" value="1" {% if recording %}checked{% endif %}> <div data-payment-label>{% if s.balance > 0 %}Record a payment or tip{% else %}Record a tip{% endif %}</div></label>
+    <p class="skip-payment">{% if s.balance > 0 %}You can check out now and record the payment later.{% elif credit > 0 %}The refund will remain due on this booking.{% else %}This booking is paid in full.{% endif %}</p>
+    <fieldset class="payment-inputs">
+      {% include "fields.html" %}
+      {% include "transaction_total.html" %}
+    </fieldset>
+    <div class="actions"><button type="submit">Confirm checkout</button><a href="/stay/{{ s.pk }}/">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}

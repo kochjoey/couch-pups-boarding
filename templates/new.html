@@ -1,0 +1,11 @@
+<details class="add-event">
+  <summary class="btn" aria-label="Add">{% include "icon.html" with i="plus" %}Add{% include "icon.html" with i="chevron-right" %}</summary>
+  <div>
+    <a href="/stay/new/">{% include "icon.html" with i="calendar-check" %}New booking</a>
+    <a href="/meet/new/">{% include "icon.html" with i="handshake" %}New meet and greet</a>
+    {% if active == "home" %}
+    <a href="/dog/new/">{% include "icon.html" with i="paw-print" %}New dog</a>
+    <a href="/owner/new/">{% include "icon.html" with i="user-round" %}New owner</a>
+    {% endif %}
+  </div>
+</details>

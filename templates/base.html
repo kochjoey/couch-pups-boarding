@@ -1,0 +1,47 @@
+{% if not request.record_dialog %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title|default:"Welcome" }} · Couch Pups Boarding</title><link rel="icon" href="/couch-pups.svg?v=0231"><link rel="stylesheet" href="/style.css?v=0241"><script src="/pickers.js?v=0226" defer></script><script src="/app.js?v=0237" defer></script>{% if user.is_authenticated %}<link rel="stylesheet" href="/notifications.css?v=0241">{% endif %}{% block assets %}{% endblock %}
+{% block appearance %}{% if user.is_authenticated %}
+<link id="dark-theme" rel="stylesheet" href="/dark.css?v=0237" media="{% if user.dashboard.theme == 'dark' %}screen{% elif user.dashboard.theme == 'light' %}not all{% else %}screen and (prefers-color-scheme: dark){% endif %}">
+{% endif %}{% endblock %}</head>
+<body data-zone="{{ request.biz.zone }}">
+{% endif %}
+{% block shell %}
+{% if request.record_dialog %}<div data-record-view>{% else %}
+<header class="mobile"><a class="brand" href="/"><img src="/couch-pups.svg?v=0231" alt="">Couch Pups</a><button type="button" id="menu" aria-label="Menu" aria-expanded="false">{% include 'icon.html' with i="menu" %}</button></header>
+<aside id="sidebar">
+<a class="brand" href="/"><img src="/couch-pups.svg?v=0231" alt="">Couch Pups</a>
+<nav>
+<small>Workspace</small>
+{% include "nav.html" with key="home" href="/" i="layout-dashboard" text="Dashboard" %}
+{% include "nav.html" with key="care" href="/care/" i="clipboard-check" text="Daily care" %}
+{% include "nav.html" with key="calendar" href="/calendar/" i="calendar-days" text="Calendar" %}
+{% include "nav.html" with key="bookings" href="/bookings/" i="calendar-check" text="Bookings" %}
+{% include "nav.html" with key="meets" href="/meets/" i="handshake" text="Meet & greets" %}
+<small>Clients</small>
+{% include "nav.html" with key="dogs" href="/dogs/" i="paw-print" text="Dogs" %}
+{% include "nav.html" with key="owners" href="/owners/" i="users" text="Owners" %}
+{% if request.can_manage %}{% include "nav.html" with key="invites" href="/invites/" i="notebook-pen" text="Client intake" %}{% endif %}
+{% include "nav.html" with key="health" href="/vaccinations/" i="shield-check" text="Vaccinations" %}
+{% if user.is_superuser %}
+<small>Business</small>
+{% include "nav.html" with key="payments" href="/payments/" i="wallet" text="Payments" %}
+{% include "nav.html" with key="finance" href="/finance/" i="chart-no-axes-combined" text="Finances" %}
+{% include "nav.html" with key="settings" href="/settings/" i="settings" text="Settings" %}
+{% include "nav.html" with key="team" href="/team/" i="users" text="Team" %}
+{% else %}
+<small>Account</small>
+{% include "nav.html" with key="settings" href="/settings/appearance/" i="settings" text="Settings" %}
+{% endif %}
+</nav>
+<footer><a href="/security/"><b class="avatar">{{ user.username|first|upper }}</b><div><strong>{{ user.username }}</strong><span>{{ request.biz.name }}</span></div></a><form method="post" action="/logout/">{% csrf_token %}<button class="plain" title="Sign out" aria-label="Sign out">{% include "icon.html" with i="log-out" %}</button></form></footer>
+</aside>
+<main>
+{% endif %}
+{% for message in messages %}<p role="status" class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}
+<div class="heading"><div><h1>{{ title }}</h1>{% block subtitle %}{% endblock %}</div><div class="actions">{% if not request.record_dialog %}{% include "notification_button.html" %}{% endif %}{% block actions %}{% endblock %}</div></div>
+{% block content %}{% endblock %}
+{% if request.record_dialog %}</div>{% else %}</main>
+{% include "notification_panel.html" %}
+{% include "preview_dialog.html" %}
+{% endif %}
+{% endblock %}{% if not request.record_dialog %}</body></html>{% endif %}

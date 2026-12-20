@@ -1,0 +1,29 @@
+{% extends "money_base.html" %}
+{% load cash %}
+{% block subtitle %}<p><a href="/owner/{{ batch.owner_id }}/">{{ batch.owner.name }}</a> · Daycare payment #{{ batch.pk }}</p>{% endblock %}
+{% block actions %}
+<a href="/payments/">Back to payments</a>
+{% if lines %}<a class="btn" href="{% url 'daycare-invoice' batch.pk %}">View invoice</a>{% endif %}
+{% endblock %}
+{% block content %}
+<div class="money-page">
+  <section class="panel bill editor">
+    {% if lines %}
+    <div class="report-controls"><h2>{{ total|usd }} received</h2><b>{{ lines.0.method }} · {{ lines.0.day|date:"M j, Y" }}</b></div>
+    <p>{{ lines|length }} visit{{ lines|length|pluralize }}{% if tip %} · Includes {{ tip|usd }} tip{% endif %}{% if lines.0.notes %} · {{ lines.0.notes }}{% endif %}</p>
+    {% for line in lines %}
+    <a class="row" href="/stay/{{ line.stay_id }}/">
+      <div class="grow">{{ line.stay.names }}<span>{{ line.stay.start|date:"M j, Y" }} · Booking #{{ line.stay_id }}</span></div>
+      <div class="visit-amount">{{ line.amount|usd }}{% if line.tip %}<span>+ {{ line.tip|usd }} tip</span>{% endif %}</div>
+      {% include 'icon.html' with i='chevron-right' %}
+    </a>
+    {% endfor %}
+    <details class="credit-history">
+      <summary>Correct a recording mistake</summary>
+      <p>Undo removes this payment from all listed bookings. To record a refund, open the individual booking.</p>
+      <form method="post" class="confirm">{% csrf_token %}<button class="plain warn" name="undo" value="1">Undo payment record</button></form>
+    </details>
+    {% else %}<h2>This payment record was removed.</h2>{% endif %}
+  </section>
+</div>
+{% endblock %}

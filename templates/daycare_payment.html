@@ -1,0 +1,48 @@
+{% extends "money_base.html" %}
+{% load cash l10n %}
+{% block subtitle %}<p><a href="/owner/{{ owner.pk }}/">{{ owner.name }}</a> · {{ owner.phone }}</p>{% endblock %}
+{% block actions %}<a href="/payments/daycare/">Change owner</a>{% endblock %}
+{% block content %}
+{% if visits %}
+<form method="post" class="money-page daycare-payment" data-daycare-payment>
+  {% csrf_token %}{{ form.request_id }}
+  {% if form.errors %}<div class="notice warn">Review the payment below. Nothing has been recorded.{{ form.non_field_errors }}{{ form.request_id.errors }}</div>{% endif %}
+  <div class="batch-grid">
+    <section class="panel">
+      <div class="report-controls"><h2>Unpaid daycare visits</h2>
+        <button type="button" class="plain" data-select-all>Select all</button>
+      </div>
+      <p>Select a week or individual dates. Partial payments go to the earliest visits first.</p>
+      {% regroup visits by week as weeks %}
+      {% for week in weeks %}
+      <fieldset class="visit-week">
+        <legend><label><input type="checkbox" data-week> Week of {{ week.grouper|date:"M j, Y" }}</label></legend>
+        {% for stay in week.list %}
+          <label class="row visit-option">
+            <input type="checkbox" name="visits" value="{{ stay.choice }}" data-due="{{ stay.remaining|unlocalize }}" {% if stay.selected %}checked{% endif %}>
+            <div class="grow">{{ stay.start|date:"D, M j" }} · {{ stay.names }}<span>{{ stay.arrival|time:"g:i A" }} – {{ stay.departure|time:"g:i A" }} · #{{ stay.pk }} · {{ stay.status }}</span></div>
+            <div class="visit-amount">{{ stay.remaining|usd }}<span data-applied></span></div>
+          </label>
+        {% endfor %}
+      </fieldset>
+      {% endfor %}
+    </section>
+    <section class="panel editor batch-payment">
+      <h2>Payment details</h2>
+      <div class="line selected-visits"><div data-count-selected>Selected balance</div><b data-selected-total>$0.00</b></div>
+      <div class="fields">
+      {% for field in form.visible_fields %}
+        <div class="field {% if field.name == 'notes' %}wide{% endif %}">
+          {{ field.label_tag }}{% if field.field.required %} *{% endif %}{{ field.errors }}{{ field }}
+        </div>
+      {% endfor %}
+      </div>
+      <p>Enter one tip for the entire payment. It will appear on the first visit.</p>
+      {% include 'transaction_total.html' %}
+      <div class="line" aria-live="polite" data-remaining></div>
+      <div class="actions"><button>Record payment</button><a href="/payments/">Cancel</a></div>
+    </section>
+  </div>
+</form>
+{% else %}<section class="panel"><h2>No unpaid daycare visits</h2><p><a href="/payments/">Back to payments</a></p></section>{% endif %}
+{% endblock %}

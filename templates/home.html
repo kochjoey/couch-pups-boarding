@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load cash %}
+{% block assets %}
+{% if financial %}{% include "cash_assets.html" %}{% endif %}
+<link rel="stylesheet" href="/dashboard.css?v=0238">
+{% endblock %}
+{% block subtitle %}<p>{{ today|date:"l, F j, Y" }}</p>{% endblock %}
+{% block actions %}
+<a class="btn alt customize" href="/dashboard/customize/" data-customize aria-haspopup="dialog" aria-label="Customize dashboard" title="Customize dashboard">{% include "icon.html" with i="sliders" %}</a>
+{% if request.can_manage %}{% include "new.html" %}{% endif %}
+{% endblock %}
+{% block content %}
+{% if user.is_superuser and request.biz.setup_step %}<a class="notice" href="/welcome/{{ request.biz.setup_step }}/">Continue setup →</a>{% endif %}
+<div class="dashboard">
+{% for key, section in layout %}
+{% if key == "schedule" %}
+<section class="agenda">
+<div class="section outer wrap"><h2>Today’s schedule <em>{% with count=inbox.confirmations|length %}{{ events|length|add:count }}{% endwith %}</em></h2><a href="/calendar/">Calendar {% include 'icon.html' with i='chevron-right' %}</a></div>
+<div class="panel list"><div class="scroll">
+{% for t,kind,label,name,d,url in events %}
+<div class="schedule-row">
+<a class="event" data-event="{{ kind }}" aria-haspopup="dialog" href="{{ url }}"><time>{{ t|time:"g:i A" }}</time>{% include "avatar.html" with dog=d %}<div class="grow"><strong>{{ name }}</strong><span>{{ d.owner.name }}</span></div><b class="tag {{ kind }}">{{ label }}</b>{% include "icon.html" with i="chevron-right" %}</a>
+</div>
+{% endfor %}
+</div>
+<div class="scroll" id="schedule-confirmations" data-today="{{ events|length }}">{% include "confirmations.html" %}</div>
+{% if not events %}
+<div class="settled"{% if inbox.confirmations %} hidden{% endif %}>
+  {% include "icon.html" with i="circle-check" %}
+  Nothing left on today’s schedule
+</div>
+{% endif %}
+</div>
+</section>
+{% elif key == "rounds" %}
+<div class="care-block">
+<section class="rounds{% if groups|length == 2 %} three-tasks{% endif %}{% if widgets.compact_care %} compact{% endif %}" aria-label="Daily care">
+  <h2><a href="/care/">Daily care</a></h2>
+  {% for g in groups %}
+    <a class="care-item" data-care-task="{{ g.code }}" aria-haspopup="dialog" href="/care/{% if dogs %}#{{ g.code }}{% endif %}">
+      {% if g.code == "am" %}{% include "icon.html" with i="sun" %}{% elif g.code == "pm" %}{% include "icon.html" with i="moon" %}{% else %}{% include "icon.html" with i="message-circle-heart" %}{% endif %}
+      <div><div class="line">{{ g.label }} <b>{{ g.count }}/{{ g.rows|length }}</b></div>
+      {% if not widgets.compact_care %}<progress aria-label="{{ g.label }}" value="{{ g.count }}" max="{{ g.rows|length|default:1 }}"></progress>{% endif %}</div>
+    </a>
+    {% if g.code == "pm" %}
+    <a id="care-doses" aria-live="polite" data-refresh="{{ refresh_doses|default:'' }}" class="care-item" data-care-task="medications" aria-haspopup="dialog" href="/care/{% if dogs %}#medications{% endif %}">
+      {% include "icon.html" with i="capsule" %}
+      <div>
+        <div class="line">Medications{% if pending %}<small>{{ pending }} due</small>{% endif %}<b>{{ handled_doses }}/{{ scheduled_doses }}</b></div>
+        {% if not widgets.compact_care %}<progress aria-label="Doses handled today" value="{{ handled_doses }}" max="{{ scheduled_doses|default:1 }}"></progress>{% endif %}
+      </div>
+    </a>
+    {% endif %}
+  {% endfor %}
+</section>
+</div>
+{% elif key == "gallery" %}
+<section id="currently-here">
+  <div class="section outer"><h2>Currently here <em>{{ dogs|length }}</em></h2><a href="/dogs/">All dogs {% include 'icon.html' with i='chevron-right' %}</a></div>
+  {% if dogs %}
+  <div class="gallery">
+    {% for dog in dogs %}
+    <a class="card" data-event="dog" aria-haspopup="dialog" href="/dog/{{ dog.pk }}/">
+      {% include 'avatar.html' %}
+      <div class="care-flags">
+        {% if dog.allergies.strip %}<i role="img" aria-label="Allergies" title="Allergies · {{ dog.allergies }}">{% include "icon.html" with i="allergy" %}</i>{% endif %}
+        {% if dog.scheduled_today or dog.meds.strip %}<i role="img" aria-label="Medications" title="{% if dog.scheduled_today %}Medication scheduled today{% else %}Medication notes on file{% endif %}" class="med-flag">{% include "icon.html" with i="capsule" %}</i>{% endif %}
+      </div>
+      <div class="caption"><div><strong>{{ dog.name }}</strong><span>{{ dog.breed|default:dog.owner.name }}</span></div>{% include 'icon.html' with i='chevron-right' %}</div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}<div class="panel welcome"><img src="/couch-pups.svg?v=0231" alt=""><div><h3>No dogs checked in</h3><p>Check in a booking to add the dogs to this gallery and today’s care list.</p></div><a href="/bookings/">View bookings →</a></div>{% endif %}
+</section>
+{% elif section %}
+<section id="{{ section.anchor }}" data-upcoming="{{ section.key }}" aria-label="Upcoming {{ section.label }}">
+  {% include "upcoming.html" with upcoming=section.upcoming %}
+</section>
+{% elif key == "collections" %}
+<section id="unpaid">
+  <div class="section outer wrap"><h2>Overdue payments <em>{{ unpaid_count }}</em></h2>
+    {% if unpaid %}<a href="/payments/?show=completed#balances">View all · {{ unpaid_total|usd }} {% include 'icon.html' with i='chevron-right' %}</a>{% endif %}
+  </div>
+  <div class="panel list">
+    {% for stay in unpaid %}
+    <div class="row wrap">
+      <a class="grow line" data-event="payment" aria-haspopup="dialog" href="/stay/{{ stay.pk }}/"><div>{{ stay.names }}<span>{{ stay.dogs.all.0.owner.name }} · {{ stay.service }} · {{ stay.end|date:"M j, Y" }}</span></div>
+      <strong>{{ stay.remaining|usd }}</strong></a>
+      <a class="btn alt" data-event="payment-entry" aria-haspopup="dialog" href="/stay/{{ stay.pk }}/payment/">Record payment</a>
+    </div>
+    {% empty %}<div class="settled">{% include "icon.html" with i="circle-check" %}All checked-out bookings are paid.</div>{% endfor %}
+  </div>
+</section>
+{% elif key == "payments" %}
+{% include "financial_summary.html" with report=financial first=financial.first year=financial.year %}
+{% elif key == "calendar" %}
+<section id="dashboard-calendar">
+<div class="section outer"><h2>Calendar</h2><a href="/calendar/?month={{ first|date:'Y-m' }}&show={{ mode }}">Full calendar {% include 'icon.html' with i='arrow-up-right' %}</a></div>
+{% include "month.html" with embedded=True anchor="#dashboard-calendar" %}
+</section>
+{% endif %}
+{% empty %}
+<section class="panel"><a href="/dashboard/customize/" data-customize>Choose dashboard sections →</a></section>
+{% endfor %}
+</div>
+
+<dialog class="modal" id="dashboard-dialog" aria-labelledby="custom-title">
+  {% include "dashboard_form.html" with popup=True %}
+</dialog>
+{% endblock %}

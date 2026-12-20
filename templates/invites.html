@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block actions %}<form method="post">{% csrf_token %}<button>+ Create link</button></form>{% endblock %}
+{% block content %}
+<section class="panel list"><h2>One-time client forms</h2><p>Share each link privately with one new household. Each form creates an owner and one dog. Links expire in seven days.</p>
+{% for l in links %}<form class="row wrap" method="post">{% csrf_token %}<div class="grow"><strong>Created {{ l.created }}</strong><input readonly aria-label="Client link" value="{{ origin }}/intake/{{ l.nonce }}/"></div><button type="button" class="copy">Copy</button><button name="revoke" value="{{ l.pk }}" class="alt">Revoke</button></form>
+{% empty %}<p>No active links.</p>{% endfor %}
+{% if 'http://' in origin %}<p class="notice">Local preview. Set the public HTTPS address before sending links.</p>{% endif %}</section>
+{% endblock %}

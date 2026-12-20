@@ -1,0 +1,46 @@
+{% load cash %}
+<section class="panel forecast" id="forecast">
+  <div class="report-controls">
+    <div>
+      <h2>Upcoming collections</h2>
+      <p>Upcoming pickups from {{ today|date:"M j, Y" }} · {{ forecast.count }} booking{{ forecast.count|pluralize }}</p>
+    </div>
+    {% if forecast.count %}
+    <div class="forecast-total"><strong>{{ forecast.remaining|usd }}</strong> left to collect</div>
+    {% endif %}
+  </div>
+  {% if forecast.count %}
+  <p>Balances are grouped by pickup month. Payments and applied credits reduce what’s left to collect.</p>
+  <div class="forecast-row forecast-head">
+    <b>Pickup month</b><b>Booked</b><b><i class="swatch source-2"></i>Already paid</b><b><i class="swatch source-1"></i>Left to collect</b>
+  </div>
+  {% for month in forecast.months %}
+  {% if forloop.counter == 4 %}<details class="later-months"><summary>Show {{ forecast.months|length|add:"-3" }} later month{{ forecast.months|length|add:"-3"|pluralize }} with bookings</summary>{% endif %}
+  {% if month.visits %}<details class="forecast-month"><summary class="forecast-row">{% else %}<div class="forecast-row no-visits">{% endif %}
+    <div class="month-name">{% if month.visits %}{% include "icon.html" with i="chevron-right" %}{% endif %}{{ month.day|date:"M Y" }}</div>
+    <div class="forecast-bar">
+      <svg width="100%" height="10" aria-hidden="true">
+        <rect width="{{ month.booked_width }}%" height="10" class="source-1"></rect>
+        <rect width="{{ month.paid_width }}%" height="10" class="source-2"></rect>
+      </svg>
+    </div>
+    <div><span>Booked</span>{{ month.booked|usd }}</div>
+    <div><span>Already paid</span>{{ month.paid|usd }}</div>
+    <div class="expected"><span>Left to collect</span>{{ month.remaining|usd }}</div>
+  {% if month.visits %}
+    </summary>
+    {% for visit in month.visits %}
+      <a href="/stay/{{ visit.pk }}/" class="forecast-visit">
+        <div>{{ visit.names }}<span>{{ visit.service }} · Pickup {{ visit.end|date:"M j" }} · {{ visit.total|usd }} booked</span></div>
+        <div>{% if visit.expected %}{{ visit.expected|usd }} left{% else %}Paid in full{% endif %}</div>
+        {% include "icon.html" with i="chevron-right" %}
+      </a>
+    {% endfor %}
+  </details>
+  {% else %}</div>{% endif %}
+  {% if forloop.last and forloop.counter >= 4 %}</details>{% endif %}
+  {% endfor %}
+  {% else %}
+    <p>No upcoming bookings yet. Scheduled boarding and daycare visits will appear here by pickup month.</p>
+  {% endif %}
+</section>

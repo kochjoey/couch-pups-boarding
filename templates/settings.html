@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block actions %}<a href="/welcome/1/">Setup guide</a><a class="btn alt" href="/maintenance/">Backups & updates</a><a class="btn alt" href="/security/">{% include "icon.html" with i="shield-check" %}Password & two-factor</a>{% endblock %}
+{% block content %}
+{% include "appearance.html" %}
+<div class="split"><form method="post" class="panel editor">{% csrf_token %}<h2>Business & rates</h2><p>Times outside your usual hours show warnings. Leave any limit blank to omit it.</p>
+{% include "fields.html" %}<p>Use zero to disable a deposit or discount. Additional-dog discounts apply to every dog after the first. Discounts exclude fees. The deposit uses the quoted total. Saved quotes retain their rules.</p><button>Save settings</button></form>
+<div>
+<form method="post" class="panel editor" id="daily-updates">{% csrf_token %}
+  {% include "daily_updates.html" %}
+  <button>Save daily updates</button>
+</form>
+<form method="post" class="panel editor outer" id="reporting">{% csrf_token %}
+  <h2>Financial reporting</h2>
+  <p>Choose which report opens first in <a href="/finance/">Finances</a>. All three totals stay visible.</p>
+  {{ report_form.reporting_method.label_tag }}{{ report_form.reporting_method.errors }}{{ report_form.reporting_method }}
+  <button>Save preference</button>
+</form>
+<section class="panel list outer"><h2>Late pickup</h2><p>Only the latest cutoff fee applies. Fees do not stack.</p>
+{% for rule in rules %}<a class="row" href="/late/{{ rule.pk }}/edit/">{{ rule.service }} · after {{ rule.cutoff|time:"g:i A" }} · ${{ rule.amount }} {{ rule.per_dog|yesno:"per dog,per booking" }}</a>{% empty %}<p>No automatic fees.</p>{% endfor %}<a href="/late/new/">+ Add rule</a></section>
+<section class="panel list outer"><h2>Holiday nights</h2><p>Add date ranges for the higher nightly rate. Both dates are included.</p>
+{% for h in holidays %}<a class="row" href="/holiday/{{ h.pk }}/edit/">{{ h.name }} · {{ h.start }} – {{ h.end }}</a>{% empty %}<p>No holiday dates scheduled.</p>{% endfor %}<a href="/holiday/new/">+ Add holiday</a></section></div></div>
+{% endblock %}

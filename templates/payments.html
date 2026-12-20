@@ -1,0 +1,62 @@
+{% extends "money_base.html" %}
+{% load cash %}
+{% block subtitle %}<p>Booking balances across all dates, including upcoming stays.</p>{% endblock %}
+{% block actions %}<a class="btn alt" href="/finance/">{% include "icon.html" with i="chart-no-axes-combined" %}Finances</a>{% include "record_payment.html" %}{% endblock %}
+{% block content %}
+<div class="money-page">
+  <div class="metrics">
+    <a class="panel highlight" href="?show=open#balances">
+      <h3><i class="money-icon">{% include "icon.html" with i="wallet" %}</i>Outstanding balance</h3>
+      <strong>{{ outstanding|usd }}</strong>
+      <p>{{ owed_count }} unpaid booking{{ owed_count|pluralize }}</p>
+    </a>
+    <a class="panel" href="?show=deposits#balances">
+      <h3><i class="money-icon amber">{% include "icon.html" with i="clock-3" %}</i>Deposits due</h3>
+      <strong>{{ deposits|usd }}</strong>
+      <p>{{ deposit_count }} booking{{ deposit_count|pluralize }} awaiting a deposit</p>
+    </a>
+    <a class="panel" href="?show=credits#balances">
+      <h3><i class="money-icon">{% include "icon.html" with i="arrow-down-left" %}</i>Refunds due</h3>
+      <strong>{{ credits|usd }}</strong>
+      <p>{{ credit_count }} booking{{ credit_count|pluralize }} · Overpayments and paid cancellations</p>
+    </a>
+  </div>
+  <details class="panel credit-owners">
+    <summary>Owner credits <em>{{ credit_owners|length }}</em></summary>
+    <p>Use these credits at checkout. To issue credit, <a href="/owners/">open an owner profile</a>.</p>
+    {% for account in credit_owners %}
+      <a class="row" href="/owner/{{ account.pk }}/#credit"><div class="grow">{{ account.name }}<span>{{ account.phone }}</span></div>{{ account.available_credit|usd }} {% include "icon.html" with i="chevron-right" %}</a>
+    {% endfor %}
+  </details>
+  <section class="panel money-list" id="balances" data-list>
+    <div class="report-controls">
+      <div class="switcher">
+        <a href="?show=open" {% if mode == 'open' %}aria-current="page"{% endif %}>Open</a>
+        <a href="?show=completed" {% if mode == "completed" %}aria-current="page"{% endif %}>Overdue</a>
+        <a href="?show=deposits" {% if mode == 'deposits' %}aria-current="page"{% endif %}>Deposits</a>
+        <a href="?show=credits" {% if mode == 'credits' %}aria-current="page"{% endif %}>Refunds</a>
+        <a href="?show=all" {% if mode == 'all' %}aria-current="page"{% endif %}>All bookings</a>
+      </div>
+      {% if rows %}<div class="ledger-search"><input type="search" data-search placeholder="Search dog or owner" aria-label="Search dog or owner"></div>{% endif %}
+    </div>
+    {% if rows %}
+    <div class="dues-head"><div>Dog &amp; owner</div><div>Booking</div><div>Status</div><div>Balance</div><div></div></div>
+    {% for s in rows %}
+    <div class="dues-item" data-item>
+      <a class="person" href="/stay/{{ s.pk }}/">{% include "avatar.html" with dog=s.dogs.all.0 %}<div>{{ s.names }}<span>{{ s.dogs.all.0.owner.name }}</span></div></a>
+      <div class="dues-booking">{{ s.start|date:"M j" }}{% if s.end != s.start %} – {{ s.end|date:"M j" }}{% endif %}, {{ s.end|date:"Y" }}<span>{{ s.service }} · #{{ s.pk }}</span></div>
+      <div class="dues-status"><b class="tag {{ s.status }}">{{ s.status }}</b></div>
+      <div class="ledger-amount">{% if s.credit %}{{ s.credit|usd }}<span>Refund due</span>{% elif s.remaining %}{{ s.remaining|usd }}{% if s.deposit_open %}<span>Deposit due {{ s.deposit_open|usd }}</span>{% elif s.deposit_received %}<span>Deposit received {{ s.deposit_received|usd }}</span>{% endif %}{% else %}<span>{% if s.status == "Cancelled" %}Closed{% else %}Paid in full{% endif %}</span>{% endif %}</div>
+      <a class="btn alt due-action" href="/stay/{{ s.id }}/payment/">{% if s.credit %}Refund{% elif s.remaining %}Record payment{% else %}Tip or refund{% endif %}</a>
+    </div>
+    {% endfor %}
+    {% include 'list_controls.html' %}
+    {% else %}
+    <div class="money-empty">{% include "icon.html" with i="circle-check" %}
+      <h3>{% if mode == 'open' %}All caught up. No open balances.{% elif mode == "completed" %}All checked-out bookings are paid.{% elif mode == "credits" %}No refunds due.{% elif mode == 'deposits' %}No deposits due.{% else %}No bookings yet.{% endif %}</h3>
+      {% if mode != 'all' %}<a href="?show=all">See all bookings →</a>{% else %}<a href="/stay/new/">Create a booking →</a>{% endif %}
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

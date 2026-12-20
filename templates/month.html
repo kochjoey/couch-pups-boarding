@@ -1,0 +1,71 @@
+<div class="section wrap calendar-controls"><div class="tools"><a class="btn alt" aria-label="Previous month" href="{% querystring month=prev|date:'Y-m' show=mode %}{{ anchor }}">‹</a><h2>{{ first|date:"F Y" }}</h2><a class="btn alt" aria-label="Next month" href="{% querystring month=following|date:'Y-m' show=mode %}{{ anchor }}">›</a><a href="{% querystring month=None show=mode %}{{ anchor }}">Today</a>
+{% if crowded %}<button type="button" class="plain expand-month" hidden aria-label="Expand all weeks" title="Expand all weeks">{% include "icon.html" with i="chevrons-up-down" %}<span>Expand all</span></button>{% endif %}
+</div>
+<div class="calendar-filters"><div class="tabs"><a class="{% if mode == 'all' %}on{% endif %}" href="{% querystring month=first|date:'Y-m' show=None %}{{ anchor }}">Combined</a><a class="{% if mode == 'bookings' %}on{% endif %}" href="{% querystring month=first|date:'Y-m' show='bookings' %}{{ anchor }}">Bookings</a><a class="{% if mode == 'meets' %}on{% endif %}" href="{% querystring month=first|date:'Y-m' show='meets' %}{{ anchor }}">Meet & greets</a></div>
+{% if not embedded and request.can_manage %}{% include "new.html" %}{% endif %}
+</div></div>
+<section class="panel calendar" aria-label="{{ first|date:'F Y' }}">
+  <div class="weekdays">{% for ch in "SMTWTFS" %}<strong>{{ ch }}</strong>{% endfor %}</div>
+  {% for week in weeks %}
+  <div class="week">
+    <div class="week-dates">
+      {% for day,load in week.days %}
+      <div class="{% if day == today %}today{% elif day.month != first.month %}muted{% endif %}">
+        {% if embedded or not request.can_manage %}<strong{% if day == today %} aria-current="date"{% endif %}>{{ day.day }}</strong>{% else %}<a{% if day == today %} aria-current="date"{% endif %} href="/stay/new/?start={{ day|date:'Y-m-d' }}" aria-label="New booking on {{ day|date:'F j, Y' }}">{{ day.day }}</a>{% endif %}
+        {% if load and request.biz.capacity %}<span class="load {% if load > request.biz.capacity %}warn{% endif %}">{{ load }}/{{ request.biz.capacity }}{% if load > request.biz.capacity %} over{% endif %}</span>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="week-content">
+    <div class="week-bars" id="week-{{ forloop.counter }}">
+      {% for bar in week.bars %}
+      {% with s=bar.stay m=bar.meeting %}
+      {% if m %}
+      <a{% if bar.overflow %} data-overflow{% endif %} class="cal-bar meet {% if m.completed %}finished {% endif %}col-{{ bar.column }}" href="/meet/{{ m.pk }}/" data-event="meet" aria-haspopup="dialog" title="{% if m.completed %}Completed · {% endif %}Meet &amp; greet · {{ m.dog.name }} · {{ m.day }} at {{ m.time|time:'g:i A' }}">
+        {% if m.completed %}<b aria-label="Completed">✓</b>{% endif %}
+        <span>{{ m.time|time:"g:i A" }} · {{ m.dog.name }}</span>
+        <span class="compact-name">{{ m.dog.first_name }}<small>{{ m.time|time:"g:ia" }}</small></span>
+      </a>
+      {% elif s.service == 'Daycare' %}
+      <a{% if bar.overflow %} data-overflow{% endif %} class="cal-bar daycare {{ bar.status|slugify }} col-{{ bar.column }}" href="/stay/{{ s.pk }}/" data-event="booking" aria-haspopup="dialog" aria-label="{{ bar.status }} · Daycare · {{ bar.dog.name }}" title="{{ bar.status }} · Daycare · {{ bar.dog.name }} · {{ s.start }} · {{ s.arrival|time:'g:i A' }} – {{ s.departure|time:'g:i A' }}">
+        {% if s.status == 'Completed' %}{% include "icon.html" with i="check" %}{% endif %}
+        <span>Day · {{ bar.dog.name }}</span>
+        <span class="compact-name">{{ bar.dog.first_name }}</span>
+      </a>
+      {% else %}
+      <a{% if bar.overflow %} data-overflow{% endif %} class="cal-bar boarding {{ bar.status|slugify }} col-{{ bar.column }} span-{{ bar.span }}{% if bar.continued %} continued{% endif %}{% if bar.continues %} continues{% endif %}"
+         href="/stay/{{ s.pk }}/" data-event="booking" aria-haspopup="dialog" title="{{ bar.status }} · {{ bar.dog.name }} · {{ s.start|date:"M j, Y" }} at {{ s.arrival|time:'g:i A' }} – {{ s.end|date:'M j, Y' }} at {{ s.departure|time:'g:i A' }}"
+         aria-label="{{ bar.status }} · {{ bar.dog.name }}, check-in {{ s.start|date:"M j, Y" }} at {{ s.arrival|time:'g:i A' }}, check-out {{ s.end|date:'M j, Y' }} at {{ s.departure|time:'g:i A' }}">
+        {% if not bar.continued %}<b>↓</b>{% endif %}
+        {% if s.status == 'Completed' %}{% include "icon.html" with i="check" %}{% endif %}
+        <span>{{ bar.dog.name }}</span>
+        {% if bar.span == 1 %}<span class="compact-name">{{ bar.dog.first_name }}</span>{% endif %}
+        {% if not bar.continues %}<b class="departure">↑</b>{% endif %}
+      </a>
+      {% endif %}
+      {% endwith %}
+      {% endfor %}
+    </div>
+    {% if week.more %}
+    <div class="week-overflow" hidden>
+      {% for column,day,count in week.more %}
+      <button type="button" class="plain week-more col-{{ column }}" aria-controls="week-{{ forloop.parentloop.counter }}" aria-label="Show {{ count }} more {{ count|pluralize:'entry,entries' }} on {{ day|date:'F j' }} by expanding this week">+{{ count }}<span> more</span></button>
+      {% endfor %}
+      <button type="button" class="plain week-less" aria-controls="week-{{ forloop.counter }}">Collapse week {% include "icon.html" with i="chevron-right" %}</button>
+    </div>
+    {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+{% if crowded %}<script src="/calendar.js?v=0241" defer></script>{% endif %}
+<p class="calendar-key">
+  {% if mode != 'meets' %}
+    <b>↓ Check-in</b><b>↑ Check-out</b>
+    <b class="boarding">Boarding</b><b class="daycare">Daycare</b>
+    <b class="checked-in">Checked in</b>
+    <b class="checked-out">{% include "icon.html" with i="check" %} Checked out</b>
+  {% endif %}
+  {% if mode != 'bookings' %}<b class="meet">Meet &amp; greet</b>{% endif %}
+  {% if not embedded and request.can_manage %} Select a date to start a booking.{% endif %}
+</p>

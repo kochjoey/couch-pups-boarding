@@ -1,0 +1,10 @@
+<form method="post" action="/meet/{{ meeting.pk }}/completion/" class="meet-action">
+  {% csrf_token %}
+  <input type="hidden" name="show" value="{{ mode }}">
+  <input type="hidden" name="q" value="{{ q }}">
+  {% if meeting.completed %}
+    <button class="alt" name="completion" value="0">Reopen</button>
+  {% else %}
+    <button class="alt" name="completion" value="1">{% include "icon.html" with i="check" %}Mark complete</button>
+  {% endif %}
+</form>

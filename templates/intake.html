@@ -1,0 +1,5 @@
+{% extends "public.html" %}
+{% block box %}
+{% if complete %}<section class="panel"><h1>Thank you!</h1><p>Your details have been saved. You can close this page.</p></section>
+{% else %}<form method="post" enctype="multipart/form-data" class="panel editor">{% csrf_token %}<h1>Boarding intake</h1><p>Tell us about yourself and your dog. Fields marked * are required.</p>{% include "profile_fields.html" with form=owner %}{% include "profile_fields.html" with form=dogform %}<button>Submit details</button></form>{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+<form method="post" action="/dashboard/customize/" class="dashboard-form">
+  {% csrf_token %}
+  {% if popup %}
+  <div class="section">
+    <h2 id="custom-title">Customize dashboard</h2>
+    <button class="plain" type="button" data-close aria-label="Close">{% include "icon.html" with i="x" %}</button>
+  </div>
+  {% endif %}
+  <div class="preferences">
+    <p>Choose and reorder your sections. Daily care includes the medication count.</p>
+    <div class="widget-list">
+      {% for field in form %}
+      <div class="widget" data-key="{{ field.name }}">
+        <input type="hidden" name="order" value="{{ field.name }}">
+        <label>{{ field }} {{ field.label }}</label>
+        <button type="button" class="plain" data-move="-1" aria-label="Move {{ field.label }} up">{% include "icon.html" with i="chevron-left" %}</button>
+        <button type="button" class="plain" data-move="1" aria-label="Move {{ field.label }} down">{% include "icon.html" with i="chevron-right" %}</button>
+      </div>
+      {% endfor %}
+    </div>
+    <span class="sr-only" role="status"></span>
+    <label class="care-style">Daily care style
+      <select name="care_style">
+        <option value="progress">Progress bars</option>
+        <option value="compact" {% if form.instance.compact_care %}selected{% endif %}>Compact</option>
+      </select>
+    </label>
+  </div>
+  <div class="actions">
+    {% if popup %}<button type="button" class="alt" data-close>Cancel</button>{% else %}<a href="/">Cancel</a>{% endif %}
+    <button>Save dashboard</button>
+  </div>
+</form>

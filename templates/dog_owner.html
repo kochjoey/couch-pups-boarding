@@ -1,0 +1,19 @@
+<label for="{{ f.name }}-query">{% if f.field.required %}Owner *{% else %}Co-owner (optional){% endif %}</label>
+{{ f.errors }}
+<div id="{{ f.name }}-picker" {% if owner_form %}data-new-dog{% endif %}>
+  <input type="hidden" name="{{ f.name }}" value="{{ owner.pk }}">
+  <div id="chosen-{{ f.name }}" data-surname="{{ owner.last_name }}" class="chosen-dog chosen-contact" {% if not owner %}hidden{% endif %}>
+    <strong>{{ owner.name }}</strong><span>{{ owner.phone }}</span>
+    <button type="button" aria-label="{% if f.field.required %}Change owner{% else %}Remove co-owner{% endif %}">{% if f.field.required %}Change{% else %}Remove{% endif %}</button>
+  </div>
+  <div class="dog-lookup" {% if owner %}hidden{% endif %}>
+    {% include 'icon.html' with i='search' %}
+    <input type="search" id="{{ f.name }}-query" placeholder="Search by name, phone or email" autocomplete="off"
+           role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="{{ f.name }}-options"
+           aria-describedby="{{ f.name }}-result" maxlength="120" {% if f.field.required and not owner %}required{% endif %}>
+    <div id="{{ f.name }}-options" role="listbox" aria-label="Matching owners" hidden></div>
+  </div>
+  <span id="{{ f.name }}-result" role="status"></span>
+  {% if not f.field.required %}<span>Billing stays with the primary owner.</span>{% endif %}
+  <noscript>Enable JavaScript to search or add an owner.</noscript>
+</div>

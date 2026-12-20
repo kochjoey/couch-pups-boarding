@@ -1,0 +1,15 @@
+<div id="daycare-dates" class="field wide" {% if form.service.value != 'Daycare' %}hidden{% endif %}>
+  {{ f.errors }}
+  <div class="date-fallback">{{ f.label_tag }}{{ f }}<span>{{ f.help_text }}</span></div>
+  <details class="extra-days" hidden {% if f.value %}open{% endif %}>
+    <summary>+ Add more daycare dates</summary>
+    <p>Select up to 100 days. Each day gets a separate booking with the same dogs, times, fees and notes.</p>
+    <div class="date-layout">
+      <div class="picker visit-picker"></div>
+      <div>
+        <div class="line"><strong data-day-count aria-live="polite"></strong><button type="button" class="plain" data-clear-days>Clear extras</button></div>
+        <div data-day-list></div>
+      </div>
+    </div>
+  </details>
+</div>
