@@ -2,15 +2,30 @@
 :root{
   color-scheme:dark;
   --cash-in:#76b5ff;--cash-out:#ffbd6e;
-  --ink:#f0f5ff;--muted:#b1c3dd;--accent:#91c5ff;--line:#2c4161;
-  --paper:#0c1525;--surface:#142238;--raised:#1d304e;--accent-soft:#203d65;
-  --action:#275fbb;--action-hover:#306bcb;--amber:#ffca87;--alert:#ffaba1;
+  --paper:#0c1525;            /* Page background */
+  --surface:#142238;          /* Section panels, cards and sidebar */
+  --accent:#91c5ff;           /* Navigation links such as Calendar */
+  --action:#275fbb;           /* Primary actions and selections on the page */
+  --section-action:#28436a;   /* Filled actions and selections inside a section */
+  --action-hover:#306bcb;--section-action-hover:#345685;
+  --ink:#f0f5ff;--muted:#b1c3dd;--line:#2c4161;
+  --raised:#1d304e;--accent-soft:#203d65;
+  --amber:#ffca87;--alert:#ffaba1;
   --amber-bg:#442f1c;--purple-bg:#372f4c;--purple:#d8c5ff;
 }
+/* Let controls inherit their section's colors without restyling plain icons or status tags. */
+.panel,.card,.stats>div,dialog{
+  --button-fill:var(--section-action);
+  --button-hover:var(--section-action-hover);
+}
+/* Record dialogs contain a page with its own panels. */
+.event-content{--button-fill:initial;--button-hover:initial}
 a:hover{color:#cbe5ff}
-button:hover,.btn:hover{background:var(--action-hover)}
-.alt{background:var(--raised);border-color:#405b80}
-.alt:hover,.event:hover,.chosen-dog button:hover{background:var(--accent-soft)}
+button:hover,.btn:hover{background:var(--button-hover,var(--action-hover))}
+.alt{background:var(--button-fill,var(--raised));border-color:#405b80}
+.alt:hover{background:var(--button-hover,var(--accent-soft))}
+.panel .alt:hover{color:var(--ink)}
+.event:hover,.chosen-dog button:hover{background:var(--accent-soft)}
 .plain,.plain:hover{background:transparent}
 aside,.mobile,.panel,.card,.stats>div,dialog,.picker,.add-event>div,
 .dog-lookup [role=listbox],.upcoming-pages a,
@@ -24,7 +39,7 @@ nav a[aria-current]{color:var(--accent)}
 th,.setup-help,.tabs a,.tag{background:var(--raised);color:var(--muted)}
 em,.notice,.apply-credit,.forecast-total{background:var(--accent-soft);color:#c1dfff;border-color:#365884}
 .tabs a.on,.tabs a:hover,.upcoming-pages a[aria-current],.picker button[aria-pressed],
-.cash-options button[aria-pressed=true],#appearance button[aria-pressed=true]{background:var(--action);color:white}
+.period-options button[aria-pressed=true],#appearance button[aria-pressed=true]{background:var(--button-fill,var(--action));color:white}
 input,select,textarea{background:#0d1a30;border-color:#496386}
 input::placeholder,textarea::placeholder{color:#95adcc;opacity:1}
 .picker button:disabled{color:#8095b3}
@@ -44,16 +59,21 @@ input::placeholder,textarea::placeholder{color:#95adcc;opacity:1}
 .pic b{color:#f2f7ffed}
 .care-flags i{border-color:var(--surface);background:var(--amber-bg);color:var(--amber)}
 .care-flags .med-flag,.meet{background:var(--purple-bg);color:var(--purple)}
-.in,.Checked,.cal-bar.boarding,.calendar-key .boarding{background:#12443f;color:#86efda}
+.in,.Checked{background:#12443f;color:#86efda}
 .out{background:var(--amber-bg);color:var(--amber)}
 .daycare,.Booked{background:#203e6b;color:#b6d9ff}
-.cal-bar.checked-in,.calendar-key .checked-in{background:#136966;color:white}
-.cal-bar.checked-out,.calendar-key .checked-out{background:#2f415c;color:#d1def0}
-.cal-bar.meet.finished{background:#342f41;color:#c8bedc}
+.cal-bar.boarding,.calendar-key .boarding{background:#17544e;color:#a3f6e5}
+.cal-bar.daycare,.calendar-key .daycare{background:#264e84;color:#d0e6ff}
+.cal-bar.meet,.calendar-key .meet{background:#503d71;color:#ebdfff}
+.cal-bar.checked-in,.calendar-key .checked-in{background:#12736f;color:white}
+.cal-bar.checked-out,.calendar-key .checked-out{background:#405675;color:#edf4ff}
+.cal-bar.meet.finished{background:#423954;color:#dfd6ef}
 .cal-bar .departure{color:#ffda96}
+.cal-bar:hover{filter:brightness(1.14)}
 .week-dates .today{background:#393223}
-.week-dates .muted{background:var(--paper)}
+.week-dates .muted{background:#21344f}
 .rounds{background:var(--accent-soft)}
+.dashboard .range select,.dashboard .upcoming-pages a:not([aria-current]):not(:hover){background:var(--raised)}
 .care-item:hover{background:#ffffff12}
 .care-status{color:#86efda}
 .care-status.skipped{color:var(--amber)}
@@ -62,7 +82,11 @@ input::placeholder,textarea::placeholder{color:#95adcc;opacity:1}
 .cash-period,.cash-overview .chart-types,.switcher,.forecast-bar,.rank-row svg{background:var(--paper)}
 .switcher a:hover,.period-nav .period-select:hover,.forecast-month summary:hover,
 .forecast-visit:hover,.visit-option:has(:checked),.bar-pair:hover,.bar-pair[aria-pressed=true]{background:var(--accent-soft)}
-.switcher a[aria-current],.cash-period a[aria-current],.chart-types button[aria-pressed=true]{background:#28436a}
+.switcher a[aria-current],.cash-period a[aria-current],.chart-types button[aria-pressed=true]{
+  background:var(--button-fill,var(--action))
+}
+.report-controls>.period-actions .switcher a[aria-current]{color:white}
+.metrics .highlight{background:var(--action);border-color:var(--action)}
 .highlight h3,.highlight p{color:#daeaff}
 .money-icon{background:var(--accent-soft)}
 .money-icon.amber{background:var(--amber-bg)}

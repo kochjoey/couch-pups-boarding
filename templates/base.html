@@ -1,9 +1,9 @@
 {% if not request.record_dialog %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ title|default:"Welcome" }} · Couch Pups Boarding</title><link rel="icon" href="/couch-pups.svg?v=0231"><link rel="stylesheet" href="/style.css?v=0241"><script src="/pickers.js?v=0226" defer></script><script src="/app.js?v=0237" defer></script>{% if user.is_authenticated %}<link rel="stylesheet" href="/notifications.css?v=0241">{% endif %}{% block assets %}{% endblock %}
+<title>{{ title|default:"Welcome" }} · Couch Pups Boarding</title><link rel="icon" href="/couch-pups.svg?v=0231"><link rel="stylesheet" href="/style.css?v=0244r"><script src="/pickers.js?v=0226" defer></script><script src="/app.js?v=0244r" defer></script>{% if user.is_authenticated %}<link rel="stylesheet" href="/notifications.css?v=0241">{% endif %}{% block assets %}{% endblock %}
 {% block appearance %}{% if user.is_authenticated %}
-<link id="dark-theme" rel="stylesheet" href="/dark.css?v=0243b" media="{% if user.dashboard.theme == 'dark' %}screen{% elif user.dashboard.theme == 'light' %}not all{% else %}screen and (prefers-color-scheme: dark){% endif %}">
+<link id="dark-theme" rel="stylesheet" href="/dark.css?v=0244i" media="{% if user.dashboard.theme == 'dark' %}screen{% elif user.dashboard.theme == 'light' %}not all{% else %}screen and (prefers-color-scheme: dark){% endif %}">
 {% endif %}{% endblock %}</head>
-<body data-zone="{{ request.biz.zone }}">
+<body data-page="{{ active }}" data-zone="{{ request.biz.zone }}">
 {% endif %}
 {% block shell %}
 {% if request.record_dialog %}<div data-record-view>{% else %}

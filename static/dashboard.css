@@ -1,6 +1,7 @@
 .customize{width:43px;padding:0}
 .dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
 .dashboard .outer{margin-top:0}
+.dashboard .panel,.gallery .card{border:0}
 .agenda .section a{white-space:nowrap}
 @media(max-width:370px){
   .agenda .event .pic{display:none}
@@ -124,7 +125,9 @@
 .cash-overview{--in:var(--cash-in);--out:var(--cash-out);font-variant-numeric:tabular-nums}
 .cash-heading,.cash-period,.cash-totals div,.cash-overview .chart-types:not([hidden]){display:flex;align-items:center}
 .cash-heading{flex-wrap:wrap;gap:9px}
-.cash-period,.cash-overview .chart-types{gap:2px;border-radius:11px;background:#eaf0f8;padding:3px}
+.cash-period,.cash-overview .chart-types{gap:2px;border-radius:11px;padding:3px;background:#eaf0f8}
+:where(#unpaid,.cash-nav) .alt{background:var(--accent-soft)}
+:where(#unpaid,.cash-nav) .alt:hover{background:#cfe2ff}
 .cash-period a{padding:6px 13px;font-size:13px;color:var(--muted);border-radius:8px}
 .cash-period a[aria-current]{background:white;color:var(--accent);box-shadow:0 1px 4px #12346e1c}
 .cash-layout{display:grid;grid-template-columns:minmax(215px,26%) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;margin-top:16px}
@@ -159,19 +162,5 @@
 #unpaid .line strong{white-space:nowrap}
 .cash-nav{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-right:auto}
 .cash-nav .btn{min-height:36px;padding:7px}
-.cash-nav .cash-date,#cash-picker [data-year]{font-size:16px;font-weight:700;color:var(--ink);min-height:36px;gap:6px}
-.cash-date .icon,#cash-picker [data-year] .icon{width:15px;transform:rotate(90deg)}
-#cash-picker{width:min(380px,94vw);padding:18px}
-#cash-picker .section{margin-bottom:12px}
-#cash-picker .alt,#cash-picker [data-close]{width:38px;min-height:38px;padding:5px}
-#cash-picker .plain:hover,.cash-nav .cash-date:hover{background:var(--accent-soft);color:var(--accent)}
-#cash-picker [hidden]{display:none}
-#cash-picker [data-year] span{font:inherit;color:inherit}
-.cash-options{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.cash-options button{padding:9px 3px;color:var(--accent);background:var(--paper);font-variant-numeric:tabular-nums}
-.cash-options button:hover{background:var(--accent-soft)}
-.cash-options button[aria-pressed=true]{background:var(--accent);color:white}
-#cash-picker>a{display:block;text-align:center;padding:3px;font-size:14px}
-#cash-picker button:disabled{opacity:.4;cursor:default}
 .cash-nav a:not(.btn){font-size:13px;margin-left:4px}
 @media(max-width:760px){.cash-nav{width:100%;margin-bottom:5px}}

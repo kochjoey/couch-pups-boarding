@@ -56,7 +56,6 @@ static/appearance.js
 static/calendar.js
 static/cash-chart.css
 static/cash-chart.js
-static/cash-picker.js
 static/couch-pups.svg
 static/dark.css
 static/dashboard.css
@@ -69,6 +68,7 @@ static/maintenance.css
 static/maintenance.js
 static/notifications.css
 static/notifications.js
+static/period-picker.js
 static/pickers.js
 static/record-dialog.js
 static/style.css
@@ -129,6 +129,7 @@ templates/owner.html
 templates/owner_credit.html
 templates/owner_dialog.html
 templates/payments.html
+templates/period_picker.html
 templates/personal_settings.html
 templates/preview_dialog.html
 templates/profile_fields.html

@@ -1,0 +1,17 @@
+<dialog class="modal" id="period-picker" aria-labelledby="period-picker-title">
+  <div class="section">
+    <h2 id="period-picker-title">Choose month</h2>
+    <button class="plain" type="button" data-close aria-label="Close">{% include 'icon.html' with i='x' %}</button>
+  </div>
+  <div class="line">
+    <button class="alt" type="button" data-back>{% include 'icon.html' with i='chevron-left' %}</button>
+    <div aria-live="polite">
+      <button class="plain" type="button" data-year><span></span>{% include 'icon.html' with i='chevron-right' %}</button>
+      <strong data-years></strong>
+    </div>
+    <button class="alt" type="button" data-next>{% include 'icon.html' with i='chevron-right' %}</button>
+  </div>
+  <div class="period-options"></div>
+  <a data-current>This month</a>
+</dialog>
+<script src="/period-picker.js?v=0244" defer></script>

@@ -2,7 +2,7 @@
 {% load cash %}
 {% block assets %}
 {% if financial %}{% include "cash_assets.html" %}{% endif %}
-<link rel="stylesheet" href="/dashboard.css?v=0238">
+<link rel="stylesheet" href="/dashboard.css?v=0244i">
 {% endblock %}
 {% block subtitle %}<p>{{ today|date:"l, F j, Y" }}</p>{% endblock %}
 {% block actions %}
@@ -104,6 +104,7 @@
 {% endfor %}
 </div>
 
+{% if financial or widgets.calendar %}{% include "period_picker.html" %}{% endif %}
 <dialog class="modal" id="dashboard-dialog" aria-labelledby="custom-title">
   {% include "dashboard_form.html" with popup=True %}
 </dialog>

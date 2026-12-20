@@ -1,25 +1,30 @@
-// Browse years without navigating away from the selected cash flow report.
+// Share one dialog, keeping each dashboard section's date and filters independent.
 {
-  const trigger = document.querySelector('[data-cash-date]');
-  const picker = document.getElementById('cash-picker');
+  const picker = document.getElementById('period-picker');
+  const current = picker.querySelector('[data-current]');
   const title = picker.querySelector('h2');
   const yearButton = picker.querySelector('[data-year]');
   const range = picker.querySelector('[data-years]');
   const back = picker.querySelector('[data-back]');
   const next = picker.querySelector('[data-next]');
-  const grid = picker.querySelector('.cash-options');
-  const annual = trigger.dataset.unit === 'year';
-  const [selectedYear, selectedMonth] = trigger.dataset.cashDate.split('-').map(Number);
+  const grid = picker.querySelector('.period-options');
+  let annual, selectedYear, selectedMonth, param, anchor;
   const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  // Match the date bounds used by the report.
+  // Match the date bounds used by both calendars and reports.
   const min = 1900, max = 2200;
   let year, first, choosingYear;
 
-  function select(year, month) {
+  function targetFor(date) {
     const target = new URL(location.href);
-    target.searchParams.set('cash_date', year + '-' + String(month).padStart(2,'0'));
-    target.hash = 'financial-summary';
-    location.assign(target);
+    if (date) target.searchParams.set(param, date);
+    else target.searchParams.delete(param);
+    target.hash = anchor;
+    return target;
+  }
+
+  function select(year, month) {
+    picker.close();
+    location.assign(targetFor(year + '-' + String(month).padStart(2,'0')));
   }
 
   function render() {
@@ -70,11 +75,17 @@
     render();
   }
 
+  current.addEventListener('click', () => picker.close());
   back.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
   yearButton.addEventListener('click', showYears);
-  trigger.addEventListener('click', () => {
+  function openPicker(trigger) {
+    ({param, anchor} = trigger.dataset);
+    annual = trigger.dataset.unit === 'year';
+    [selectedYear, selectedMonth] = trigger.dataset.period.split('-').map(Number);
     year = selectedYear;
+    current.textContent = annual ? 'This year' : 'This month';
+    current.href = targetFor(null);
     picker.showModal();
     if (annual) showYears();
     else {
@@ -83,5 +94,9 @@
       render();
       yearButton.focus();
     }
-  });
+  }
+
+  for (const trigger of document.querySelectorAll('[aria-controls="period-picker"]')) {
+    trigger.addEventListener('click', () => openPicker(trigger));
+  }
 }

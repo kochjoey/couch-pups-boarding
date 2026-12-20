@@ -9,27 +9,10 @@
       {% with unit=year|yesno:"year,month" %}
       <div class="cash-nav">
         {% if report.prev %}<a class="btn alt" aria-label="Previous cash flow {{ unit }}" href="{% querystring cash_date=report.prev|date:'Y-m' %}#financial-summary">{% include 'icon.html' with i='chevron-left' %}</a>{% endif %}
-        <button type="button" class="plain cash-date" aria-haspopup="dialog" aria-controls="cash-picker" data-cash-date="{{ first|date:'Y-m' }}" data-unit="{{ unit }}">
+        <button type="button" class="plain period-trigger" aria-haspopup="dialog" aria-controls="period-picker" data-param="cash_date" data-anchor="#financial-summary" data-period="{{ first|date:'Y-m' }}" data-unit="{{ unit }}">
           {% if year %}{{ first|date:'Y' }}{% else %}{{ first|date:'F Y' }}{% endif %}
           {% include 'icon.html' with i='chevron-right' %}
         </button>
-        <dialog class="modal" id="cash-picker" aria-labelledby="cash-picker-title">
-          <div class="section">
-            <h2 id="cash-picker-title">Choose {{ unit }}</h2>
-            <button class="plain" type="button" data-close aria-label="Close">{% include 'icon.html' with i='x' %}</button>
-          </div>
-          <div class="line">
-            <button class="alt" type="button" data-back>{% include 'icon.html' with i='chevron-left' %}</button>
-            <div aria-live="polite">
-              <button class="plain" type="button" data-year><span></span>{% include 'icon.html' with i='chevron-right' %}</button>
-              <strong data-years></strong>
-            </div>
-            <button class="alt" type="button" data-next>{% include 'icon.html' with i='chevron-right' %}</button>
-          </div>
-          <div class="cash-options"></div>
-          <a href="{% querystring cash_date=None %}#financial-summary">This {{ unit }}</a>
-        </dialog>
-        <script src="/cash-picker.js?v=0226" defer></script>
         {% if report.following %}<a class="btn alt" aria-label="Next cash flow {{ unit }}" href="{% querystring cash_date=report.following|date:'Y-m' %}#financial-summary">{% include 'icon.html' with i='chevron-right' %}</a>{% endif %}
         {% if not report.current %}<a href="{% querystring cash_date=None %}#financial-summary">This {{ unit }}</a>{% endif %}
       </div>

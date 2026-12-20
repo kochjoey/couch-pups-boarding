@@ -5,6 +5,18 @@ menu?.addEventListener('click', () => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && document.body.classList.contains('open')) menu.click();
 });
+// Start with a clear top edge and show the bottom fade until the last link is visible.
+const sidebarNav = document.querySelector('#sidebar nav');
+if (sidebarNav?.lastElementChild && 'IntersectionObserver' in window) {
+  sidebarNav.addEventListener('scroll', () => {
+    sidebarNav.classList.add('scrolled');
+    sidebarNav.classList.toggle('past-start', sidebarNav.scrollTop > 0);
+  }, {passive:true});
+  const edge = new IntersectionObserver(([item]) => {
+    sidebarNav.classList.toggle('at-end', item.intersectionRatio >= 1);
+  }, {root:sidebarNav, threshold:1});
+  edge.observe(sidebarNav.lastElementChild);
+}
 const zone = document.querySelector('#detect');
 if (zone) {
   const local = Intl.DateTimeFormat().resolvedOptions().timeZone;

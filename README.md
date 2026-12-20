@@ -1,6 +1,6 @@
 # Couch Pups Boarding
 
-Self-hosted overnight boarding and daycare for a small business. Django, SQLite and local static assets. No cloud account, email service or API key required. The app uses USD and pounds. Version 0.2.43.
+Self-hosted overnight boarding and daycare for a small business. Django, SQLite and local static assets. No cloud account, email service or API key required. The app uses USD and pounds. Version 0.2.44.
 
 ## Fresh installation
 
@@ -81,7 +81,7 @@ In setup step 2 or **Settings → Daily updates for owners**, administrators can
 
 Use **Dashboard → Add** for a new dog, owner, booking or meet and greet. Select the sliders icon on the dashboard to show, hide or reorder sections with the up and down arrows. Daily care appears first by default. Choose progress bars or a compact Daily care list. Save to apply the layout to your account. In Daily care popups, unfinished tasks come first. Completed meals and updates show the time. Recorded medication doses distinguish given and skipped doses. Due doses appear only in the Daily care bar. Hiding that section hides the dashboard count. Overdue arrivals and departures are grouped together. The optional monthly calendar shows bookings and meetings without creation controls. Open **Calendar → Add** to create a booking or meet and greet.
 
-Both calendars show up to six rows per week. Each dog has a separate bar, even in a shared booking. Each meet & greet uses one row. Select **+N more** under a date to expand that week, or **Expand all** beside Today to see the full month. On phones the controls show **+N** and a double chevron. Select any dog’s bar to open the shared booking.
+Select the month heading on either calendar to choose a month. Select the year inside the picker to jump between years. The calendar keeps its filter and has its own date independent of Financial summary. Both calendars show up to six rows per week. Each dog has a separate bar, even in a shared booking. Each meet & greet uses one row. Select **+N more** under a date to expand that week, or **Expand all** beside Today to see the full month. On phones the controls show **+N** and a double chevron. Select any dog’s bar to open the shared booking.
 
 Open the bell in the workspace header to review notifications. Everyone sees unconfirmed arrivals and departures from previous days and today’s capacity warnings. Administrators also see outstanding balances after checkout. The bell loads 25 notifications at a time as you scroll. There is no limit on unresolved items. The badge counts unread notifications across all batches. A blue dot and tinted row mark new items. As you scroll through the list, each notification is marked read and its highlight fades. Select a row to open its booking or calendar. Use **×** for one notification or **Delete all** for the current inbox, including items below the loaded batch. Deletion applies to your account across devices. Deleted notifications disappear from the list. Resolving an issue removes its notification for everyone. Reading or deleting a notification never changes a booking or payment.
 

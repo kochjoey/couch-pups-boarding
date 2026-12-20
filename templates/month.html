@@ -1,4 +1,9 @@
-<div class="section wrap calendar-controls"><div class="tools"><a class="btn alt" aria-label="Previous month" href="{% querystring month=prev|date:'Y-m' show=mode %}{{ anchor }}">‹</a><h2>{{ first|date:"F Y" }}</h2><a class="btn alt" aria-label="Next month" href="{% querystring month=following|date:'Y-m' show=mode %}{{ anchor }}">›</a><a href="{% querystring month=None show=mode %}{{ anchor }}">Today</a>
+<div class="section wrap calendar-controls">
+<div class="tools">
+  {% if prev.year >= 1900 %}<a class="btn alt" aria-label="Previous month" href="{% querystring month=prev|date:'Y-m' show=mode %}{{ anchor }}">{% include "icon.html" with i="chevron-left" %}</a>{% endif %}
+  <h2><button type="button" class="plain period-trigger" aria-haspopup="dialog" aria-controls="period-picker" data-param="month" data-anchor="{{ anchor }}" data-period="{{ first|date:'Y-m' }}" data-unit="month">{{ first|date:"F Y" }}{% include "icon.html" with i="chevron-right" %}</button></h2>
+  {% if following.year <= 2200 %}<a class="btn alt" aria-label="Next month" href="{% querystring month=following|date:'Y-m' show=mode %}{{ anchor }}">{% include "icon.html" with i="chevron-right" %}</a>{% endif %}
+  <a href="{% querystring month=None show=mode %}{{ anchor }}">Today</a>
 {% if crowded %}<button type="button" class="plain expand-month" hidden aria-label="Expand all weeks" title="Expand all weeks">{% include "icon.html" with i="chevrons-up-down" %}<span>Expand all</span></button>{% endif %}
 </div>
 <div class="calendar-filters"><div class="tabs"><a class="{% if mode == 'all' %}on{% endif %}" href="{% querystring month=first|date:'Y-m' show=None %}{{ anchor }}">Combined</a><a class="{% if mode == 'bookings' %}on{% endif %}" href="{% querystring month=first|date:'Y-m' show='bookings' %}{{ anchor }}">Bookings</a><a class="{% if mode == 'meets' %}on{% endif %}" href="{% querystring month=first|date:'Y-m' show='meets' %}{{ anchor }}">Meet & greets</a></div>

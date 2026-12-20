@@ -785,6 +785,22 @@ class Workflows(TestCase):
         self.assertContains(result, "Reopen")
         self.assertContains(result, "data-record-view")
 
+    def test_calendar_picker_with_and_without_financial_summary(self):
+        self.client.post("/dashboard/customize/", {"calendar": "on"})
+        for path in ("/", "/calendar/"):
+            page = self.client.get(path + "?month=2028-02&show=bookings")
+            self.assertContains(page, 'aria-controls="period-picker"', count=1)
+            self.assertContains(page, 'id="period-picker"', count=1)
+            self.assertContains(page, "/period-picker.js?", count=1)
+            self.assertContains(page, 'data-period="2028-02" data-unit="month"')
+            self.assertNotContains(page, 'data-param="cash_date"')
+            self.assertNotContains(
+                self.client.get(path + "?month=1900-01"), 'aria-label="Previous month"'
+            )
+            self.assertNotContains(
+                self.client.get(path + "?month=2200-12"), 'aria-label="Next month"'
+            )
+
     def test_dashboard_cash_navigation_is_independent(self):
         self.client.post("/dashboard/customize/", {"payments": "on", "calendar": "on"})
         Entry.objects.create(day=date(2031, 12, 31), kind="Other income", amount=83)
@@ -794,10 +810,21 @@ class Workflows(TestCase):
         page = self.client.get(url)
         self.assertEqual(page.context["first"], date(2035, 2, 1))
         self.assertEqual(page.context["financial"]["net"], 83)
-        self.assertContains(page, 'data-cash-date="2031-12" data-unit="month"')
-        self.assertContains(page, 'aria-controls="cash-picker"')
+        self.assertContains(
+            page,
+            'data-param="cash_date" data-anchor="#financial-summary" data-period="2031-12" data-unit="month"',
+        )
+        self.assertContains(page, 'aria-controls="period-picker"', count=2)
+        self.assertContains(page, 'id="period-picker"', count=1)
+        self.assertContains(
+            page,
+            'data-param="month" data-anchor="#dashboard-calendar" data-period="2035-02"',
+        )
         past = self.client.get("/?cash_date=2024-06")
-        self.assertContains(past, 'data-cash-date="2024-06"')
+        self.assertContains(
+            past,
+            'data-param="cash_date" data-anchor="#financial-summary" data-period="2024-06"',
+        )
         self.assertContains(past, "No transactions recorded this month.")
         self.assertContains(
             page, "month=2035-03&amp;cash_date=2031-12&amp;show=all#dashboard-calendar"
