@@ -1,0 +1,7 @@
+.maintenance>*,.maintenance .panel{min-width:0}
+.maintenance .update-controls{margin:16px 0;gap:14px}
+.update-controls input{margin-bottom:12px}
+.maintenance .new-version{color:var(--accent);font-size:18px}
+.maintenance .install-release,.offline-update{border-top:1px solid var(--line);padding-top:18px;margin-top:10px}
+.offline-update summary{cursor:pointer;color:var(--accent);font-weight:650}
+.offline-update p,.install-release p{margin-top:10px}

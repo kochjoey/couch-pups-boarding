@@ -12,6 +12,7 @@ from contextlib import closing
 from pathlib import Path
 
 from desk import maintenance as ops
+from desk import releases
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("BOARD_DATA", ROOT / ".data")).resolve()
@@ -140,15 +141,19 @@ def perform(job):
         ops.snapshot(DATA, ops.backup_dir(DATA) / ("manual-" + ops.timestamp()))
         report("Backup verified.")
         return
+    if os.getenv("BOARD_CHECK_ONLY") == "1":
+        raise ValueError("This server only checks for updates")
     if action == "install":
         tag = job["tag"]
         installed = "v" + (Path(current()["app"]) / "VERSION").read_text().strip()
-        if ops.version(tag) <= ops.version(installed) or not ops.repository():
+        if ops.version(tag) <= ops.version(installed):
             raise ValueError("Invalid update")
-        job["target"] = str(ops.stage_release(ROOT, DATA, ops.repository(), tag))
+        job["target"] = str(releases.stage(ROOT, DATA, job, installed))
     elif action != "rollback":
         raise ValueError("Unknown action")
     switch(job)
+    if job.get("offline"):
+        (DATA / "uploaded.cpupdate").unlink(missing_ok=True)
     report(
         "Version changed. The prior installation and a verified snapshot were retained."
     )
@@ -163,6 +168,7 @@ def main():
     os.umask(0o077)
     DATA.mkdir(mode=0o700, exist_ok=True)
     os.environ.update(BOARD_DATA=str(DATA), BOARD_MANAGED="1")
+    os.environ["BOARD_UPDATER"] = "1"
     lock = (DATA / "runner.lock").open("w")
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     signal.signal(signal.SIGTERM, stopping)
@@ -182,6 +188,8 @@ def main():
                 REQUEST.rename(BUSY)
                 try:
                     perform(ops.read(BUSY))
+                except releases.UpdateError as exc:
+                    report(str(exc))
                 except Exception:
                     traceback.print_exc()
                     report(
@@ -197,6 +205,10 @@ def main():
                 except Exception:
                     traceback.print_exc()
                     report("Daily backup failed. Check disk space and the server log.")
+                try:
+                    releases.check(DATA)
+                except Exception:
+                    traceback.print_exc()
                 next_backup = time.monotonic() + 900
             time.sleep(1)
     finally:

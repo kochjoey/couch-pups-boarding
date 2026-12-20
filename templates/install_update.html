@@ -1,0 +1,10 @@
+<form method="post" class="editor confirm install-release">
+  {% csrf_token %}
+  <input type="hidden" name="source" value="{{ source }}">
+  <input type="hidden" name="tag" value="{{ candidate.tag }}">
+  <input type="hidden" name="digest" value="{{ candidate.digest }}">
+  <h3>{% if source == "upload" %}Uploaded package{% else %}GitHub update{% endif %} · {{ candidate.tag }}</h3>
+  <p>Finish any edits first. The app will verify the download, save a backup and restart briefly.</p>
+  {% include "verify.html" %}
+  <button name="action" value="install">Back up and install {{ candidate.tag }}</button>
+</form>

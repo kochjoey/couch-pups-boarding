@@ -1,0 +1,88 @@
+name: Publish Boarding update
+on:
+  workflow_dispatch:
+    inputs:
+      approval:
+        description: Paste the reviewed release.txt line (product, version and SHA-256)
+        required: true
+        type: string
+
+permissions: {}
+concurrency:
+  group: boarding-release
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: >-
+      github.repository_id == '1503777359' &&
+      github.actor_id == '143845177' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Rebuild the exact reviewed package and run tests
+        env:
+          APPROVAL: ${{ inputs.approval }}
+        run: |
+          git init -q
+          git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          py=("$RUNNER_TOOL_CACHE"/Python/3.13.*/x64/bin/python)
+          "${py[0]}" -m venv "$RUNNER_TEMP/env"
+          source "$RUNNER_TEMP/env/bin/activate"
+          python deploy/build_update.py "$RUNNER_TEMP/review"
+          test "$(cat "$RUNNER_TEMP/review/release.txt")" = "$APPROVAL"
+          python -m pip install --only-binary=:all: -r requirements.txt
+          export BOARD_DATA="$RUNNER_TEMP/disposable"
+          python manage.py test
+          python manage.py makemigrations --check --dry-run
+  sign:
+    needs: test
+    permissions:
+      id-token: write
+    uses: kochjoey/couch-pups-boarding/.github/workflows/sign.yml@73cd6395b10dcd89d0d9e91123da9439536deda0
+  publish:
+    needs: sign
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Verify the signature and build the two public downloads
+        env:
+          PROOF: ${{ needs.sign.outputs.bundle }}
+          APPROVAL: ${{ inputs.approval }}
+        run: |
+          test -n "$PROOF"
+          echo "$PROOF" | base64 -d > "$RUNNER_TEMP/proof.json"
+          git init -q
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch --depth=1 origin refs/heads/main
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          py=("$RUNNER_TOOL_CACHE"/Python/3.13.*/x64/bin/python)
+          "${py[0]}" -m venv "$RUNNER_TEMP/env"
+          source "$RUNNER_TEMP/env/bin/activate"
+          python -m pip install --only-binary=:all: -r requirements.txt
+          python deploy/build_update.py "$RUNNER_TEMP/release" --signature "$RUNNER_TEMP/proof.json"
+          test "$(cat "$RUNNER_TEMP/release/release.txt")" = "$APPROVAL"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from desk.maintenance import version
+          previous = Path("downloads/update.json")
+          if previous.exists() and version(json.loads(previous.read_bytes())["version"]) >= version("v"+Path("VERSION").read_text().strip()):
+              raise SystemExit("Publish a new version number.")
+          PY
+          mkdir -p downloads
+          cp "$RUNNER_TEMP/release/"{update.json,couch-pups-boarding.cpupdate} downloads/
+          git add -- downloads/update.json downloads/couch-pups-boarding.cpupdate
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish signed Boarding v$(cat VERSION)" -- downloads/update.json downloads/couch-pups-boarding.cpupdate
+      - name: Publish without overwriting newer commits
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:refs/heads/main

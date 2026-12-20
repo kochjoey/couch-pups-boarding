@@ -1,6 +1,6 @@
 # Couch Pups Boarding
 
-Self-hosted overnight boarding and daycare for a small business. Django, SQLite and local static assets. No cloud account, email service or API key required. The app uses USD and pounds. Version 0.2.41.
+Self-hosted overnight boarding and daycare for a small business. Django, SQLite and local static assets. No cloud account, email service or API key required. The app uses USD and pounds. Version 0.2.42.
 
 ## Fresh installation
 
@@ -146,16 +146,24 @@ Before upgrading, back up and keep the previous source and environment. Stop the
 
 ## Signed GitHub updates
 
-Configure BOARD_REPOSITORY=OWNER/REPO on the server for an anonymous, read-only check of public version tags. No update telemetry or client data is uploaded. Install Git and OpenSSH client tools. Version tags must be SSH-signed annotated tags named vMAJOR.MINOR.PATCH, with the same number (without v) in VERSION.
+The Debian and Docker installations check this repository daily. Open **Settings → Backups & updates** as an administrator to check now, pause or resume checks, or install a verified update. A bell notification opens the same page when a newer version is available. Installation always requires an administrator’s password and their authenticator code if enabled.
 
-1. On a separate release workstation, choose a dedicated SSH signing key. Keep the private key off the application server and out of Git. Verify the public key through a trusted channel.
-2. Put its public key into BOARD_DATA/release-signers in Git allowed signers format. A line looks like `release namespaces="git" ssh-ed25519 PUBLIC_KEY_BASE64`. Restrict write access. Do not put any private key in this file.
-3. A maintainer signs a reviewed version on the release workstation using `git -c gpg.format=ssh -c user.signingkey=/path/to/release-key tag -s vX.Y.Z -m "Release vX.Y.Z"` and publishes it separately. See [Git tag verification](https://git-scm.com/docs/git-verify-tag) and [Git signing configuration](https://git-scm.com/docs/git-config).
-4. In Settings → Backups & updates, check GitHub, review the release and confirm with the account password and authenticator code if enabled. Only the newest stable tag above the current version is offered. The server verifies the signer and tag before checkout. Changes to pinned dependencies or the supervisor require a manual host update.
-5. Workers stop briefly while the app snapshots the database, migrates and runs startup checks. A failed switch recovers the previous database and code. A confirmed rollback restores the pre-update snapshot, dropping later changes from the active database and signing everyone out. It takes another snapshot first. Plan a maintenance window and check for missing changes afterwards.
+The app downloads a signed version file from GitHub over HTTPS. It sends no application records, settings, credentials or telemetry. Like any web request, GitHub receives the network address of the connecting host. The app verifies the version and SHA-256 digest using Sigstore and the pinned GitHub Actions signing workflow. It fetches the package only for installation. The supervisor independently checks the package before stopping workers. A change to the supervisor or pinned dependencies requires a host upgrade.
 
-The supervisor remains in the original source directory. It tracks active and previous code in BOARD_DATA/release-state and stores staged releases in BOARD_DATA/releases. Keep these directories intact during normal updates. When moving to another server, install matching code for the chosen database snapshot and restore the database and key into a fresh data directory. Do not copy machine-specific release pointers.
+**Offline updates.** Download the [Boarding update](https://github.com/kochjoey/couch-pups-boarding/raw/refs/heads/main/downloads/couch-pups-boarding.cpupdate) on a connected device. Select **Upload an update** and verify the file, then review the version before installing. Only signed Boarding releases newer than the installed version are accepted.
 
-## Source boundaries
+**Recovery.** Finish any edits before updating. The supervisor saves a database backup, migrates the new version, checks startup and restarts the workers. A failed switch recovers the previous code and database. Manual rollback restores the pre-update data and signs everyone out. Changes since the update will be absent from the restored database. A safety backup is taken first.
 
-Only source, generic defaults, tests and bundled assets belong in Git. Check staged files and commit identity before publishing. There is no project license selected yet. The bundled DM Sans font and Lucide icons retain their respective license notices in static/.
+**Existing installations.** The first migration from the legacy Git tag updater requires a one-time supervisor upgrade. Back up your data and preserve the previous app. Install the reviewed source and the pinned requirements in a new virtual environment, configure `BOARD_REPOSITORY=kochjoey/couch-pups-boarding`, and restart the service once. Keep the existing data directory and secret. The supervisor tracks active and previous code in BOARD_DATA/release-state and stages releases under BOARD_DATA/releases. Do not copy machine-specific pointers to a different server.
+
+### Publishing an update
+
+The repository owner approves each release in GitHub Actions. There is no long-lived release key to create or copy. Enable two-factor authentication for maintainers. Protect the default branch against deletion and force pushes. Limit write access and review workflow changes carefully.
+
+1. Review the code, bump VERSION, update RELEASE.md and run the tests on fictional data. Review new runtime paths for private content before listing them in deploy/runtime-files. Keep local history, client data, business settings, backups, credentials and server configuration out of the repository.
+2. From the clean, reviewed commit on Linux with Python 3.13 and Git, run `python3 deploy/build_update.py ../release`. The builder reads the approved files directly from Git. Compare the tested source with the source published on main.
+3. Open [Publish Boarding update](https://github.com/kochjoey/couch-pups-boarding/actions/workflows/release.yml), select **Run workflow** on **main** and paste the single line from release.txt. The line identifies the exact version and package digest. Approve only an independently reviewed build.
+4. GitHub rebuilds the package, compares the digest and runs the tests. A separate workflow pinned by commit signs only the owner’s approval line using a short-lived GitHub Actions identity. The publishing job verifies the signature and commits just the version file and package under downloads/. The public Sigstore log records signing information. Do not reuse version numbers.
+5. Verify the release on a separate test installation before inviting administrators to install it. Each instance verifies the public proof offline, including the repository, workflow revision, branch, trigger, and runner identity. A signing workflow change or trust-root refresh requires a reviewed host upgrade.
+
+The repository owner account can authorize software updates. Protect that account and its recovery methods. Signing verifies provenance and integrity. It does not guarantee that a change is free of bugs.

@@ -1,8 +1,8 @@
 {% load cash %}
 {% for item in inbox.items %}
 <article class="notice-item" data-key="{{ item.key }}" data-state="{{ item.state }}">
-  <a class="notice-open" {% if item.stay %}href="/stay/{{ item.stay.pk }}/" data-event="booking" aria-haspopup="dialog"{% else %}href="/calendar/"{% endif %}>
-    {% if item.stay %}{% include "avatar.html" with dog=item.stay.dogs.all.0 %}{% else %}<span class="pic">{% include "icon.html" with i="calendar-days" %}</span>{% endif %}
+  <a class="notice-open" {% if item.stay %}href="/stay/{{ item.stay.pk }}/" data-event="booking" aria-haspopup="dialog"{% elif item.kind == "release" %}href="/maintenance/"{% else %}href="/calendar/"{% endif %}>
+    {% if item.stay %}{% include "avatar.html" with dog=item.stay.dogs.all.0 %}{% else %}<span class="pic">{% if item.kind == "release" %}{% include "icon.html" with i="download" %}{% else %}{% include "icon.html" with i="calendar-days" %}{% endif %}</span>{% endif %}
     <div class="grow">
       <strong>{{ item.title }}{% if item.kind == "payment" %} · {{ item.stay.remaining|usd }}{% endif %}</strong>
       <span>{% if item.stay %}{{ item.stay.names }} · {{ item.day|date:"M j" }}{% if item.kind == "arrival" %} at {{ item.stay.arrival|time:"g:i A" }}{% elif item.kind == "departure" %} at {{ item.stay.departure|time:"g:i A" }}{% endif %}{% else %}{{ item.detail }}{% endif %}</span>

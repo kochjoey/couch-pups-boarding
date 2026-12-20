@@ -1,11 +1,10 @@
-"""Private snapshots and signed version staging. Also used by the process supervisor."""
+"""Private snapshots and maintenance jobs. Also used by the process supervisor."""
 
 import json
 import os
 import re
 import shutil
 import sqlite3
-import subprocess
 import tempfile
 import uuid
 from contextlib import closing
@@ -89,86 +88,6 @@ def daily(data, now=None):
             and not old.is_symlink()
         ):
             shutil.rmtree(old)
-
-
-def git(folder, *args, timeout=45):
-    return subprocess.run(
-        [
-            "git",
-            "-c",
-            "credential.helper=",
-            "-c",
-            "http.followRedirects=false",
-            "-c",
-            "core.hooksPath=/dev/null",
-            *args,
-        ],
-        cwd=folder,
-        timeout=timeout,
-        env={
-            **os.environ,
-            "GIT_TERMINAL_PROMPT": "0",
-            "GIT_CONFIG_GLOBAL": os.devnull,
-            "GIT_CONFIG_NOSYSTEM": "1",
-        },
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout.strip()
-
-
-def latest():
-    url = repository()
-    if not url:
-        raise ValueError("No repository configured")
-    lines = git(None, "ls-remote", "--tags", "--refs", url, "refs/tags/v*", timeout=12)
-    tags = [line.split("/")[-1] for line in lines.splitlines()]
-    return max((t for t in tags if TAG.fullmatch(t)), key=version, default="")
-
-
-def stage_release(root, data, url, tag):
-    """Fetch only a fixed repository and check the signed, annotated tag before checkout."""
-    version(tag)
-    signers = data / "release-signers"
-    if not signers.is_file():
-        raise ValueError("No trusted signer")
-    releases = data / "releases"
-    releases.mkdir(mode=0o700, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=releases) as tmp:
-        work = Path(tmp)
-        git(work, "init", "-q")
-        ref = "refs/tags/" + tag
-        git(work, "fetch", "--no-tags", "--depth=1", url, ref + ":" + ref, timeout=120)
-        git(
-            work,
-            "-c",
-            "gpg.format=ssh",
-            "-c",
-            "gpg.ssh.allowedSignersFile=" + str(signers),
-            "-c",
-            "gpg.minTrustLevel=fully",
-            "verify-tag",
-            ref,
-        )
-        metadata = git(work, "cat-file", "tag", ref)
-        if (
-            metadata.splitlines()[2] != "tag " + tag
-            or "-----BEGIN SSH SIGNATURE-----" not in metadata
-        ):
-            raise ValueError("Unexpected signed tag")
-        git(work, "checkout", "--detach", "-q", ref)
-        shutil.rmtree(work / ".git")
-        if any(x.is_symlink() for x in work.rglob("*")):
-            raise ValueError("Unexpected symbolic link")
-        if (work / "VERSION").read_text().strip() != tag[1:]:
-            raise ValueError("Mismatched version")
-        if (work / "requirements.txt").read_bytes() != (
-            root / "requirements.txt"
-        ).read_bytes():
-            raise ValueError("Dependency changes require a managed environment upgrade")
-        dest = releases / (tag + "-" + uuid.uuid4().hex[:10])
-        work.rename(dest)
-        return dest
 
 
 def queue(data, request):

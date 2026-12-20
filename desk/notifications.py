@@ -11,6 +11,7 @@ from django.views.decorators.http import require_http_methods
 
 from . import operations
 from .models import Dog, Entry, NotificationState, OwnerCredit, Stay
+from .versioning import update_notice
 
 PAGE_SIZE = 25
 
@@ -46,6 +47,16 @@ def unpaid_checkouts():
 
 def inbox(request, today, checked_in=None):
     notices = []
+    if request.user.is_superuser and (tag := update_notice()):
+        notices.append(
+            Notice(
+                f"release:{tag}",
+                "release",
+                f"App update available · {tag}",
+                today,
+                detail="Review in Backups & updates",
+            )
+        )
     limit = request.biz.capacity
     if limit:
         if checked_in is None:

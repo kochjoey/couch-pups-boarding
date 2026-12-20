@@ -5,6 +5,7 @@ After=network.target
 [Service]
 User=couchpups
 WorkingDirectory=/opt/couch-pups
+Environment=BOARD_REPOSITORY=kochjoey/couch-pups-boarding
 Environment=BOARD_DATA=/var/lib/couch-pups
 EnvironmentFile=-/etc/couch-pups.conf
 StateDirectory=couch-pups

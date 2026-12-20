@@ -10,7 +10,7 @@ if [ -e "$app" ] || [ -e "$data" ] || id couchpups >/dev/null 2>&1; then
     exit 1
 fi
 apt-get update
-apt-get install -y python3-venv tzdata git openssh-client
+apt-get install -y python3-venv tzdata ca-certificates
 useradd --system --home-dir "$data" --shell /usr/sbin/nologin couchpups
 install -d -m 755 "$app"
 install -d -m 700 -o couchpups -g couchpups "$data"
