@@ -1,5 +1,5 @@
-{"version": "v0.2.44", "sha256": "28ed60bed28541de6839e1176714576a1a15da6780d157294ecab3460c5ecbfe", "signature": "{\"mediaType\":\"application/vnd.dev.sigstore.bundle.v0.3+json\",\"verificationMaterial\":{\"certificate\":{\"rawBytes\":\"MIIHfjCCBwOgAwIBAgIUbr2hgteF7Ftb6P6Cdjk5nOT6aTcwCgYIKoZIzj0EAwMwNzEVMBMGA1UEChMMc2lnc3RvcmUuZGV2MR4wHAYDVQQDExVzaWdzdG9yZS1pbnRlcm1lZGlhdGUwHhcNMjYxMjIwMTAzMTE2WhcNMjYxMjIwMTA0MTE2WjAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEyK2aW69DgWKWnWnWS3lwFLirkkdvjYLk5bdUwMYyjLAHeA5/S4N9TZAKcDjz6kmn7xVCG3nXpDKcsBjpV6mqHaOCBiIwggYeMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHSMEGDAWgBTf0+nPViQRlvmo2OkoVaLGLhhkPzCBgQYDVR0RAQH/BHcwdYZzaHR0cHM6Ly9naXRodWIuY29tL2tvY2hqb2V5L2NvdWNoLXB1cHMtYm9hcmRpbmcvLmdpdGh1Yi93b3JrZmxvd3Mvc2lnbi55bWxANzNjZDYzOTViMTBkY2Q4OWQwZDllOTExMjNkYTk0Mzk1MzZkZWRhMDA5BgorBgEEAYO/MAEBBCtodHRwczovL3Rva2VuLmFjdGlvbnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tMB8GCisGAQQBg78wAQIEEXdvcmtmbG93X2Rpc3BhdGNoMDYGCisGAQQBg78wAQMEKGNhZjBjZWUwMzFjNjdmMDkwYmZkNjFhMDgyYWJiMzI2ZjQyYjY1MzgwJQYKKwYBBAGDvzABBAQXUHVibGlzaCBCb2FyZGluZyB1cGRhdGUwKgYKKwYBBAGDvzABBQQca29jaGpvZXkvY291Y2gtcHVwcy1ib2FyZGluZzAdBgorBgEEAYO/MAEGBA9yZWZzL2hlYWRzL21haW4wOwYKKwYBBAGDvzABCAQtDCtodHRwczovL3Rva2VuLmFjdGlvbnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tMIGDBgorBgEEAYO/MAEJBHUMc2h0dHBzOi8vZ2l0aHViLmNvbS9rb2Noam9leS9jb3VjaC1wdXBzLWJvYXJkaW5nLy5naXRodWIvd29ya2Zsb3dzL3NpZ24ueW1sQDczY2Q2Mzk1YjEwZGNkODlkMGQ5ZTkxMTIzZGE5NDM5NTM2ZGVkYTAwOAYKKwYBBAGDvzABCgQqDCg3M2NkNjM5NWIxMGRjZDg5ZDBkOWU5MTEyM2RhOTQzOTUzNmRlZGEwMB0GCisGAQQBg78wAQsEDwwNZ2l0aHViLWhvc3RlZDA/BgorBgEEAYO/MAEMBDEML2h0dHBzOi8vZ2l0aHViLmNvbS9rb2Noam9leS9jb3VjaC1wdXBzLWJvYXJkaW5nMDgGCisGAQQBg78wAQ0EKgwoY2FmMGNlZTAzMWM2N2YwOTBiZmQ2MWEwODJhYmIzMjZmNDJiNjUzODAfBgorBgEEAYO/MAEOBBEMD3JlZnMvaGVhZHMvbWFpbjAaBgorBgEEAYO/MAEPBAwMCjE1MDM3NzczNTkwKwYKKwYBBAGDvzABEAQdDBtodHRwczovL2dpdGh1Yi5jb20va29jaGpvZXkwGQYKKwYBBAGDvzABEQQLDAkxNDM4NDUxNzcwbQYKKwYBBAGDvzABEgRfDF1odHRwczovL2dpdGh1Yi5jb20va29jaGpvZXkvY291Y2gtcHVwcy1ib2FyZGluZy8uZ2l0aHViL3dvcmtmbG93cy9yZWxlYXNlLnltbEByZWZzL2hlYWRzL21haW4wOAYKKwYBBAGDvzABEwQqDChjYWYwY2VlMDMxYzY3ZjA5MGJmZDYxYTA4MmFiYjMyNmY0MmI2NTM4MCEGCisGAQQBg78wARQEEwwRd29ya2Zsb3dfZGlzcGF0Y2gwYwYKKwYBBAGDvzABFQRVDFNodHRwczovL2dpdGh1Yi5jb20va29jaGpvZXkvY291Y2gtcHVwcy1ib2FyZGluZy9hY3Rpb25zL3J1bnMvNTA2MTM2Mzc0MjUvYXR0ZW1wdHMvMTAWBgorBgEEAYO/MAEWBAgMBnB1YmxpYzBaBgorBgEEAYO/MAEYBEwMSnJlcG86a29jaGpvZXlAMTQzODQ1MTc3L2NvdWNoLXB1cHMtYm9hcmRpbmdAMTUwMzc3NzM1OTpyZWY6cmVmcy9oZWFkcy9tYWluMIGKBgorBgEEAdZ5AgQCBHwEegB4AHYA3T0wasbHETJjGR4cmWc3AqJKXrjePK3/h4pygC8p7o4AAAGikwF3TgAABAMARzBFAiEAw0JQwlPzuy3QuWAJ94L5bZ8+7bA5XGFsHvpDdINop1QCICmlaff9rQ/GX1uUnd7ne8OvW3l2Eoy8lhkWVv8sle9kMAoGCCqGSM49BAMDA2kAMGYCMQCd3ht68nyvD2+QVEgshyFwO/IwdEFG7KrRkoGbiTXUqoBkrV5MZ6w+WjZ3BgqD5VwCMQCdlU5y+JH3IksdbZzhOCZpoxzzdXHXznwf6pVWdV907/6Krb+5oj4KKbL/Hr2ysnU=\"},\"tlogEntries\":[{\"logIndex\":\"4508786133\",\"logId\":{\"keyId\":\"wNI9atQGlz+VWfO6LRygH4QUfY/8W4RFwiT5i5WRgB0=\"},\"kindVersion\":{\"kind\":\"hashedrekord\",\"version\":\"0.0.1\"},\"integratedTime\":\"1797762676\",\"inclusionPromise\":{\"signedEntryTimestamp\":\"MEQCIGFbYXHUrPXOdilmFPmYBPaNZSRhLcj8vr9CSrf1fvgGAiAyrxieu+6VQwo+8Yb45aqGcQ1T9HtUbBMhaOWsNWO3IA==\"},\"inclusionProof\":{\"logIndex\":\"161721347\",\"rootHash\":\"b6VkntlCD0qH75UsxOJZjm35p+OYvPks0usR7eGvhhM=\",\"treeSize\":\"161721375\",\"hashes\":[\"1dd8YGUOQEcnCe+dJqJbwYQoQOqR0w6X4mOXHoFxJMw=\",\"eTL+oupgyYxbS0c33rb1CLS/uN4D7kpmkQjvtB4/Gxw=\",\"dzKhlhjYBlxo/vVbBmxqBp/N/AQventCvXrshU7PbVE=\",\"5vvdmqEJirC77jj4ie/x6XPHRLafUxKYPSX7McPzJrU=\",\"Z24DrftoOmkzhGatw6kdLoLBDGE9rjpyPwYiCnsHjbg=\",\"5HgJ/Oc9eJpnbPycZIwJFJ/cF2yaXa6uTlkv4ECVuGg=\",\"JAuJtBrOBoKHP4YjIAUrB9dbAD8dKkbipmsrKzrhQqc=\",\"1rlPzseyLTR+5W04h0ZepKWz1zrw2kaTkepUYU1HiQY=\",\"7mm/Dr5orI8e+bAFH4rhpWHEr6HXmmO0b6dbaXrQG3I=\",\"Tk5TzqgJ0eCrSvxOukFLWaXTfDrDOtYMvrrxOqAV7ws=\",\"1mKeDZfxO/A1+dH/isx0MLZej6ekRqt2Ov0q75Bcm+k=\",\"NK20zj5Onk1usNGFpafWWrf+ZVv5yqR7dwGezKC2Jsk=\",\"Yk/wAtPquocheOqT8JCiBSXrs801BedqBnJj5gJ99Oc=\",\"+cQdw8NlCwG4q6756EM0PMGIA5BchXFdpF2ScyUf9Es=\",\"ZKHphMcJ6pVLak63JHFdYvmO6L2P6tHVXCEq2QXIXaU=\"],\"checkpoint\":{\"envelope\":\"rekor.sigstore.dev - 4550998590437189948\\n161721375\\nb6VkntlCD0qH75UsxOJZjm35p+OYvPks0usR7eGvhhM=\\n\\n\u2014 rekor.sigstore.dev wNI9ajBEAiBzSJGUWJvCPqhosn4XTseQ9fgV+MpaN1LYLfiKuyEN4QIgCB4R1mySqaiJr4Hm0X52r3GZV50hy+7jcrCmgONHLzM=\\n\"}},\"canonicalizedBody\":\"eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJjNTM5ZjkwZWIyZWNlMzIwMTQyZTcxOTFjZDU1ZjcyMTc5MjE2NmUyNTE4ZDBlODlmYjg4YmQ4ZWQyNTVjZDY1In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJRmVZcFhkU0k5YndsQmROWjNEQlhoMkh0Y0xMZWh1NURmYnlOdzB2YW9rS0FpQVdIOWFkZThKbG5PS3BTZTlxbzM5NmdMa2xTckpHMmZZRUl1c0xZZUNaRkE9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCRFJWSlVTVVpKUTBGVVJTMHRMUzB0Q2sxSlNVaG1ha05EUW5kUFowRjNTVUpCWjBsVlluSXlhR2QwWlVZM1JuUmlObEEyUTJScWF6VnVUMVEyWVZSamQwTm5XVWxMYjFwSmVtb3dSVUYzVFhjS1RucEZWazFDVFVkQk1WVkZRMmhOVFdNeWJHNWpNMUoyWTIxVmRWcEhWakpOVWpSM1NFRlpSRlpSVVVSRmVGWjZZVmRrZW1SSE9YbGFVekZ3WW01U2JBcGpiVEZzV2tkc2FHUkhWWGRJYUdOT1RXcFplRTFxU1hkTlZFRjZUVlJGTWxkb1kwNU5hbGw0VFdwSmQwMVVRVEJOVkVVeVYycEJRVTFHYTNkRmQxbElDa3R2V2tsNmFqQkRRVkZaU1V0dldrbDZhakJFUVZGalJGRm5RVVY1U3pKaFZ6WTVSR2RYUzFkdVYyNVhVek5zZDBaTWFYSnJhMlIyYWxsTWF6VmlaRlVLZDAxWmVXcE1RVWhsUVRVdlV6Uk9PVlJhUVV0alJHcDZObXR0YmpkNFZrTkhNMjVZY0VSTFkzTkNhbkJXTm0xeFNHRlBRMEpwU1hkbloxbGxUVUUwUndwQk1WVmtSSGRGUWk5M1VVVkJkMGxJWjBSQlZFSm5UbFpJVTFWRlJFUkJTMEpuWjNKQ1owVkdRbEZqUkVGNlFXWkNaMDVXU0ZOTlJVZEVRVmRuUWxSbUNqQXJibEJXYVZGU2JIWnRiekpQYTI5V1lVeEhUR2hvYTFCNlEwSm5VVmxFVmxJd1VrRlJTQzlDU0dOM1pGbGFlbUZJVWpCalNFMDJUSGs1Ym1GWVVtOEtaRmRKZFZreU9YUk1NblIyV1RKb2NXSXlWalZNTWs1MlpGZE9iMHhZUWpGalNFMTBXVzA1YUdOdFVuQmliV04yVEcxa2NHUkhhREZaYVRrellqTktjZ3BhYlhoMlpETk5kbU15Ykc1aWFUVTFZbGQ0UVU1NlRtcGFSRmw2VDFSV2FVMVVRbXRaTWxFMFQxZFJkMXBFYkd4UFZFVjRUV3BPYTFsVWF6Qk5lbXN4Q2sxNldtdGFWMUpvVFVSQk5VSm5iM0pDWjBWRlFWbFBMMDFCUlVKQ1EzUnZaRWhTZDJONmIzWk1NMUoyWVRKV2RVeHRSbXBrUjJ4MlltNU5kVm95YkRBS1lVaFdhV1JZVG14amJVNTJZbTVTYkdKdVVYVlpNamwwVFVJNFIwTnBjMGRCVVZGQ1p6YzRkMEZSU1VWRldHUjJZMjEwYldKSE9UTllNbEp3WXpOQ2FBcGtSMDV2VFVSWlIwTnBjMGRCVVZGQ1p6YzRkMEZSVFVWTFIwNW9XbXBDYWxwWFZYZE5la1pxVG1wa2JVMUVhM2RaYlZwclRtcEdhRTFFWjNsWlYwcHBDazE2U1RKYWFsRjVXV3BaTVUxNlozZEtVVmxMUzNkWlFrSkJSMFIyZWtGQ1FrRlJXRlZJVm1saVIyeDZZVU5DUTJJeVJubGFSMngxV25sQ01XTkhVbWdLWkVkVmQwdG5XVXRMZDFsQ1FrRkhSSFo2UVVKQ1VWRmpZVEk1YW1GSGNIWmFXR3QyV1RJNU1Wa3laM1JqU0ZaM1kza3hhV0l5Um5sYVIyeDFXbnBCWkFwQ1oyOXlRbWRGUlVGWlR5OU5RVVZIUWtFNWVWcFhXbnBNTW1oc1dWZFNla3d5TVdoaFZ6UjNUM2RaUzB0M1dVSkNRVWRFZG5wQlFrTkJVWFJFUTNSdkNtUklVbmRqZW05MlRETlNkbUV5Vm5WTWJVWnFaRWRzZG1KdVRYVmFNbXd3WVVoV2FXUllUbXhqYlU1MlltNVNiR0p1VVhWWk1qbDBUVWxIUkVKbmIzSUtRbWRGUlVGWlR5OU5RVVZLUWtoVlRXTXlhREJrU0VKNlQyazRkbG95YkRCaFNGWnBURzFPZG1KVE9YSmlNazV2WVcwNWJHVlRPV3BpTTFacVlVTXhkd3BrV0VKNlRGZEtkbGxZU210aFZ6VnVUSGsxYm1GWVVtOWtWMGwyWkRJNWVXRXlXbk5pTTJSNlRETk9jRm95TkhWbFZ6RnpVVVJqZWxreVVUSk5lbXN4Q2xscVJYZGFSMDVyVDBSc2EwMUhVVFZhVkd0NFRWUkplbHBIUlRWT1JFMDFUbFJOTWxwSFZtdFpWRUYzVDBGWlMwdDNXVUpDUVVkRWRucEJRa05uVVhFS1JFTm5NMDB5VG10T2FrMDFUbGRKZUUxSFVtcGFSR2MxV2tSQ2EwOVhWVFZOVkVWNVRUSlNhRTlVVVhwUFZGVjZUbTFTYkZwSFJYZE5RakJIUTJselJ3cEJVVkZDWnpjNGQwRlJjMFZFZDNkT1dqSnNNR0ZJVm1sTVYyaDJZek5TYkZwRVFTOUNaMjl5UW1kRlJVRlpUeTlOUVVWTlFrUkZUVXd5YURCa1NFSjZDazlwT0haYU1td3dZVWhXYVV4dFRuWmlVemx5WWpKT2IyRnRPV3hsVXpscVlqTldhbUZETVhka1dFSjZURmRLZGxsWVNtdGhWelZ1VFVSblIwTnBjMGNLUVZGUlFtYzNPSGRCVVRCRlMyZDNiMWt5Um0xTlIwNXNXbFJCZWsxWFRUSk9NbGwzVDFSQ2FWcHRVVEpOVjBWM1QwUkthRmx0U1hwTmFscHRUa1JLYVFwT2FsVjZUMFJCWmtKbmIzSkNaMFZGUVZsUEwwMUJSVTlDUWtWTlJETktiRnB1VFhaaFIxWm9Xa2hOZG1KWFJuQmlha0ZoUW1kdmNrSm5SVVZCV1U4dkNrMUJSVkJDUVhkTlEycEZNVTFFVFROT2VtTjZUbFJyZDB0M1dVdExkMWxDUWtGSFJIWjZRVUpGUVZGa1JFSjBiMlJJVW5kamVtOTJUREprY0dSSGFERUtXV2sxYW1JeU1IWmhNamxxWVVkd2RscFlhM2RIVVZsTFMzZFpRa0pCUjBSMmVrRkNSVkZSVEVSQmEzaE9SRTAwVGtSVmVFNTZZM2RpVVZsTFMzZFpRZ3BDUVVkRWRucEJRa1ZuVW1aRVJqRnZaRWhTZDJONmIzWk1NbVJ3WkVkb01WbHBOV3BpTWpCMllUSTVhbUZIY0haYVdHdDJXVEk1TVZreVozUmpTRlozQ21ONU1XbGlNa1o1V2tkc2RWcDVPSFZhTW13d1lVaFdhVXd6WkhaamJYUnRZa2M1TTJONU9YbGFWM2hzV1ZoT2JFeHViSFJpUlVKNVdsZGFla3d5YUd3S1dWZFNla3d5TVdoaFZ6UjNUMEZaUzB0M1dVSkNRVWRFZG5wQlFrVjNVWEZFUTJocVdWZFpkMWt5Vm14TlJFMTRXWHBaTTFwcVFUVk5SMHB0V2tSWmVBcFpWRUUwVFcxR2FWbHFUWGxPYlZrd1RXMUpNazVVVFRSTlEwVkhRMmx6UjBGUlVVSm5OemgzUVZKUlJVVjNkMUprTWpsNVlUSmFjMkl6WkdaYVIyeDZDbU5IUmpCWk1tZDNXWGRaUzB0M1dVSkNRVWRFZG5wQlFrWlJVbFpFUms1dlpFaFNkMk42YjNaTU1tUndaRWRvTVZscE5XcGlNakIyWVRJNWFtRkhjSFlLV2xocmRsa3lPVEZaTW1kMFkwaFdkMk41TVdsaU1rWjVXa2RzZFZwNU9XaFpNMUp3WWpJMWVrd3pTakZpYmsxMlRsUkJNazFVVFRKTmVtTXdUV3BWZGdwWldGSXdXbGN4ZDJSSVRYWk5WRUZYUW1kdmNrSm5SVVZCV1U4dlRVRkZWMEpCWjAxQ2JrSXhXVzE0Y0ZsNlFtRkNaMjl5UW1kRlJVRlpUeTlOUVVWWkNrSkZkMDFUYmtwc1kwYzRObUV5T1dwaFIzQjJXbGhzUVUxVVVYcFBSRkV4VFZSak0wd3lUblprVjA1dlRGaENNV05JVFhSWmJUbG9ZMjFTY0dKdFpFRUtUVlJWZDAxNll6Tk9lazB4VDFSd2VWcFhXVFpqYlZadFkzazViMXBYUm10amVUbDBXVmRzZFUxSlIwdENaMjl5UW1kRlJVRmtXalZCWjFGRFFraDNSUXBsWjBJMFFVaFpRVE5VTUhkaGMySklSVlJLYWtkU05HTnRWMk16UVhGS1MxaHlhbVZRU3pNdmFEUndlV2RET0hBM2J6UkJRVUZIYVd0M1JqTlVaMEZCQ2tKQlRVRlNla0pHUVdsRlFYY3dTbEYzYkZCNmRYa3pVWFZYUVVvNU5FdzFZbG80S3pkaVFUVllSMFp6U0had1JHUkpUbTl3TVZGRFNVTnRiR0ZtWmprS2NsRXZSMWd4ZFZWdVpEZHVaVGhQZGxjemJESkZiM2s0YkdoclYxWjJPSE5zWlRsclRVRnZSME5EY1VkVFRUUTVRa0ZOUkVFeWEwRk5SMWxEVFZGRFpBb3phSFEyT0c1NWRrUXlLMUZXUldkemFIbEdkMDh2U1hka1JVWkhOMHR5VW10dlIySnBWRmhWY1c5Q2EzSldOVTFhTm5jclYycGFNMEpuY1VRMVZuZERDazFSUTJSc1ZUVjVLMHBJTTBscmMyUmlXbnBvVDBOYWNHOTRlbnBrV0VoWWVtNTNaalp3Vmxka1Zqa3dOeTgyUzNKaUt6VnZhalJMUzJKTUwwaHlNbmtLYzI1VlBRb3RMUzB0TFVWT1JDQkRSVkpVU1VaSlEwRlVSUzB0TFMwdENnPT0ifX19fQ==\"}],\"timestampVerificationData\":{\"rfc3161Timestamps\":[{\"signedTimestamp\":\"MIIE6jADAgEAMIIE4QYJKoZIhvcNAQcCoIIE0jCCBM4CAQMxDTALBglghkgBZQMEAgEwgcIGCyqGSIb3DQEJEAEEoIGyBIGvMIGsAgEBBgkrBgEEAYO/MAIwMTANBglghkgBZQMEAgEFAAQgzI4Q/n4/fOtKdk83YQr0L/v8O6GTrcrRiUuM5evYQvUCFA9eDRlSglOGg7PHgWu0WgIZXXuNGA8yMDI2MTIyMDEwMzExNlowAwIBAQIJAJpPJ/fccfpZoDKkMDAuMRUwEwYDVQQKEwxzaWdzdG9yZS5kZXYxFTATBgNVBAMTDHNpZ3N0b3JlLXRzYaCCAhQwggIQMIIBlqADAgECAhQ6E1QvDJBh7rzBQy/Lio6LKiOLDDAKBggqhkjOPQQDAzA5MRUwEwYDVQQKEwxzaWdzdG9yZS5kZXYxIDAeBgNVBAMTF3NpZ3N0b3JlLXRzYS1zZWxmc2lnbmVkMB4XDTI1MDQwODA2NTk0M1oXDTM1MDQwNjA2NTk0M1owLjEVMBMGA1UEChMMc2lnc3RvcmUuZGV2MRUwEwYDVQQDEwxzaWdzdG9yZS10c2EwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAATitrZnyEo2KDZP2QWMIBOgYbfSOTL5ZC/cHMv6Yq+HVIo1H9TC7Cx80KDiyvKhgB3wTqKyi9UDczhqg12b1AOLnRnydMTK+qB8M+1MjBci1+Jb8AV/VXu7CRuQCiPTHFyjajBoMA4GA1UdDwEB/wQEAwIHgDAdBgNVHQ4EFgQUif15Q4fP0GVGwwJGxyxzW3206wMwHwYDVR0jBBgwFoAUmOwB73+7Uf/UlR5vioiYUweJzr8wFgYDVR0lAQH/BAwwCgYIKwYBBQUHAwgwCgYIKoZIzj0EAwMDaAAwZQIwO2mxX/opo7SrIX9QyxfZpJRcpAV2gZOm1AZzR+2rVyy6Uc8Ybp2ybIw13ckH4bcRAjEA5qO8FyOkmYpvg2/7ZNqiPxRzn5vqKHoVcIIqtpKq6l7TvOqzAxxclN7VwTG8e++XMYIB2zCCAdcCAQEwUTA5MRUwEwYDVQQKEwxzaWdzdG9yZS5kZXYxIDAeBgNVBAMTF3NpZ3N0b3JlLXRzYS1zZWxmc2lnbmVkAhQ6E1QvDJBh7rzBQy/Lio6LKiOLDDALBglghkgBZQMEAgGggfwwGgYJKoZIhvcNAQkDMQ0GCyqGSIb3DQEJEAEEMBwGCSqGSIb3DQEJBTEPFw0yNjEyMjAxMDMxMTZaMC8GCSqGSIb3DQEJBDEiBCBarJRDHO3R65xdDcEhnwyarjLALFM6z9R0VwlAIsaQEzCBjgYLKoZIhvcNAQkQAi8xfzB9MHsweQQghfknvAerYsrDtENWwQ78gbLGiD/aernm2HDZ0TrNBbcwVTA9pDswOTEVMBMGA1UEChMMc2lnc3RvcmUuZGV2MSAwHgYDVQQDExdzaWdzdG9yZS10c2Etc2VsZnNpZ25lZAIUOhNULwyQYe68wUMvy4qOiyojiwwwCgYIKoZIzj0EAwIEZzBlAjEAnQvhMpt3kUvWQvv9F6uXi1qQkOt3RmaQP/5cuHH6mgKCO+h/sONq8yaM1EhJZjYcAjBtoHvu7JNsy62R4WZCINNzsH/tDvBc66ePTQKYNGwMliYBBqjQoWMEIhz83W1bYro=\"}]}},\"messageSignature\":{\"messageDigest\":{\"algorithm\":\"SHA2_256\",\"digest\":\"xTn5DrLs4yAULnGRzVX3IXkhZuJRjQ6J+4i9jtJVzWU=\"},\"signature\":\"MEQCIFeYpXdSI9bwlBdNZ3DBXh2HtcLLehu5DfbyNw0vaokKAiAWH9ade8JlnOKpSe9qo396gLklSrJG2fYEIusLYeCZFA==\"}}\n"}
-PK       ! $z8ë         VERSION0.2.44
+{"version": "v0.2.45", "sha256": "0e670d5630f4f1e5a5c467024d1ee947ccb3b0b1449090afa76f702cea4a6319", "signature": "{\"mediaType\":\"application/vnd.dev.sigstore.bundle.v0.3+json\",\"verificationMaterial\":{\"certificate\":{\"rawBytes\":\"MIIHfTCCBwOgAwIBAgIUWOrx/9Jc8eB9yzI44txRvYR/0YIwCgYIKoZIzj0EAwMwNzEVMBMGA1UEChMMc2lnc3RvcmUuZGV2MR4wHAYDVQQDExVzaWdzdG9yZS1pbnRlcm1lZGlhdGUwHhcNMjYxMjIwMjAzOTUxWhcNMjYxMjIwMjA0OTUxWjAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE6qa1kDgXBaJ1ifcFRmO/SgFwgQzywIN6ThZ92LbLnin1XO+06loP450hs4fJTEfGGaC1aUna+Rhqpxl4sAk7BKOCBiIwggYeMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHSMEGDAWgBTf0+nPViQRlvmo2OkoVaLGLhhkPzCBgQYDVR0RAQH/BHcwdYZzaHR0cHM6Ly9naXRodWIuY29tL2tvY2hqb2V5L2NvdWNoLXB1cHMtYm9hcmRpbmcvLmdpdGh1Yi93b3JrZmxvd3Mvc2lnbi55bWxANzNjZDYzOTViMTBkY2Q4OWQwZDllOTExMjNkYTk0Mzk1MzZkZWRhMDA5BgorBgEEAYO/MAEBBCtodHRwczovL3Rva2VuLmFjdGlvbnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tMB8GCisGAQQBg78wAQIEEXdvcmtmbG93X2Rpc3BhdGNoMDYGCisGAQQBg78wAQMEKDYzZjE0ZTAzMzEzNzk1MjI0N2Q0MWEzODQ4N2E3N2E1MzU1MGY3MjUwJQYKKwYBBAGDvzABBAQXUHVibGlzaCBCb2FyZGluZyB1cGRhdGUwKgYKKwYBBAGDvzABBQQca29jaGpvZXkvY291Y2gtcHVwcy1ib2FyZGluZzAdBgorBgEEAYO/MAEGBA9yZWZzL2hlYWRzL21haW4wOwYKKwYBBAGDvzABCAQtDCtodHRwczovL3Rva2VuLmFjdGlvbnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tMIGDBgorBgEEAYO/MAEJBHUMc2h0dHBzOi8vZ2l0aHViLmNvbS9rb2Noam9leS9jb3VjaC1wdXBzLWJvYXJkaW5nLy5naXRodWIvd29ya2Zsb3dzL3NpZ24ueW1sQDczY2Q2Mzk1YjEwZGNkODlkMGQ5ZTkxMTIzZGE5NDM5NTM2ZGVkYTAwOAYKKwYBBAGDvzABCgQqDCg3M2NkNjM5NWIxMGRjZDg5ZDBkOWU5MTEyM2RhOTQzOTUzNmRlZGEwMB0GCisGAQQBg78wAQsEDwwNZ2l0aHViLWhvc3RlZDA/BgorBgEEAYO/MAEMBDEML2h0dHBzOi8vZ2l0aHViLmNvbS9rb2Noam9leS9jb3VjaC1wdXBzLWJvYXJkaW5nMDgGCisGAQQBg78wAQ0EKgwoNjNmMTRlMDMzMTM3OTUyMjQ3ZDQxYTM4NDg3YTc3YTUzNTUwZjcyNTAfBgorBgEEAYO/MAEOBBEMD3JlZnMvaGVhZHMvbWFpbjAaBgorBgEEAYO/MAEPBAwMCjE1MDM3NzczNTkwKwYKKwYBBAGDvzABEAQdDBtodHRwczovL2dpdGh1Yi5jb20va29jaGpvZXkwGQYKKwYBBAGDvzABEQQLDAkxNDM4NDUxNzcwbQYKKwYBBAGDvzABEgRfDF1odHRwczovL2dpdGh1Yi5jb20va29jaGpvZXkvY291Y2gtcHVwcy1ib2FyZGluZy8uZ2l0aHViL3dvcmtmbG93cy9yZWxlYXNlLnltbEByZWZzL2hlYWRzL21haW4wOAYKKwYBBAGDvzABEwQqDCg2M2YxNGUwMzMxMzc5NTIyNDdkNDFhMzg0ODdhNzdhNTM1NTBmNzI1MCEGCisGAQQBg78wARQEEwwRd29ya2Zsb3dfZGlzcGF0Y2gwYwYKKwYBBAGDvzABFQRVDFNodHRwczovL2dpdGh1Yi5jb20va29jaGpvZXkvY291Y2gtcHVwcy1ib2FyZGluZy9hY3Rpb25zL3J1bnMvNTA2NzcwODEzNzgvYXR0ZW1wdHMvMTAWBgorBgEEAYO/MAEWBAgMBnB1YmxpYzBaBgorBgEEAYO/MAEYBEwMSnJlcG86a29jaGpvZXlAMTQzODQ1MTc3L2NvdWNoLXB1cHMtYm9hcmRpbmdAMTUwMzc3NzM1OTpyZWY6cmVmcy9oZWFkcy9tYWluMIGKBgorBgEEAdZ5AgQCBHwEegB4AHYA3T0wasbHETJjGR4cmWc3AqJKXrjePK3/h4pygC8p7o4AAAGilS6l0QAABAMARzBFAiB50xvXgHtVV6IXzVEeIW7AZYvNyLTamXmNq40tyfY9DAIhAKm09hvlOfzCl/AHE83MOHSg9NKugS1fLYzyi1smkROaMAoGCCqGSM49BAMDA2gAMGUCMQCoq9gFa+YAvWFjjwoiix6x1+/tiqd95CTSoBo1KAq6hEOAgEpRgtumx6HHKwwmCHwCMHUBPR0i4FHqsDu29MmoDNBGk9nSKPJW6Go+F6gSpy6Nj1RlaasA3RPe4Dqf061BrA==\"},\"tlogEntries\":[{\"logIndex\":\"4516980890\",\"logId\":{\"keyId\":\"wNI9atQGlz+VWfO6LRygH4QUfY/8W4RFwiT5i5WRgB0=\"},\"kindVersion\":{\"kind\":\"hashedrekord\",\"version\":\"0.0.1\"},\"integratedTime\":\"1797799192\",\"inclusionPromise\":{\"signedEntryTimestamp\":\"MEUCIQDCfyxuYOm3/YwCPLGOMfxD2prFBLOAMjoqeZG463AlFQIgHOWgmSPDV/oNWXDD54nnueEFym/gRjhBLTxcYQ2QG3k=\"},\"inclusionProof\":{\"logIndex\":\"169916104\",\"rootHash\":\"FnCZx1CtMRy6uV02ZOfPxO6SeBQk/KNdRg8AAsHKgxo=\",\"treeSize\":\"169916173\",\"hashes\":[\"faCSDzRGhx98gLuoAkgzzg/2Q2zKJ/klQqPwkv65xGY=\",\"NfASsUaFZ1MYI0nKTPaWoKqSB8AIq2a5Mn7bjDhGyjQ=\",\"LuviY4FF09N0bLdV2WGratVV/3wgeuxnHlow0UPsxVE=\",\"ATYn5BX8sNYxDrR3REkFUrCVpThXMHPtTMbYemdWSSU=\",\"O9+6EgdejSw9zIvpm1pSKn8nwDwc0x1mxEHpvjYV1uw=\",\"pWoNjoz+QG7fkJ+EvpduK8oAubzq5X9j9s3UqkmMXgg=\",\"FfPWewkJkr45mQU60vHhhyv5hHDnninHUGZERyJ7tO8=\",\"RapDJ+E1PTjTkFpLhRVg9FJyDB6zTXZKivbxWWQ3Xvo=\",\"KjaQ3unuwTwppR7ytMPUJNr4EUo6O8Ft2evHzMYlKOo=\",\"DAOtznR8lMn52MvzlDGHuROxYsxX+mSCpWEUr6cVh6c=\",\"MX1H0N8XUhVUbMZTNO1Jx5DjYfIv7r1tR4UfTdiwUP0=\",\"e4bLFjgkrRRx53whMNrC+13fRQXWbOTFvtt2kzZHuX0=\",\"rq1u6a6vf+4ibk4n03HEHDHhlV0XCV6ecMk3yUMa+VM=\",\"edJaX26nAuwLz6OpKxD6czkGhcFbkUDbxiHlLIm6kkw=\",\"SLepWelELHoQjW3DNBnrT4ghxKvv704+XyK5TVMLgTs=\",\"2wRiXc0MAtDhxap9IJ102BTjNv9KQ8QC0haueELsvpo=\",\"ZKHphMcJ6pVLak63JHFdYvmO6L2P6tHVXCEq2QXIXaU=\"],\"checkpoint\":{\"envelope\":\"rekor.sigstore.dev - 4550998590437189948\\n169916173\\nFnCZx1CtMRy6uV02ZOfPxO6SeBQk/KNdRg8AAsHKgxo=\\n\\n\u2014 rekor.sigstore.dev wNI9ajBFAiEAvBAF5y4VGjNo+8FvZcrujPLl/eB+/kvvTJjSHZdEvPoCIAOKk3/t7/6YZP63EI9AQFPtZWD0KqpMPpQ9UK+0bXhs\\n\"}},\"canonicalizedBody\":\"eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJmOTgyYWUzMTM3MmZjOWYyZjY3MmQ4ZjZmZDhmZDUwMzBkYzUwMjgyOTBiMDA5YTZjMGNjOWVkOGFhM2Y0ZTEyIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJRklmbjRRMUY4eVE2SzlRNTY4UmxBUWxWZ0tZSlUxZURmTncvVjhqamRJUkFpRUFvL1NhbTFrU2VjeWpiVVpNakdEajRlY3NKTWMzalo4bWtFUUFBYUlHeW5RPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCRFJWSlVTVVpKUTBGVVJTMHRMUzB0Q2sxSlNVaG1WRU5EUW5kUFowRjNTVUpCWjBsVlYwOXllQzg1U21NNFpVSTVlWHBKTkRSMGVGSjJXVkl2TUZsSmQwTm5XVWxMYjFwSmVtb3dSVUYzVFhjS1RucEZWazFDVFVkQk1WVkZRMmhOVFdNeWJHNWpNMUoyWTIxVmRWcEhWakpOVWpSM1NFRlpSRlpSVVVSRmVGWjZZVmRrZW1SSE9YbGFVekZ3WW01U2JBcGpiVEZzV2tkc2FHUkhWWGRJYUdOT1RXcFplRTFxU1hkTmFrRjZUMVJWZUZkb1kwNU5hbGw0VFdwSmQwMXFRVEJQVkZWNFYycEJRVTFHYTNkRmQxbElDa3R2V2tsNmFqQkRRVkZaU1V0dldrbDZhakJFUVZGalJGRm5RVVUyY1dFeGEwUm5XRUpoU2pGcFptTkdVbTFQTDFOblJuZG5VWHA1ZDBsT05sUm9XamtLTWt4aVRHNXBiakZZVHlzd05teHZVRFExTUdoek5HWktWRVZtUjBkaFF6RmhWVzVoSzFKb2NYQjRiRFJ6UVdzM1FrdFBRMEpwU1hkbloxbGxUVUUwUndwQk1WVmtSSGRGUWk5M1VVVkJkMGxJWjBSQlZFSm5UbFpJVTFWRlJFUkJTMEpuWjNKQ1owVkdRbEZqUkVGNlFXWkNaMDVXU0ZOTlJVZEVRVmRuUWxSbUNqQXJibEJXYVZGU2JIWnRiekpQYTI5V1lVeEhUR2hvYTFCNlEwSm5VVmxFVmxJd1VrRlJTQzlDU0dOM1pGbGFlbUZJVWpCalNFMDJUSGs1Ym1GWVVtOEtaRmRKZFZreU9YUk1NblIyV1RKb2NXSXlWalZNTWs1MlpGZE9iMHhZUWpGalNFMTBXVzA1YUdOdFVuQmliV04yVEcxa2NHUkhhREZaYVRrellqTktjZ3BhYlhoMlpETk5kbU15Ykc1aWFUVTFZbGQ0UVU1NlRtcGFSRmw2VDFSV2FVMVVRbXRaTWxFMFQxZFJkMXBFYkd4UFZFVjRUV3BPYTFsVWF6Qk5lbXN4Q2sxNldtdGFWMUpvVFVSQk5VSm5iM0pDWjBWRlFWbFBMMDFCUlVKQ1EzUnZaRWhTZDJONmIzWk1NMUoyWVRKV2RVeHRSbXBrUjJ4MlltNU5kVm95YkRBS1lVaFdhV1JZVG14amJVNTJZbTVTYkdKdVVYVlpNamwwVFVJNFIwTnBjMGRCVVZGQ1p6YzRkMEZSU1VWRldHUjJZMjEwYldKSE9UTllNbEp3WXpOQ2FBcGtSMDV2VFVSWlIwTnBjMGRCVVZGQ1p6YzRkMEZSVFVWTFJGbDZXbXBGTUZwVVFYcE5la1Y2VG5wck1VMXFTVEJPTWxFd1RWZEZlazlFVVRST01rVXpDazR5UlRGTmVsVXhUVWRaTTAxcVZYZEtVVmxMUzNkWlFrSkJSMFIyZWtGQ1FrRlJXRlZJVm1saVIyeDZZVU5DUTJJeVJubGFSMngxV25sQ01XTkhVbWdLWkVkVmQwdG5XVXRMZDFsQ1FrRkhSSFo2UVVKQ1VWRmpZVEk1YW1GSGNIWmFXR3QyV1RJNU1Wa3laM1JqU0ZaM1kza3hhV0l5Um5sYVIyeDFXbnBCWkFwQ1oyOXlRbWRGUlVGWlR5OU5RVVZIUWtFNWVWcFhXbnBNTW1oc1dWZFNla3d5TVdoaFZ6UjNUM2RaUzB0M1dVSkNRVWRFZG5wQlFrTkJVWFJFUTNSdkNtUklVbmRqZW05MlRETlNkbUV5Vm5WTWJVWnFaRWRzZG1KdVRYVmFNbXd3WVVoV2FXUllUbXhqYlU1MlltNVNiR0p1VVhWWk1qbDBUVWxIUkVKbmIzSUtRbWRGUlVGWlR5OU5RVVZLUWtoVlRXTXlhREJrU0VKNlQyazRkbG95YkRCaFNGWnBURzFPZG1KVE9YSmlNazV2WVcwNWJHVlRPV3BpTTFacVlVTXhkd3BrV0VKNlRGZEtkbGxZU210aFZ6VnVUSGsxYm1GWVVtOWtWMGwyWkRJNWVXRXlXbk5pTTJSNlRETk9jRm95TkhWbFZ6RnpVVVJqZWxreVVUSk5lbXN4Q2xscVJYZGFSMDVyVDBSc2EwMUhVVFZhVkd0NFRWUkplbHBIUlRWT1JFMDFUbFJOTWxwSFZtdFpWRUYzVDBGWlMwdDNXVUpDUVVkRWRucEJRa05uVVhFS1JFTm5NMDB5VG10T2FrMDFUbGRKZUUxSFVtcGFSR2MxV2tSQ2EwOVhWVFZOVkVWNVRUSlNhRTlVVVhwUFZGVjZUbTFTYkZwSFJYZE5RakJIUTJselJ3cEJVVkZDWnpjNGQwRlJjMFZFZDNkT1dqSnNNR0ZJVm1sTVYyaDJZek5TYkZwRVFTOUNaMjl5UW1kRlJVRlpUeTlOUVVWTlFrUkZUVXd5YURCa1NFSjZDazlwT0haYU1td3dZVWhXYVV4dFRuWmlVemx5WWpKT2IyRnRPV3hsVXpscVlqTldhbUZETVhka1dFSjZURmRLZGxsWVNtdGhWelZ1VFVSblIwTnBjMGNLUVZGUlFtYzNPSGRCVVRCRlMyZDNiMDVxVG0xTlZGSnNUVVJOZWsxVVRUTlBWRlY1VFdwUk0xcEVVWGhaVkUwMFRrUm5NMWxVWXpOWlZGVjZUbFJWZHdwYWFtTjVUbFJCWmtKbmIzSkNaMFZGUVZsUEwwMUJSVTlDUWtWTlJETktiRnB1VFhaaFIxWm9Xa2hOZG1KWFJuQmlha0ZoUW1kdmNrSm5SVVZCV1U4dkNrMUJSVkJDUVhkTlEycEZNVTFFVFROT2VtTjZUbFJyZDB0M1dVdExkMWxDUWtGSFJIWjZRVUpGUVZGa1JFSjBiMlJJVW5kamVtOTJUREprY0dSSGFERUtXV2sxYW1JeU1IWmhNamxxWVVkd2RscFlhM2RIVVZsTFMzZFpRa0pCUjBSMmVrRkNSVkZSVEVSQmEzaE9SRTAwVGtSVmVFNTZZM2RpVVZsTFMzZFpRZ3BDUVVkRWRucEJRa1ZuVW1aRVJqRnZaRWhTZDJONmIzWk1NbVJ3WkVkb01WbHBOV3BpTWpCMllUSTVhbUZIY0haYVdHdDJXVEk1TVZreVozUmpTRlozQ21ONU1XbGlNa1o1V2tkc2RWcDVPSFZhTW13d1lVaFdhVXd6WkhaamJYUnRZa2M1TTJONU9YbGFWM2hzV1ZoT2JFeHViSFJpUlVKNVdsZGFla3d5YUd3S1dWZFNla3d5TVdoaFZ6UjNUMEZaUzB0M1dVSkNRVWRFZG5wQlFrVjNVWEZFUTJjeVRUSlplRTVIVlhkTmVrMTRUWHBqTlU1VVNYbE9SR1JyVGtSR2FBcE5lbWN3VDBSa2FFNTZaR2hPVkUweFRsUkNiVTU2U1RGTlEwVkhRMmx6UjBGUlVVSm5OemgzUVZKUlJVVjNkMUprTWpsNVlUSmFjMkl6WkdaYVIyeDZDbU5IUmpCWk1tZDNXWGRaUzB0M1dVSkNRVWRFZG5wQlFrWlJVbFpFUms1dlpFaFNkMk42YjNaTU1tUndaRWRvTVZscE5XcGlNakIyWVRJNWFtRkhjSFlLV2xocmRsa3lPVEZaTW1kMFkwaFdkMk41TVdsaU1rWjVXa2RzZFZwNU9XaFpNMUp3WWpJMWVrd3pTakZpYmsxMlRsUkJNazU2WTNkUFJFVjZUbnBuZGdwWldGSXdXbGN4ZDJSSVRYWk5WRUZYUW1kdmNrSm5SVVZCV1U4dlRVRkZWMEpCWjAxQ2JrSXhXVzE0Y0ZsNlFtRkNaMjl5UW1kRlJVRlpUeTlOUVVWWkNrSkZkMDFUYmtwc1kwYzRObUV5T1dwaFIzQjJXbGhzUVUxVVVYcFBSRkV4VFZSak0wd3lUblprVjA1dlRGaENNV05JVFhSWmJUbG9ZMjFTY0dKdFpFRUtUVlJWZDAxNll6Tk9lazB4VDFSd2VWcFhXVFpqYlZadFkzazViMXBYUm10amVUbDBXVmRzZFUxSlIwdENaMjl5UW1kRlJVRmtXalZCWjFGRFFraDNSUXBsWjBJMFFVaFpRVE5VTUhkaGMySklSVlJLYWtkU05HTnRWMk16UVhGS1MxaHlhbVZRU3pNdmFEUndlV2RET0hBM2J6UkJRVUZIYVd4VE5td3dVVUZCQ2tKQlRVRlNla0pHUVdsQ05UQjRkbGhuU0hSV1ZqWkpXSHBXUldWSlZ6ZEJXbGwyVG5sTVZHRnRXRzFPY1RRd2RIbG1XVGxFUVVsb1FVdHRNRGxvZG13S1QyWjZRMnd2UVVoRk9ETk5UMGhUWnpsT1MzVm5VekZtVEZsNmVXa3hjMjFyVWs5aFRVRnZSME5EY1VkVFRUUTVRa0ZOUkVFeVowRk5SMVZEVFZGRGJ3cHhPV2RHWVN0WlFYWlhSbXBxZDI5cGFYZzJlREVyTDNScGNXUTVOVU5VVTI5Q2J6RkxRWEUyYUVWUFFXZEZjRkpuZEhWdGVEWklTRXQzZDIxRFNIZERDazFJVlVKUVVqQnBORVpJY1hORWRUSTVUVzF2UkU1Q1IyczVibE5MVUVwWE5rZHZLMFkyWjFOd2VUWk9hakZTYkdGaGMwRXpVbEJsTkVSeFpqQTJNVUlLY2tFOVBRb3RMUzB0TFVWT1JDQkRSVkpVU1VaSlEwRlVSUzB0TFMwdENnPT0ifX19fQ==\"}],\"timestampVerificationData\":{\"rfc3161Timestamps\":[{\"signedTimestamp\":\"MIIE6jADAgEAMIIE4QYJKoZIhvcNAQcCoIIE0jCCBM4CAQMxDTALBglghkgBZQMEAgEwgcMGCyqGSIb3DQEJEAEEoIGzBIGwMIGtAgEBBgkrBgEEAYO/MAIwMTANBglghkgBZQMEAgEFAAQgFNOY5fmKh2kkNycEfo7I9KmWewv1ISD2t678zEGlPV0CFQCp+5/7nf7yeHlW8CisTdyKhqNaDRgPMjAyNjEyMjAyMDM5NTJaMAMCAQECCQC1+O9c3K7GUKAypDAwLjEVMBMGA1UEChMMc2lnc3RvcmUuZGV2MRUwEwYDVQQDEwxzaWdzdG9yZS10c2GgggIUMIICEDCCAZagAwIBAgIUOhNULwyQYe68wUMvy4qOiyojiwwwCgYIKoZIzj0EAwMwOTEVMBMGA1UEChMMc2lnc3RvcmUuZGV2MSAwHgYDVQQDExdzaWdzdG9yZS10c2Etc2VsZnNpZ25lZDAeFw0yNTA0MDgwNjU5NDNaFw0zNTA0MDYwNjU5NDNaMC4xFTATBgNVBAoTDHNpZ3N0b3JlLmRldjEVMBMGA1UEAxMMc2lnc3RvcmUtdHNhMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAE4ra2Z8hKNig2T9kFjCAToGG30jky+WQv3BzL+mKvh1SKNR/UwuwsfNCg4sryoYAd8E6isovVA3M4aoNdm9QDi50Z8nTEyvqgfDPtTIwXItfiW/AFf1V7uwkbkAoj0xxco2owaDAOBgNVHQ8BAf8EBAMCB4AwHQYDVR0OBBYEFIn9eUOHz9BlRsMCRscsc1t9tOsDMB8GA1UdIwQYMBaAFJjsAe9/u1H/1JUeb4qImFMHic6/MBYGA1UdJQEB/wQMMAoGCCsGAQUFBwMIMAoGCCqGSM49BAMDA2gAMGUCMDtpsV/6KaO0qyF/UMsX2aSUXKQFdoGTptQGc0ftq1csulHPGG6dsmyMNd3JB+G3EQIxAOajvBcjpJmKb4Nv+2Taoj8Uc5+b6ih6FXCCKraSqupe07zqswMcXJTe1cExvHvvlzGCAdowggHWAgEBMFEwOTEVMBMGA1UEChMMc2lnc3RvcmUuZGV2MSAwHgYDVQQDExdzaWdzdG9yZS10c2Etc2VsZnNpZ25lZAIUOhNULwyQYe68wUMvy4qOiyojiwwwCwYJYIZIAWUDBAIBoIH8MBoGCSqGSIb3DQEJAzENBgsqhkiG9w0BCRABBDAcBgkqhkiG9w0BCQUxDxcNMjYxMjIwMjAzOTUyWjAvBgkqhkiG9w0BCQQxIgQgRJO9ryIuGu+b4QAZsnlt4XSXw3GQehgk+3gt8kdhNSkwgY4GCyqGSIb3DQEJEAIvMX8wfTB7MHkEIIX5J7wHq2LKw7RDVsEO/IGyxog/2nq55thw2dE6zQW3MFUwPaQ7MDkxFTATBgNVBAoTDHNpZ3N0b3JlLmRldjEgMB4GA1UEAxMXc2lnc3RvcmUtdHNhLXNlbGZzaWduZWQCFDoTVC8MkGHuvMFDL8uKjosqI4sMMAoGCCqGSM49BAMCBGYwZAIwZM74Sd575/XOZJGuRcZKbVj49yVkUUBjVs7Y/NnrpX16bPkCrMAO78DfNSi8OegGAjAExaB1c7rsZrHMV7taDiA7tGr4fL5k9wDJj2huVxOn5jdWTBx3uxzsdC9ERKk2bOA=\"}]}},\"messageSignature\":{\"messageDigest\":{\"algorithm\":\"SHA2_256\",\"digest\":\"+YKuMTcvyfL2ctj2/Y/VAw3FAoKQsAmmwMye2Ko/ThI=\"},\"signature\":\"MEUCIFIfn4Q1F8yQ6K9Q568RlAQlVgKYJU1eDfNw/V8jjdIRAiEAo/Sam1kSecyjbUZMjGDj4ecsJMc3jZ8mkEQAAaIGynQ=\"}}\n"}
+PK       ! eK#ò         VERSION0.2.45
 PK       !                desk/__init__.pyPK       ! •2¨KL'  L'     desk/access.pyimport base64
 import hashlib
 import io
@@ -2760,7 +2760,34 @@ class Migration(migrations.Migration):
             },
         ),
     ]
-PK       !                desk/migrations/__init__.pyPK       ! 	¾ÄÍZT  ZT     desk/models.pyimport uuid
+PK       ! JÎt    .   desk/migrations/0024_revenue_report_choices.py# Generated by Django 5.2.20 on 2026-12-20 10:42
+
+from django.db import migrations, models
+
+
+class Migration(migrations.Migration):
+    dependencies = [
+        ("desk", "0023_notification_state"),
+    ]
+
+    operations = [
+        migrations.AlterField(
+            model_name="business",
+            name="reporting_method",
+            field=models.CharField(
+                choices=[
+                    ("cash", "Cash received"),
+                    ("earned", "Earned revenue"),
+                    ("projected", "Remaining projected revenue"),
+                    ("total", "Total projected revenue"),
+                ],
+                default="cash",
+                max_length=12,
+                verbose_name="Preferred reporting method",
+            ),
+        ),
+    ]
+PK       !                desk/migrations/__init__.pyPK       ! Å¼f’T  ’T     desk/models.pyimport uuid
 from datetime import time, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
@@ -2876,8 +2903,9 @@ class Business(m.Model):
 
     REPORTS = [
         ("cash", "Cash received"),
-        ("earned", "Revenue earned"),
-        ("projected", "Projected revenue"),
+        ("earned", "Earned revenue"),
+        ("projected", "Remaining projected revenue"),
+        ("total", "Total projected revenue"),
     ]
     reporting_method = m.CharField(
         "Preferred reporting method", max_length=12, choices=REPORTS, default="cash"
@@ -4168,7 +4196,7 @@ def check(data, *, manual=False, now=None):
             state.update(result, checked=now, error="")
         ops.atomic(data / "update-check", state)
         return state
-PK       ! qlí$  í$     desk/reports.py"""Cash by transaction date and booking revenue by service date."""
+PK       ! š¨±h)  h)     desk/reports.py"""Cash by transaction date and booking revenue by service date."""
 
 from collections import defaultdict
 from copy import copy
@@ -4197,16 +4225,15 @@ def slices(groups):
     return parts
 
 
-def cash_chart(first, last, year, buckets):
-    # One pair of bars per month, or per seven-day block starting on the first.
-    peak = max((max(pair) for pair in buckets), default=0)
+def chart_frame(first, last, year, peak):
+    """Use the same calendar buckets and axis for cash and service charts."""
     step = Decimal("0.01")
     if peak:
         quarter = peak / 4
         unit = Decimal(10) ** max(-2, quarter.adjusted())
         step = (quarter / unit).to_integral_value(rounding=ROUND_CEILING) * unit
     bars = []
-    for i, (received, paid) in enumerate(buckets):
+    for i in range(12 if year else (last.day + 6) // 7):
         if year:
             label = first.replace(month=i + 1).strftime("%b")
             title = label
@@ -4214,18 +4241,41 @@ def cash_chart(first, last, year, buckets):
             start, end = i * 7 + 1, min(i * 7 + 7, last.day)
             label = str(start) if start == end else f"{start}â€“{end}"
             title = f"{first:%b} {label}"
-        bars.append(
-            dict(
-                label=label,
-                title=title,
-                received=received,
-                paid=paid,
-                net=received - paid,
-                in_height=round(received * 25 / step, 4),
-                out_height=round(paid * 25 / step, 4),
-            )
+        bars.append({"label": label, "title": title})
+    return {"bars": bars, "ticks": [step * i for i in range(4, -1, -1)]}
+
+
+def cash_chart(first, last, year, buckets):
+    chart = chart_frame(first, last, year, max(map(max, buckets)))
+    scale = chart["ticks"][0]
+    for bar, (received, paid) in zip(chart["bars"], buckets, strict=True):
+        bar.update(
+            received=received,
+            paid=paid,
+            net=received - paid,
+            in_height=round(received * 100 / scale, 4),
+            out_height=round(paid * 100 / scale, 4),
         )
-    return dict(bars=bars, ticks=[step * i for i in range(4, -1, -1)])
+    return chart
+
+
+def service_chart(first, last, year, groups, method):
+    chart = chart_frame(first, last, year, max((g[method] for g in groups), default=0))
+    scale = chart["ticks"][0]
+    chart["single"] = True
+    # Keep empty weeks/months in the plot, even if no service fell in them.
+    for bar in chart["bars"]:
+        bar.update(amount=0, height=0, earned=0, projected=0)
+    for group in groups:
+        start = group["start"]
+        index = start.month - 1 if year else (start.day - 1) // 7
+        chart["bars"][index].update(
+            amount=group[method],
+            height=round(group[method] * 100 / scale, 4),
+            earned=group["earned"],
+            projected=group["projected"],
+        )
+    return chart
 
 
 def cash_report(rows, first, last, year):
@@ -4302,7 +4352,7 @@ def service_charges(stay):
         yield stay.end, fees
 
 
-def revenue_report(bookings, first, last, today, year, method):
+def revenue_report(bookings, first, last, today, year, method, *, include_visits=True):
     """Separate delivered services from remaining booked services by local day."""
     totals = {"earned": Decimal(0), "projected": Decimal(0)}
     groups = {}
@@ -4324,13 +4374,17 @@ def revenue_report(bookings, first, last, today, year, method):
                 # An unconfirmed past arrival isn't evidence of a service.
                 continue
             totals[key] += amount
-            if key != method:
+            if method != "total" and key != method:
                 continue
             start = day.replace(day=1 if year else 1 + 7 * ((day.day - 1) // 7))
             group = groups.setdefault(
-                start, dict(start=start, total=Decimal(0), visits={})
+                start,
+                dict(start=start, earned=Decimal(0), projected=Decimal(0), visits={}),
             )
-            group["total"] += amount
+            group[key] += amount
+            group["total"] = group["earned"] + group["projected"]
+            if not include_visits:
+                continue
             row = group["visits"].setdefault(
                 stay.pk, dict(stay=stay, first=day, total=Decimal(0))
             )
@@ -4345,7 +4399,11 @@ def revenue_report(bookings, first, last, today, year, method):
         group["width"] = round(group["total"] * 100 / peak, 3)
         group["visits"] = list(group["visits"].values())
         details.append(group)
-    return dict(**totals, revenue_groups=details)
+    return dict(
+        **totals,
+        total_projected=totals["earned"] + totals["projected"],
+        revenue_groups=details,
+    )
 
 
 def reporting_periods(bookings, periods, year):
@@ -4899,7 +4957,7 @@ def maintenance(r):
             ],
         ),
     )
-PK       ! {(i†]Ï  ]Ï     desk/views.pyimport calendar
+PK       ! oãÌywÓ  wÓ     desk/views.pyimport calendar
 import csv
 import secrets
 from copy import copy
@@ -4971,6 +5029,7 @@ from .reports import (
     ledger_rows,
     reporting_periods,
     revenue_report,
+    service_chart,
 )
 
 
@@ -5184,6 +5243,19 @@ def save_chart_type(r):
     return JsonResponse({"chart_type": chart_type})
 
 
+def financial_metrics(report, revenue):
+    amounts = {
+        "cash": report["received"],
+        "earned": revenue["earned"],
+        "projected": revenue["projected"],
+        "total": revenue["total_projected"],
+    }
+    return [
+        dict(key=key, label=label, amount=amounts[key])
+        for key, label in Business.REPORTS
+    ]
+
+
 def dashboard_cash(r, today):
     # Cash navigation and the embedded calendar have independent query parameters.
     year = r.GET.get("cash") == "year"
@@ -5206,14 +5278,39 @@ def dashboard_cash(r, today):
         .select_related("stay")
         .only("day", "amount", "tip", "kind", "category", "method", "stay__service")
     )
+    report = cash_report(entries, first, last, year)
+    revenue = revenue_report(
+        Stay.objects.only(
+            "start", "end", "status", "service", "rates", "total", "late", "fee"
+        ),
+        first,
+        last,
+        today,
+        year,
+        "total",
+        include_visits=False,
+    )
+    metrics = financial_metrics(report, revenue)
+    method = r.GET.get("summary", "cash")
+    selected_metric = next((m for m in metrics if m["key"] == method), metrics[0])
+    plot = report["chart"]
+    has_data = bool(entries)
+    if selected_metric["key"] != "cash":
+        plot = service_chart(first, last, year, revenue["revenue_groups"], method)
+        has_data = bool(selected_metric["amount"])
     return {
         "first": first,
         "year": year,
         "prev": prev if prev.year >= 1900 else None,
         "following": following if following.year <= 2200 else None,
         "current": first == current,
-        "has_entries": bool(entries),
-        **cash_report(entries, first, last, year),
+        **report,
+        "metrics": metrics,
+        "selected": selected_metric,
+        "earned": revenue["earned"],
+        "projected": revenue["projected"],
+        "has_data": has_data,
+        "chart": plot,
     }
 
 
@@ -6440,15 +6537,7 @@ def finance(r):
     revenue = revenue_report(
         Stay.objects.prefetch_related("dogs"), lo, hi, today, year, method
     )
-    amounts = {
-        "cash": report["received"],
-        "earned": revenue["earned"],
-        "projected": revenue["projected"],
-    }
-    metrics = [
-        dict(key=key, label=label, amount=amounts[key])
-        for key, label in Business.REPORTS
-    ]
+    metrics = financial_metrics(report, revenue)
     if year:
         p["prev"] = p["first"].replace(year=lo.year - 1)
         p["following"] = p["first"].replace(year=lo.year + 1)
@@ -6464,6 +6553,7 @@ def finance(r):
         selected_period=lo,
         method=method,
         metrics=metrics,
+        report_label=dict(Business.REPORTS)[method],
         **revenue,
         forecast=booking_forecast(stays(), today),
         current=lo <= today <= hi,
@@ -7049,7 +7139,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-PK       ! Œ µó&p  &p     static/app.jsconst menu = document.querySelector('#menu');
+PK       ! æJÃo>p  >p     static/app.jsconst menu = document.querySelector('#menu');
 menu?.addEventListener('click', () => {
   menu.setAttribute('aria-expanded', document.body.classList.toggle('open'));
 });
@@ -7403,7 +7493,7 @@ for (const form of document.querySelectorAll('.dashboard-form')) {
     if (button.dataset.move === '-1') row.previousElementSibling.before(row);
     else row.nextElementSibling.after(row);
     updateButtons();
-    (button.disabled ? row.querySelector('button:enabled') : button).focus({preventScroll:true});
+    (button.disabled ? row.querySelector('[data-move]:enabled') : button).focus({preventScroll:true});
     row.scrollIntoView({block:'nearest'});
     const position = Array.from(list.children).indexOf(row) + 1;
     form.querySelector('[role=status]').textContent =
@@ -7427,7 +7517,7 @@ for (const form of document.querySelectorAll('.dashboard-form')) {
 function enhanceRecordForms(root) {
   for (const form of root.querySelectorAll('form.confirm')) {
     form.addEventListener('submit', e => {
-      if (!confirm(form.querySelector('button').textContent.trim() + '?')) e.preventDefault();
+      if (!confirm(form.querySelector('button:not([type=button])').textContent.trim() + '?')) e.preventDefault();
     });
   }
 
@@ -7777,13 +7867,11 @@ PK       ! Ü@Rå  å     static/calendar.js(() => {
     syncToggle();
   });
 })();
-PK       ! 4
-  
-     static/cash-chart.css.plot{display:flex;gap:10px;margin:26px 0 43px;height:176px}
+PK       ! ÷*/7“  “     static/cash-chart.css.plot{display:flex;gap:10px;margin:26px 0 43px;height:176px}
 .axis,.gridlines{display:flex;flex-direction:column;justify-content:space-between}
 .axis{margin-block:-9px;text-align:right}
 .axis span,.bar-pair span{font-size:12px;line-height:18px}
-.graph{position:relative;flex:1;min-width:0;display:flex}
+.graph{isolation:isolate;position:relative;flex:1;min-width:0;display:flex}
 .gridlines{position:absolute;inset:0}
 .gridlines i{border-top:1px dashed #d7e2f2}
 .gridlines i:last-child{border-top-style:solid}
@@ -7803,10 +7891,11 @@ PK       ! 4
 .chart-types button[aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 4px #12346e1c}
 .chart-caption{display:flex;align-items:baseline;justify-content:space-between;gap:5px 12px;flex-wrap:wrap}
 .cash-lines,.bar-pair circle,.line-mode .bar-pair rect{display:none}
-.line-mode .cash-lines{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke-width:2.5;stroke-linejoin:round}
+/* Keep the column highlight behind both the line and the interactive points. */
+.line-mode .cash-lines{z-index:1;display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke-width:2.5;stroke-linejoin:round}
 .cash-lines polyline{stroke:var(--color)}
 .cash-lines .out-color{stroke-dasharray:6 3}
-.line-mode .bar-pair svg{width:100%;max-width:none;overflow:visible;pointer-events:none}
+.line-mode .bar-pair svg{position:relative;z-index:2;width:100%;max-width:none;overflow:visible;pointer-events:none}
 .line-mode .bar-pair circle{display:block;fill:var(--color);stroke:white;stroke-width:1}
 .line-mode .bar-pair:is(:hover,:focus-visible,[aria-pressed=true]) circle{stroke:var(--ink);stroke-width:1.5}
 PK       ! üWØU_  _     static/cash-chart.jsfor (const chart of document.querySelectorAll('[data-chart]')) {
@@ -7903,7 +7992,7 @@ PK       ! +Á¢³  ³     static/couch-pups.svg<svg xmlns="http://www.w3.org
   </g>
   <path fill="#ffffff" d="M8 36a5 5 0 0 1 10 0v6h28v-6a5 5 0 0 1 10 0v8a6 6 0 0 1-5 6v4h-6v-4H19v4h-6v-4a6 6 0 0 1-5-6Z"/>
 </svg>
-PK       ! lìá#a  a     static/dark.css/* Loaded for signed-in screens only. Shared semantic colors also reach dialogs. */
+PK       ! Âsøì  ì     static/dark.css/* Loaded for signed-in screens only. Shared semantic colors also reach dialogs. */
 :root{
   color-scheme:dark;
   --cash-in:#76b5ff;--cash-out:#ffbd6e;
@@ -7924,19 +8013,30 @@ PK       ! lìá#a  a     static/dark.css/* Loaded for signed-in screens onl
   --button-hover:var(--section-action-hover);
 }
 /* Record dialogs contain a page with its own panels. */
-.event-content{--button-fill:initial;--button-hover:initial}
+.event-content{background:inherit;--button-fill:initial;--button-hover:initial}
 a:hover{color:#cbe5ff}
 button:hover,.btn:hover{background:var(--button-hover,var(--action-hover))}
-.alt{background:var(--button-fill,var(--raised));border-color:#405b80}
+.alt{background:var(--button-fill,var(--raised))}
 .alt:hover{background:var(--button-hover,var(--accent-soft))}
 .panel .alt:hover{color:var(--ink)}
 .event:hover,.chosen-dog button:hover{background:var(--accent-soft)}
 .plain,.plain:hover{background:transparent}
-aside,.mobile,.panel,.card,.stats>div,dialog,.picker,.add-event>div,
-.dog-lookup [role=listbox],.upcoming-pages a,
+aside,.mobile,.panel,.card,.stats>div,.picker,.upcoming-pages a,
 [data-day-list] button,[data-day-list] span,.code-row code,
 [data-record-view] form.editor>.actions:last-child{background:var(--surface)}
-:is(#owner-dialog,.modal)::backdrop{background:#030918b8}
+/* Keep titles darker than the dialog body without a divider. */
+:is(#owner-dialog,.modal){background:var(--raised);box-shadow:0 20px 60px #01050e80}
+:is(#owner-dialog,.modal)::backdrop{background:#020713c7}
+.record-header,#dashboard-dialog .section,.notice-top,
+#owner-dialog form>.section,#period-picker>.section{background:var(--surface)}
+/* Extend the heading across the inset dialogs, including their rounded corners. */
+#owner-dialog{--dialog-inset:24px}
+#period-picker{--dialog-inset:18px}
+@media(max-width:590px){#owner-dialog{--dialog-inset:17px}}
+#owner-dialog form>.section,#period-picker>.section{
+  margin-inline:calc(-1 * var(--dialog-inset));margin-top:calc(-1 * var(--dialog-inset));
+  padding:13px var(--dialog-inset)
+}
 nav small{color:#99b0d0}
 nav a,.switcher a,.metrics h3{color:#c9d8ed}
 nav a[aria-current]{color:var(--accent)}
@@ -7945,7 +8045,7 @@ th,.setup-help,.tabs a,.tag{background:var(--raised);color:var(--muted)}
 em,.notice,.apply-credit,.forecast-total{background:var(--accent-soft);color:#c1dfff;border-color:#365884}
 .tabs a.on,.tabs a:hover,.upcoming-pages a[aria-current],.picker button[aria-pressed],
 .period-options button[aria-pressed=true],#appearance button[aria-pressed=true]{background:var(--button-fill,var(--action));color:white}
-input,select,textarea{background:#0d1a30;border-color:#496386}
+input,select,textarea,.choice-trigger{background:#0d1a30}
 input::placeholder,textarea::placeholder{color:#95adcc;opacity:1}
 .picker button:disabled{color:#8095b3}
 .guide progress{background:var(--raised)}
@@ -7954,6 +8054,10 @@ input::placeholder,textarea::placeholder{color:#95adcc;opacity:1}
 .editor .hours-warning,.hours-warning,.ledger-amount.negative{color:var(--amber)}
 .hours-warning:not(:empty),.load.warn,.money-icon.amber,#booking-vaccines:not(:empty){
   background:var(--amber-bg);color:var(--amber)
+}
+/* Separate a floating menu from the panel beneath it without an outline. */
+.picker:not(.visit-picker),#notification-panel{
+  background:var(--raised);box-shadow:0 12px 36px #03091866
 }
 /* Keep the same color cues for care, services and calendar events. */
 .avatar,.shadea{background:#52402a}
@@ -7978,16 +8082,16 @@ input::placeholder,textarea::placeholder{color:#95adcc;opacity:1}
 .week-dates .today{background:#393223}
 .week-dates .muted{background:#21344f}
 .rounds{background:var(--accent-soft)}
-.dashboard .range select,.dashboard .upcoming-pages a:not([aria-current]):not(:hover){background:var(--raised)}
+.dashboard .range :is(select,.choice-trigger),.dashboard .upcoming-pages a:not([aria-current]):not(:hover){background:var(--raised)}
 .care-item:hover{background:#ffffff12}
 .care-status{color:#86efda}
 .care-status.skipped{color:var(--amber)}
 
 /* Financial summaries, ledger and charts. */
-.cash-period,.cash-overview .chart-types,.switcher,.forecast-bar,.rank-row svg{background:var(--paper)}
-.switcher a:hover,.period-nav .period-select:hover,.forecast-month summary:hover,
+.summary-metrics a,.cash-period,.cash-overview .chart-types,.switcher,.forecast-bar,.rank-row svg{background:var(--paper)}
+.summary-metrics a:hover,.switcher a:hover,.period-nav .period-select:hover,.forecast-month summary:hover,
 .forecast-visit:hover,.visit-option:has(:checked),.bar-pair:hover,.bar-pair[aria-pressed=true]{background:var(--accent-soft)}
-.switcher a[aria-current],.cash-period a[aria-current],.chart-types button[aria-pressed=true]{
+.summary-metrics a[aria-current],.switcher a[aria-current],.cash-period a[aria-current],.chart-types button[aria-pressed=true]{
   background:var(--button-fill,var(--action))
 }
 .report-controls>.period-actions .switcher a[aria-current]{color:white}
@@ -7997,10 +8101,9 @@ input::placeholder,textarea::placeholder{color:#95adcc;opacity:1}
 .money-icon.amber{background:var(--amber-bg)}
 .gridlines i{border-color:#354e70}
 .line-mode .bar-pair circle{stroke:var(--surface)}
-PK       ! X/¨%i   i      static/dashboard.css.customize{width:43px;padding:0}
+PK       ! › ô%  ô%     static/dashboard.css.customize{width:43px;padding:0}
 .dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
 .dashboard .outer{margin-top:0}
-.dashboard .panel,.gallery .card{border:0}
 .agenda .section a{white-space:nowrap}
 @media(max-width:370px){
   .agenda .event .pic{display:none}
@@ -8029,7 +8132,6 @@ PK       ! X/¨%i   i      static/dashboard.css.customize{width:43px;padding:
 .rounds.compact{padding-block:6px}
 .compact .care-item b{font-weight:700}
 #care-doses{container-type:inline-size}
-#care-doses .icon{transform:rotate(90deg)}
 #care-doses .line{justify-content:flex-start;flex-wrap:nowrap}
 #care-doses b{margin-left:auto}
 #care-doses small{font-size:11px;white-space:nowrap;color:#ffe39e}
@@ -8047,7 +8149,7 @@ PK       ! X/¨%i   i      static/dashboard.css.customize{width:43px;padding:
 .care-flags i{display:grid;place-items:center;background:#fff4dc;color:#9c4c06;border:1px solid white;border-radius:50%;width:30px;height:30px;box-shadow:0 1px 5px #0d2c5826}
 .care-flags .icon{width:17px;stroke-width:2.2}
 .care-flags .med-flag{background:#f4efff;color:#6342a1}
-.range select{margin:0;min-height:36px;font-size:14px;padding:6px 8px;cursor:pointer;font-weight:600}
+.range :is(select,.choice-trigger){margin:0;min-height:36px;font-size:14px;padding:6px 8px;cursor:pointer;font-weight:600}
 .upcoming-controls{justify-content:flex-start;gap:12px}
 .upcoming-pages{margin-left:auto}
 #unpaid .list,.dashboard .agenda .list{padding-block:6px}
@@ -8062,12 +8164,18 @@ PK       ! X/¨%i   i      static/dashboard.css.customize{width:43px;padding:
 .widget label{display:flex;align-items:center;gap:5px;cursor:pointer;flex:1;padding:12px 0}
 .widget input{flex:none}
 .dashboard-form .plain{width:38px;min-height:38px;color:var(--accent)}
-.widget .icon{transform:rotate(90deg)}
+.widget [data-move] .icon{transform:rotate(90deg)}
 .dashboard-form .plain:enabled:hover{background:var(--accent-soft)}
 .widget .plain:disabled{opacity:.22;cursor:default}
-.widget:focus-within{background:var(--paper)}
-.care-style{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
-.care-style select{margin:0;width:auto;min-width:0;font-size:14px}
+.widget:has([data-move]:focus-visible,input:focus-visible){background:var(--paper)}
+.widget-list{container-type:inline-size}
+.widget .care-style{margin:0 6px 0 0;width:auto;min-height:35px;padding:6px 9px;font-size:13px;cursor:pointer}
+.widget .choice-trigger.care-style{width:140px;background:var(--paper);padding-inline:12px 9px;font-weight:650}
+.widget .choice-trigger.care-style:is(:hover,[aria-expanded=true]){background:var(--accent-soft);color:var(--accent)}
+@container (max-width:325px){
+  .widget[data-key="rounds"]{display:grid;grid-template-columns:1fr auto auto}
+  .widget .care-style{grid-area:2/1/3/-1;justify-self:start;margin:-4px 0 12px 30px}
+}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:1220px){
   .care-item{padding:9px 8px;gap:7px;font-size:13px}
@@ -8129,6 +8237,23 @@ PK       ! X/¨%i   i      static/dashboard.css.customize{width:43px;padding:
 :where(#unpaid,.cash-nav) .alt:hover{background:#cfe2ff}
 .cash-period a{padding:6px 13px;font-size:13px;color:var(--muted);border-radius:8px}
 .cash-period a[aria-current]{background:white;color:var(--accent);box-shadow:0 1px 4px #12346e1c}
+.summary-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 22px}
+.summary-metrics a{display:flex;flex-direction:column;justify-content:space-between;gap:4px;border-radius:12px;padding:12px 15px;background:var(--paper);color:var(--ink)}
+.summary-metrics a:hover{background:#eaf1fb;color:var(--accent)}
+.summary-metrics a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+.summary-metrics span{font-weight:600;line-height:1.3;text-wrap:balance}
+.summary-metrics a[aria-current] span{color:inherit}
+.summary-metrics strong{font-size:clamp(18px,1.55vw,24px);line-height:1.25;letter-spacing:-.5px}
+.cash-totals p{grid-column:1/-1;margin:12px 0 0;font-size:13px}
+@media(max-width:760px),(min-width:1001px) and (max-width:1060px){
+  .summary-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .summary-metrics a{padding:10px 12px}
+}
+@media(max-width:420px){
+  .summary-metrics a{padding:10px}
+  .summary-metrics span{font-size:12px}
+  .summary-metrics strong{font-size:clamp(15px,4.5vw,18px)}
+}
 .cash-layout{display:grid;grid-template-columns:minmax(215px,26%) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;margin-top:16px}
 .cash-totals{min-width:0}
 .cash-totals strong{display:block;font-size:clamp(25px,2.3vw,35px);line-height:1.2;letter-spacing:-1px;margin:4px 0}
@@ -8342,7 +8467,176 @@ TC
 âZ|ßœ~{JÀ–¡%~NeµöD›8]_>ãF%¨’|‰ÎXZª4©ijŞ·=¬"xÕ¤q·.¸´+ğ¨|<y,=İÃâšÚ¶™ª’QBd%) ±’ÌÇ.>^%2ÇK"Od ”¡¡‚kEŠ7C†)ã´Ë€FCÛªKô„çŠ¨.Ä´İ²r±ÈÊ£˜ñû÷0³v 3mğ­	”µçV¥¼V…b¹
 ÿš……ZcÖ|v"ê‰Å­$I•cV-PJÉeS.<J!)æ&Ç‰„Şª{’±IÈµı¾rõ8-ô–]U`š¶îâ	!N"\#?šQÑÕ¿¤aM1ù¹aîESJ˜)ˆš?~ÚÀW²ª«ÔÊì¬¥š€^cşHTâI×BÄöÃñJ»¹&c‰K?+~xö®­€Óş€¬#¤¤JÒÌ©jî‹š†¨FğÈ"ZæR]$Ø’+Më‚s­%øµ”wZÁ)şÉÑR$CR¤Bj Å¯ÕŒŸôx•%£9	nKUõÑÜ˜fn©{9@úµ¹IÍÌ¯Ç<©­#Ä¢ÜÜXJ,ÆÁKö±!‡¬9Nà' >[´,@%F@Àó>6÷÷h…*pC&qÉYc·¨¸ØT/Ù*E|X*•¯×ÇÚ‰6tª¨pÓ§V1uª5¤­jËjµ¡ª ™>­=E£vq°PíFÊV{8ª½"Y­„¨#X\ÔQLŒmÃ 6Ua…"zbEtÊ¨¤«›XÕÅR.T”\.B”ÊFá~±Š+ Ş†§Ø
 e{$GjV0™D‰Ò-šzó•Æ@½EŠÁsRBN›àZñÅç’AŸñÂ…¨J•ÀSÎ÷aºÁ*’•—#ƒL¹yÅjóK„ÉSüâÕEib'^È*Œá¹¢ğ	›ÓØ¼¢$±R~"øâ>³,‹à.>îr6\w¬D¦9}BçääŞe“F¤ªõª„\‘‚Êq®°÷\ŒÆr]QA›sÕK$«¼T4p•’9^¢ì%ª)o®Rœ€(¬D±báHD8uQvh†ıœãtö?~-`vÿæ2¥£Tl€G-Ğï‚»âªo1S¨q×\wC¾ğà"hDšğ?%nÙæƒfùC”Ù¢Åˆ5é¶RwÄ‰7‡Ğ3	Ò”)§£¥·Bt*dz*K¥*+}BLBJæ.ƒµ!T“‡"[N¨rÍU'O½UVkğ¹5™ç…ùXèS‹,¶–Q£u–X*_çÎZfÄ×ºtsş*Æ©øeïZT¢µ¨G#šÑ2ä­wŞÇ>ºÃ1œàÑ,ìyòr¡—¯}Fµ²Eå$‘ƒã¾”ÂS!‘$c.úÊ	'ÒÏbØŒ~èÚ˜l´A»fËı¦Åy´²^GÜØù¿—Nãòám‡"}¾øÂ¹4;W­ÕÍÖ|»Ó]Xìõ—Î,¯V×Ö‡›[Û;»{ûgÏÙlÉv¿BÃí&6eUqM1!SWèe|İ¨J7?OJ«Ö—	"×{èÔ²B_ÌWT¬ µoœñc:ChÓegğHøK äÍ˜ #rŞ:ÁKÿª(<ÊÖHÁ~íö”c©y¿LL­ÔınÎVN
-b“üœÎàÛøÅøç¾‘ËmûKM+ªºÆk«+‡-Ç½‰s¾ëà÷x1½²#¤cBÙ~èã]­®Të™D±ÏÉ&;Q+F>‚*×H9ZJ] ì,õæ®e’×À¬×)÷ô7Ğÿ'1ô"Uµ!4OûVèe…†2zR¶©[í$øccvc—È¢`&+ZMÎ²“ŸÜ.· Ìt=İÚpÄ&  PK       ! ûŸÄxØ1  Ø1     static/finance.css.money-page{--in:var(--cash-in);--out:var(--cash-out);--gap:18px;display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr);font-variant-numeric:tabular-nums}
+b“üœÎàÛøÅøç¾‘ËmûKM+ªºÆk«+‡-Ç½‰s¾ëà÷x1½²#¤cBÙ~èã]­®Të™D±ÏÉ&;Q+F>‚*×H9ZJ] ì,õæ®e’×À¬×)÷ô7Ğÿ'1ô"Uµ!4OûVèe…†2zR¶©[í$øccvc—È¢`&+ZMÎ²“ŸÜ.· Ìt=İÚpÄ&  PK       ! ûx(‰¸  ¸     static/dropdowns.js// Keep the select as the form's source of truth, including validation and no-script use.
+if ('showPopover' in HTMLElement.prototype) {
+  const controls = new WeakMap();
+  let serial = 0;
+
+  function enhance(field) {
+    if (controls.has(field) || field.multiple || field.size > 1) return;
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'choice-trigger';
+    for (const name of ['care-style', 'period-select']) {
+      if (field.classList.contains(name)) trigger.classList.add(name);
+    }
+    trigger.innerHTML = '<span></span><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron-right"></use></svg>';
+    const text = trigger.firstElementChild;
+    const panel = document.createElement('div');
+    panel.className = 'choice-menu';
+    panel.id = 'choice-menu-' + ++serial;
+    panel.popover = 'auto';
+    panel.setAttribute('role', 'menu');
+    const label = field.getAttribute('aria-label') || field.labels[0]?.textContent.trim() || field.name;
+    panel.setAttribute('aria-label', label);
+    trigger.setAttribute('aria-haspopup', 'menu');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-controls', panel.id);
+    trigger.setAttribute('popovertarget', panel.id);
+    // Keep the select adjacent to any conditional custom payment input.
+    field.before(trigger, panel);
+    field.tabIndex = -1;
+    field.classList.add('choice-source');
+    field.setAttribute('aria-hidden', 'true');
+    field.addEventListener('focus', () => trigger.focus());
+    function sync() {
+      const title = field.selectedOptions[0]?.label || 'Selectâ€¦';
+      text.textContent = title;
+      trigger.disabled = field.disabled;
+      trigger.hidden = field.hidden;
+      trigger.setAttribute('aria-label', label + ', ' + title);
+      for (const attr of ['aria-invalid', 'aria-describedby']) {
+        if (field.hasAttribute(attr)) trigger.setAttribute(attr, field.getAttribute(attr));
+        else trigger.removeAttribute(attr);
+      }
+    }
+    controls.set(field, sync);
+    sync();
+    field.addEventListener('change', sync);
+    if (document.activeElement === field) trigger.focus({preventScroll:true});
+
+    let choices, prefix, lastKey;
+    function move(item) {
+      if (!item) return;
+      item.focus({preventScroll:true});
+      const y = item.offsetTop;
+      if (y < panel.scrollTop) panel.scrollTop = y - 5;
+      else if (y + item.offsetHeight > panel.scrollTop + panel.clientHeight)
+        panel.scrollTop = y + item.offsetHeight - panel.clientHeight + 5;
+    }
+    function open() {
+      // Build on demand so dependent menus and newly inserted choices are current.
+      const items = document.createDocumentFragment();
+      for (const option of field.options) {
+        if (option.hidden || option.parentElement.hidden) continue;
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.tabIndex = -1;
+        item.setAttribute('role', 'menuitemradio');
+        item.setAttribute('aria-checked', option.selected);
+        item.disabled = option.matches(':disabled');
+        item.dataset.index = option.index;
+        item.textContent = option.label;
+        items.append(item);
+      }
+      panel.replaceChildren(items);
+      choices = Array.from(panel.querySelectorAll('button:enabled'));
+      prefix = '';
+      lastKey = 0;
+      panel.showPopover();
+      const rect = trigger.getBoundingClientRect();
+      const below = innerHeight - rect.bottom - 13;
+      const above = rect.top - 13;
+      panel.style.minWidth = Math.min(rect.width, innerWidth - 16) + 'px';
+      panel.style.maxHeight = Math.max(64, Math.min(320, Math.max(above, below))) + 'px';
+      const top = below >= panel.offsetHeight ? rect.bottom + 5 : rect.top - panel.offsetHeight - 5;
+      const left = field.classList.contains('care-style') ? rect.right - panel.offsetWidth : rect.left;
+      panel.style.top = Math.max(8, top) + 'px';
+      panel.style.left = Math.max(8, Math.min(left, innerWidth - panel.offsetWidth - 8)) + 'px';
+      const current = choices.find(item => item.getAttribute('aria-checked') === 'true') || choices[0];
+      if (current) panel.scrollTop = current.offsetTop - (panel.clientHeight - current.offsetHeight) / 2;
+      move(current);
+    }
+    trigger.addEventListener('click', event => {
+      event.preventDefault();
+      if (panel.matches(':popover-open')) panel.hidePopover();
+      else open();
+    });
+    trigger.addEventListener('keydown', event => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        open();
+      }
+    });
+    panel.addEventListener('beforetoggle', event => {
+      trigger.setAttribute('aria-expanded', event.newState === 'open');
+    });
+    panel.addEventListener('click', event => {
+      const item = event.target.closest('button');
+      if (!item || item.disabled) return;
+      panel.hidePopover();
+      trigger.focus({preventScroll:true});
+      const index = Number(item.dataset.index);
+      if (index === field.selectedIndex) return;
+      const calendar = trigger.closest('.picker-month');
+      const calendarIndex = calendar && Array.from(calendar.querySelectorAll('.choice-trigger')).indexOf(trigger);
+      field.selectedIndex = index;
+      field.dispatchEvent(new Event('input', {bubbles:true}));
+      field.dispatchEvent(new Event('change', {bubbles:true}));
+      // A date picker rebuilds its month and year fields when either changes.
+      if (!trigger.isConnected && calendar?.isConnected) {
+        calendar.querySelectorAll('.choice-trigger')[calendarIndex]?.focus({preventScroll:true});
+      }
+    });
+    panel.addEventListener('keydown', event => {
+      const i = choices.indexOf(event.target);
+      const last = choices.length - 1;
+      const next = {ArrowDown:i === last ? 0 : i+1, ArrowUp:i === 0 ? last : i-1, Home:0, End:last};
+      if (event.key === 'Tab') {
+        panel.hidePopover();
+        trigger.focus({preventScroll:true});
+      } else if (Object.hasOwn(next, event.key)) {
+        event.preventDefault();
+        move(choices[next[event.key]]);
+      } else if (event.key.length === 1 && event.key !== ' ' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        prefix = (event.timeStamp - lastKey < 800 ? prefix : '') + event.key.toLowerCase();
+        lastKey = event.timeStamp;
+        move(choices.find(item => item.textContent.toLowerCase().startsWith(prefix)));
+      }
+    });
+  }
+
+  function scan(root) {
+    if (root.matches('select')) enhance(root);
+    else root.querySelectorAll('select').forEach(enhance);
+  }
+  function refresh(root) {
+    root.querySelectorAll('select').forEach(field => controls.get(field)?.());
+  }
+  // Record dialogs, fee rows, calendars and range filters replace fields in place.
+  scan(document.body);
+  new MutationObserver(records => {
+    const changed = new Set();
+    for (const record of records) {
+      const field = record.target.closest('select');
+      if (field) changed.add(field);
+      else for (const node of record.addedNodes) {
+        if (node.nodeType === 1 && node.isConnected && !node.closest('.choice-menu')) scan(node);
+      }
+    }
+    changed.forEach(field => controls.get(field)?.());
+  }).observe(document.body, {childList:true, subtree:true, attributeFilter:['disabled','hidden','selected','aria-invalid','aria-describedby']});
+  window.addEventListener('pageshow', () => refresh(document));
+  document.addEventListener('reset', event => queueMicrotask(() => refresh(event.target)));
+  function dismiss(event) {
+    const panel = document.querySelector('.choice-menu:popover-open');
+    if (panel && event.target !== panel) panel.hidePopover();
+  }
+  window.addEventListener('resize', dismiss);
+  document.addEventListener('scroll', dismiss, true);
+}
+PK       ! ¯¥6  ¥6     static/finance.css.money-page{--in:var(--cash-in);--out:var(--cash-out);--gap:18px;display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr);font-variant-numeric:tabular-nums}
 .money-page [hidden]{display:none}
 .money-page h2{font-size:19px}
 .money-page p{margin:5px 0 0;font-size:13px}
@@ -8394,7 +8688,7 @@ b“üœÎàÛøÅøç¾‘ËmûKM+ªºÆk«+‡-Ç½‰s¾ëà÷x1½²#¤cBÙ~èã]­®Të™D±ÏÉ&;Q+F>‚*×H9Z
 .report-empty{padding-block:35px;text-align:center}
 .money-list{scroll-margin:80px}
 .money-list .report-controls{margin-bottom:18px}
-.ledger-search input,.ledger-search select{margin:0;width:auto;font-size:14px}
+.ledger-search input,.ledger-search :is(select,.choice-trigger){margin:0;width:auto;font-size:14px}
 .ledger-head,.ledger-item,.dues-head,.dues-item{display:grid;grid-template-columns:minmax(0,2fr) minmax(100px,.8fr) minmax(80px,.7fr) minmax(100px,.75fr) 42px;align-items:center;gap:15px;padding:15px 0;font-size:14px}
 .dues-head,.dues-item{grid-template-columns:minmax(0,1.5fr) minmax(125px,1fr) 105px minmax(115px,.8fr) 146px}
 .ledger-head,.dues-head{font-size:12px;font-weight:650;color:var(--muted)}
@@ -8454,7 +8748,7 @@ b“üœÎàÛøÅøç¾‘ËmûKM+ªºÆk«+‡-Ç½‰s¾ëà÷x1½²#¤cBÙ~èã]­®Të™D±ÏÉ&;Q+F>‚*×H9Z
   .breakdowns{grid-template-columns:minmax(0,1fr)}
   .ledger-search{width:100%;gap:6px}
   .ledger-search input{min-width:0;flex:1;width:auto}
-  .ledger-search select{max-width:44%}
+  .ledger-search :is(select,.choice-trigger){max-width:44%}
   .money-list .switcher{width:100%;display:grid;grid-template-columns:repeat(3,1fr) auto}
   .money-list .switcher a{padding-inline:4px}
   .ledger-head{display:none}
@@ -8541,13 +8835,34 @@ b“üœÎàÛøÅøç¾‘ËmûKM+ªºÆk«+‡-Ç½‰s¾ëà÷x1½²#¤cBÙ~èã]­®Të™D±ÏÉ&;Q+F>‚*×H9Z
   .batch-payment{position:static}
 }
 
+.revenue-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;container-type:inline-size}
 .revenue-metrics h3>.icon{margin-left:auto;width:16px;flex:none}
+.revenue-metrics h3 span{color:inherit;font:inherit;text-wrap:balance}
+.money-page .revenue-metrics .panel{display:flex;flex-direction:column;padding:18px}
+@supports (grid-template-rows:subgrid){
+  .money-page .revenue-metrics .panel{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+}
+.revenue-metrics h3{gap:8px;line-height:1.3}
+.revenue-metrics .highlight{grid-column:auto;grid-row:auto}
+.revenue-metrics .highlight strong{margin-top:13px;font-size:clamp(23px,2.1vw,34px)}
+.money-page .revenue-split{margin:0 0 8px;color:var(--muted)}
+@container (max-width:1200px){
+  .money-page .revenue-metrics .panel{padding-inline:14px}
+}
+@container (max-width:1060px){
+  .revenue-metrics h3>.icon{display:none}
+  .revenue-metrics h3{font-size:13px;gap:6px}
+}
+@media(max-width:900px),(min-width:1001px) and (max-width:1160px){
+  .revenue-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
 .revenue-metrics a:hover{text-decoration:none}
 .revenue-metrics strong{overflow-wrap:anywhere}
 .money-page .cash-summary{padding-block:14px;display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 .cash-summary b{margin-left:6px;color:var(--ink)}
 .cash-summary div:last-child{margin-left:auto;color:var(--accent);font-weight:650}
 .cash-summary div:last-child b{font-size:18px;color:var(--accent)}
+.service-row .forecast-bar rect{fill:var(--color)}
 .service-report>p{margin-bottom:15px}
 .service-row{display:grid;grid-template-columns:122px 1fr minmax(95px,auto);gap:16px;align-items:center;padding:13px 0;border-top:1px solid var(--line);font-size:14px;text-align:right}
 @media(max-width:850px){
@@ -8557,8 +8872,10 @@ b“üœÎàÛøÅøç¾‘ËmûKM+ªºÆk«+‡-Ç½‰s¾ëà÷x1½²#¤cBÙ~èã]­®Të™D±ÏÉ&;Q+F>‚*×H9Z
   .cash-summary b{margin:0}
 }
 @media(max-width:680px){
-  .revenue-metrics a:not(.highlight) h3>.icon{display:none}
-  .revenue-metrics a:not(.highlight) h3{min-height:38px}
+  .revenue-metrics strong,.revenue-metrics .highlight strong{font-size:clamp(18px,5vw,25px);margin-top:8px}
+  .revenue-metrics h3{min-height:36px}
+  .revenue-metrics h3 span{overflow-wrap:normal}
+  .revenue-metrics .money-icon{display:none}
   .money-page .revenue-metrics .panel{padding:12px}
   .service-row{grid-template-columns:95px minmax(0,1fr) auto;gap:8px;font-size:13px}
   .cash-summary div{display:block}
@@ -8936,17 +9253,17 @@ PK       ! ÆÀ¾  ¾     static/maintenance.js(() => {
   }
   setTimeout(check, 2000);
 })();
-PK       ! n¾J4W  W     static/notifications.css#notice-bell{position:relative;flex:none;width:43px;padding:0}
-#notice-bell[aria-expanded=true]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+PK       ! ­0©û  û     static/notifications.css#notice-bell{position:relative;flex:none;width:43px;padding:0}
+#notice-bell[aria-expanded=true]{color:var(--accent);background:var(--accent-soft)}
 #notice-bell span:not([hidden]){position:absolute;right:-6px;top:-7px;display:grid;place-items:center;min-width:21px;height:21px;padding:0 4px;border:2px solid var(--paper);background:var(--action);color:white;font-weight:750;font-size:11px;border-radius:12px}
 #notification-panel [hidden],#notice-bell [hidden],#notification-panel[hidden],#notice-error[hidden]{display:none}
 #notification-panel{
   position:fixed;z-index:12;display:flex;flex-direction:column;width:min(392px,calc(100vw - 24px));
-  background:var(--surface,white);color:var(--ink);border:1px solid var(--line);border-radius:18px;
+  background:var(--surface,white);color:var(--ink);border-radius:18px;
   box-shadow:0 16px 48px #09244826,0 2px 6px #0924480d;overflow:hidden
 }
 .notice-top,.notice-item,.notice-open{display:flex;align-items:center}
-.notice-top{justify-content:space-between;padding:12px 12px 12px 18px;gap:8px;border-bottom:1px solid var(--line)}
+.notice-top{justify-content:space-between;padding:12px 12px 12px 18px;gap:8px}
 .notice-top h2{font-size:19px;margin-right:auto}
 #notification-panel button{min-height:34px;padding:6px 8px;font-size:13px;color:var(--accent);background:transparent;border:0}
 #notification-panel button:hover{background:var(--accent-soft)}
@@ -9781,7 +10098,7 @@ if (recordDialog?.showModal) {
     if (changed) location.reload();
   });
 }
-PK       ! âJOtë’  ë’     static/style.css@font-face{font-family:DM;src:url(/dm.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+PK       ! xu.|š  |š     static/style.css@font-face{font-family:DM;src:url(/dm.woff2) format('woff2');font-weight:100 1000;font-display:swap}
 :root{--ink:#142b4a;--muted:#566a84;--accent:#205bb6;--line:#dbe4f1;--paper:#f3f7fc;--accent-soft:#e2eeff;--side:248px;
   --action:var(--accent);
   --cash-in:#316ed3;--cash-out:#f29c49;
@@ -9790,9 +10107,9 @@ PK       ! âJOtë’  ë’     static/style.css@font-face{font-family:DM;src:url(
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 DM,system-ui,sans-serif;overflow-wrap:anywhere}
 a{color:var(--accent);text-decoration:none;font-weight:650}
 a:hover{color:#144b9c}
-button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:white;background:var(--button-fill,var(--action));border:1px solid transparent;cursor:pointer;font:650 14px DM,system-ui;padding:11px 17px;border-radius:11px;min-height:43px;transition:.16s}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:white;background:var(--button-fill,var(--action));border:0;cursor:pointer;font:650 14px DM,system-ui;padding:11px 17px;border-radius:11px;min-height:43px;transition:.16s}
 button:hover,.btn:hover{color:white;background:#15488f}
-.alt{background:white;color:var(--ink);border-color:#cbd9eb}
+.alt{background:white;color:var(--ink)}
 .alt:hover{background:#edf4ff;color:var(--accent)}
 .plain,.plain:hover{background:none;padding:4px;color:var(--muted)}
 .icon{width:19px;height:19px;flex:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:none}
@@ -9849,7 +10166,7 @@ main{margin-left:var(--side);padding:36px clamp(24px,3.3vw,65px) 60px;max-width:
 .heading p{margin:5px 0 0;font-size:15px}
 .actions,.tools,.wrap,.tabs{flex-wrap:wrap}
 .actions{gap:10px}
-.panel,.card,.stats>div{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0;box-shadow:0 2px 3px #163a7008}
+.panel,.card,.stats>div{background:white;border:0;border-radius:18px;padding:24px;min-width:0;box-shadow:0 2px 3px #163a7008}
 .split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:22px;align-items:start}
 .equal{grid-template-columns:repeat(2,minmax(0,1fr))}
 .section{margin-bottom:16px}
@@ -9887,8 +10204,7 @@ progress::-webkit-progress-bar{background:transparent}
 progress::-webkit-progress-value{background:#85e1ff;border-radius:8px}
 progress::-moz-progress-bar{background:#85e1ff;border-radius:8px}
 .gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.card{padding:0;overflow:hidden;color:var(--ink);transition:transform .16s}
-.card:hover{transform:translateY(-3px)}
+.card{padding:0;overflow:hidden;color:var(--ink)}
 .card .pic{width:100%;height:auto;aspect-ratio:1.4;border-radius:0}
 .caption{padding:12px 15px 14px;font-size:16px;gap:5px}
 .caption div{min-width:0}
@@ -9905,7 +10221,7 @@ td,th{white-space:nowrap;padding:14px 22px}
 th{background:#f7faff;color:var(--muted);font-size:13px;font-weight:600}
 td{border-top:1px solid #e7edf5}
 .tools,.tabs{margin-bottom:20px;gap:9px}
-.tools input,.tools select{width:auto;max-width:100%;margin:0}
+.tools input,.tools :is(select,.choice-trigger){width:auto;max-width:100%;margin:0}
 .tools input[type=search]{min-width:180px;flex:1;max-width:420px}
 .tabs a{background:#e7eef8;color:#354e70;border-radius:10px;padding:10px 14px;font-size:14px}
 .tabs a.on,.tabs a:hover{background:var(--accent);color:white}
@@ -9997,8 +10313,8 @@ td{border-top:1px solid #e7edf5}
 .field{min-width:0}
 .wide{grid-column:1/-1}
 label,.field{font-weight:600;font-size:14px;color:var(--ink)}
-input,select,textarea{display:block;margin-top:6px;min-height:43px;padding:10px 12px;background:white;color:var(--ink);width:100%;font:450 15px DM,system-ui;border-radius:9px;border:1px solid #c4d2e4}
-input:focus,textarea:focus,select:focus,a:focus-visible,button:focus-visible{outline:3px solid #558ada;outline-offset:2px}
+input,select,textarea,.choice-trigger{display:block;margin-top:6px;min-height:43px;padding:10px 12px;background:white;color:var(--ink);width:100%;font:450 15px DM,system-ui;border-radius:9px;border:0}
+input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #558ada;outline-offset:2px}
 input[type=checkbox]{display:inline-block;vertical-align:middle;width:19px;height:19px;min-height:0;margin:3px 7px;accent-color:var(--accent)}
 .editor>label,.editor>button{display:block;margin-top:18px}
 .update-options label{display:flex;align-items:center;gap:10px;cursor:pointer;padding:11px 0;border-top:1px solid var(--line)}
@@ -10080,17 +10396,17 @@ main.wizard{max-width:740px;padding:4vh 18px;margin:0 auto}
 .picker-field button{position:absolute;right:1px;top:1px;min-height:41px;width:41px;padding:0;color:var(--accent);background:transparent}
 .picker-field button:hover{background:var(--accent-soft)}
 .checkout .picker-field{margin:0;width:138px}
-.picker{position:fixed;inset:auto;margin:0;width:min(356px,100vw - 20px);max-height:calc(100dvh - 16px);padding:14px;border-radius:16px;color:var(--ink);background:white;border:1px solid var(--line);box-shadow:0 10px 38px #14295029}
+.picker{position:fixed;inset:auto;margin:0;width:min(356px,100vw - 20px);max-height:calc(100dvh - 16px);padding:14px;border-radius:16px;color:var(--ink);background:white;border:0;box-shadow:0 10px 38px #14295029}
 .picker-header,.picker-month,.picker-quick{display:flex;align-items:center;gap:5px}
 .picker-header strong{margin-right:auto}
 .picker-header{margin-bottom:8px}
 .picker button{background:transparent;color:var(--accent);padding:3px;min-height:38px;border-radius:9px;min-width:0}
 .picker-header button{min-width:34px}
 .picker-header button:last-child,.picker-month button{font-size:22px;width:36px}
-.picker-month select{width:auto;flex:1;padding:7px 4px;margin:0;min-height:38px}
+.picker-month :is(select,.choice-trigger){width:auto;flex:1;padding:7px 4px;margin:0;min-height:38px}
 .picker-days,.picker-times{display:grid;gap:3px;grid-template-columns:repeat(7,1fr);margin:8px 0;align-items:center}
 .picker-days b{text-align:center;font-size:12px;color:var(--muted);padding:5px 0}
-.picker button[aria-current]{border-color:var(--accent)}
+.picker button[aria-current]{font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .picker-quick button{background:var(--paper);flex:1;font-size:13px}
 .picker button:hover{background:var(--accent-soft)}
 .picker button[aria-pressed]{color:white;background:var(--accent)}
@@ -10113,7 +10429,7 @@ main.wizard{max-width:740px;padding:4vh 18px;margin:0 auto}
 .dog-lookup{position:relative}
 .dog-lookup>.icon{position:absolute;left:12px;top:12px;color:var(--muted);pointer-events:none}
 .dog-lookup input{padding-left:39px}
-.dog-lookup [role=listbox]{position:absolute;top:calc(100% + 5px);width:100%;max-height:min(260px,40vh);overflow:auto;overscroll-behavior:contain;z-index:2;background:white;border:1px solid var(--line);box-shadow:0 8px 22px #152e5421;border-radius:12px;padding:5px}
+.dog-lookup [role=listbox]{position:absolute;top:calc(100% + 5px);width:100%;max-height:min(260px,40vh);overflow:auto;overscroll-behavior:contain;z-index:2}
 .dog-lookup [role=listbox] [role=option]{border-radius:8px;padding:12px;color:var(--muted);cursor:pointer;font-weight:450}
 .dog-lookup [role=listbox] strong{color:var(--ink)}
 .dog-lookup [role=listbox] [role=option]:hover,.dog-lookup [role=listbox] [aria-selected=true]{background:var(--accent-soft)}
@@ -10148,7 +10464,7 @@ dialog#period-picker{width:min(380px,94vw);padding:18px}
 .add-event summary::-webkit-details-marker{display:none}
 .add-event summary .icon:last-child{transform:rotate(90deg);width:16px}
 .add-event[open] summary .icon:last-child{transform:rotate(-90deg)}
-.add-event>div{position:absolute;right:0;top:calc(100% + 7px);width:221px;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px #132f5720;padding:6px;z-index:2}
+.add-event>div{position:absolute;right:0;top:calc(100% + 7px);width:221px;z-index:2}
 .add-event>div a,.section .add-event a:not(.btn){display:flex;align-items:center;gap:10px;padding:12px;font-size:14px;border-radius:9px;color:var(--ink)}
 .add-event>div a:hover,.add-event>div a:focus-visible{background:var(--accent-soft);color:var(--accent)}
 .team-link{margin-bottom:20px}
@@ -10194,7 +10510,7 @@ dialog#period-picker{width:min(380px,94vw);padding:18px}
 .chosen-contact[hidden]{display:none}
 .chosen-contact{padding:5px 8px 5px 12px;gap:9px}
 .chosen-contact button{width:auto;margin-left:auto;font-size:14px;padding-inline:9px}
-:is(#owner-dialog,.modal){padding:24px;width:min(710px,94vw);max-height:90dvh;color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px #0c214435;overscroll-behavior:contain}
+:is(#owner-dialog,.modal){padding:24px;width:min(710px,94vw);max-height:90dvh;color:var(--ink);border:0;border-radius:18px;box-shadow:0 20px 60px #0c214435;overscroll-behavior:contain}
 :is(#owner-dialog,.modal)::backdrop{background:#0d203d70}
 body:has(:is(#owner-dialog,.modal)[open]){overflow:hidden}
 #owner-title{font-size:26px}
@@ -10220,7 +10536,7 @@ body:has(:is(#owner-dialog,.modal)[open]){overflow:hidden}
 @media(max-width:740px){
   .date-layout{grid-template-columns:minmax(0,1fr);gap:6px}
   .visit-picker.picker{padding:6px}
-  .visit-picker .picker-month select{min-width:0;font-size:13px}
+  .visit-picker .picker-month :is(select,.choice-trigger){min-width:0;font-size:13px}
   .extra-days{padding:9px}
   [data-day-list]{max-height:190px}
 }
@@ -10234,7 +10550,7 @@ body:has(:is(#owner-dialog,.modal)[open]){overflow:hidden}
 .adjust-credit .fields{margin-bottom:10px;gap:12px}
 .credit-history{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .credit-history summary,.credit-owners summary{color:var(--accent);font-weight:650}
-.apply-credit{margin:14px 0;border-radius:13px;background:#ecf4ff;border:1px solid #c9def8}
+.apply-credit{margin:14px 0;border-radius:13px;background:#ecf4ff;border:0}
 .apply-credit .record-option{background:transparent}
 .apply-credit .record-option span{margin-top:3px;font-weight:450}
 .credit-fields{padding:14px}
@@ -10244,7 +10560,7 @@ body:has(:is(#owner-dialog,.modal)[open]){overflow:hidden}
 .upcoming-controls,.upcoming-pages,.upcoming-pages a{display:flex;align-items:center}
 .upcoming-controls{justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-5px 0 12px;color:var(--muted);font-size:14px}
 .upcoming-pages{gap:5px}
-.upcoming-pages a{justify-content:center;min-width:35px;height:35px;background:white;border:1px solid var(--line);border-radius:9px}
+.upcoming-pages a{justify-content:center;min-width:35px;height:35px;background:white;border:0;border-radius:9px}
 .upcoming-pages a[href]:hover{background:var(--accent-soft)}
 .upcoming-pages a[aria-current]{color:white;background:var(--accent)}
 .upcoming-pages a[aria-disabled]{opacity:.4}
@@ -10262,7 +10578,6 @@ body:has(:is(#owner-dialog,.modal)[open]){overflow:hidden}
 #booking-vaccines div+div{margin-top:6px}
 
 #dashboard-dialog .section,#dashboard-dialog .actions,.record-header{padding:13px 20px;margin:0}
-#dashboard-dialog .section,.record-header{border-bottom:1px solid var(--line)}
 #dashboard-dialog .actions{border-top:1px solid var(--line)}
 #schedule-dialog{padding:0;width:min(970px,94vw)}
 #schedule-dialog.care-dialog{width:min(740px,94vw)}
@@ -10352,9 +10667,38 @@ body:has(:is(#owner-dialog,.modal)[open]){overflow:hidden}
   #appearance button{flex-direction:column;padding:9px 2px;gap:4px}
 }
 
-/* Dashboard and calendar actions keep a visible keyboard focus ring. */
-:is([data-page="home"],[data-page="calendar"]) :is(button,.btn,.upcoming-pages a,.range select,.care-style select){border:0}
-:where([data-page="home"],[data-page="calendar"]) :where(.panel,dialog) .alt{background:#eaf1fb}
+/* Separate surfaces and controls with fills. Keep keyboard focus and internal dividers. */
+:where(.panel,dialog,.picker,.stats>div) .alt,
+:where(.panel,dialog,.picker,.stats>div) input,
+:where(.panel,dialog,.picker,.stats>div) select,
+:where(.panel,dialog,.picker,.stats>div) textarea,
+:where(.panel,dialog,.picker,.stats>div) .choice-trigger{background:#eaf1fb}
+
+/* The real select keeps the field name, validation and custom payment rules. */
+select.choice-source{position:absolute;clip-path:inset(50%);width:1px!important;height:1px;min-height:0!important;margin:0!important;padding:0!important;pointer-events:none}
+button.choice-trigger{display:flex;align-items:center;justify-content:space-between;min-width:0;max-width:100%;gap:8px;color:var(--ink);text-align:left}
+button.choice-trigger[hidden]{display:none}
+button.choice-trigger:disabled{opacity:.6;cursor:default}
+button.choice-trigger:is(:hover,[aria-expanded=true]){background:var(--accent-soft);color:var(--accent)}
+button.choice-trigger span{font:inherit;color:inherit;min-width:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.choice-trigger .icon{height:15px;width:15px;color:var(--accent);transform:rotate(90deg)}
+.choice-trigger[aria-expanded=true] .icon{transform:rotate(-90deg)}
+.picker-month button.choice-trigger{flex:1.5;font:600 13px DM,system-ui;gap:3px;padding-inline:6px}
+.picker-month button.choice-trigger:nth-last-of-type(2){flex:1}
+.choice-menu,.add-event>div,.dog-lookup [role=listbox]{
+  background:var(--surface,white);color:var(--ink);border:0;border-radius:13px;padding:5px;
+  box-shadow:0 8px 28px #07132b38,0 2px 6px #07132b14
+}
+.choice-menu{
+  position:fixed;inset:auto;margin:0;width:max-content;max-width:min(440px,100vw - 16px);
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin
+}
+.choice-menu button[role=menuitemradio]{display:flex;width:100%;justify-content:space-between;text-align:left;overflow-wrap:anywhere;padding:9px 12px;min-height:40px;background:transparent;color:inherit;font-size:13px;border-radius:9px;outline-offset:-2px}
+.choice-menu button[role=menuitemradio]:hover:not([aria-checked=true]){background:var(--paper)}
+.choice-menu button[role=menuitemradio]:disabled{opacity:.55;cursor:default}
+.choice-menu button[aria-checked=true]{background:var(--section-action,var(--accent-soft));color:var(--accent)}
+.choice-menu button::after{content:"";flex:none;width:5px;height:10px;margin-left:9px;border:solid transparent;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.choice-menu button[aria-checked=true]::after{border-color:currentColor}
 PK       ! 8óP½T  T     templates/appearance.html<form id="appearance" class="panel" method="post" action="/settings/appearance/">
   {% csrf_token %}
   <div class="grow">
@@ -10372,10 +10716,10 @@ PK       ! 8óP½T  T     templates/appearance.html<form id="appearance" cla
 </form>
 <script src="/appearance.js?v=0228" defer></script>
 PK       ! ¸ùÒf       templates/avatar.html{% if dog.has_photo %}<img class="pic" src="/dog/{{ dog.id }}/photo/" alt="">{% else %}<div class="pic shade{{ dog.pk|divisibleby:2|yesno:'b,a' }} tone{{ dog.pk|stringformat:'s'|last }}"><b aria-hidden="true">{{ dog.first_name|first|upper }}</b></div>{% endif %}
-PK       ! «’pö  ö     templates/base.html{% if not request.record_dialog %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ title|default:"Welcome" }} Â· Couch Pups Boarding</title><link rel="icon" href="/couch-pups.svg?v=0231"><link rel="stylesheet" href="/style.css?v=0244r"><script src="/pickers.js?v=0226" defer></script><script src="/app.js?v=0244r" defer></script>{% if user.is_authenticated %}<link rel="stylesheet" href="/notifications.css?v=0241">{% endif %}{% block assets %}{% endblock %}
+PK       ! ·*  *     templates/base.html{% if not request.record_dialog %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title|default:"Welcome" }} Â· Couch Pups Boarding</title><link rel="icon" href="/couch-pups.svg?v=0231"><link rel="stylesheet" href="/style.css?v=0245i"><script src="/pickers.js?v=0226" defer></script><script src="/app.js?v=0245i" defer></script><script src="/dropdowns.js?v=0245i" defer></script>{% if user.is_authenticated %}<link rel="stylesheet" href="/notifications.css?v=0245d">{% endif %}{% block assets %}{% endblock %}
 {% block appearance %}{% if user.is_authenticated %}
-<link id="dark-theme" rel="stylesheet" href="/dark.css?v=0244i" media="{% if user.dashboard.theme == 'dark' %}screen{% elif user.dashboard.theme == 'light' %}not all{% else %}screen and (prefers-color-scheme: dark){% endif %}">
+<link id="dark-theme" rel="stylesheet" href="/dark.css?v=0245i" media="{% if user.dashboard.theme == 'dark' %}screen{% elif user.dashboard.theme == 'light' %}not all{% else %}screen and (prefers-color-scheme: dark){% endif %}">
 {% endif %}{% endblock %}</head>
 <body data-page="{{ active }}" data-zone="{{ request.biz.zone }}">
 {% endif %}
@@ -10544,7 +10888,7 @@ PK       ! Œ@´YÄ  Ä     templates/care.html{% extends "base.html" %}
 <button class="{% if at %}alt{% endif %}" name="done" value="{% if at %}0{% else %}1{% endif %}">{% if at %}{% if not task %}âœ“ {{ at|time:"g:i A" }} Â· {% endif %}Undo{% elif g.code == "update" %}Mark sent{% else %}Mark fed{% endif %}</button></form>{% empty %}<p>{% if g.code == "am" %}Breakfast starts the morning after drop-off.{% else %}No dogs scheduled for {{ g.label|lower }} today.{% endif %}</p>{% endfor %}</section>{% endfor %}
 {% else %}<div class="panel empty">Check in a dog to start todayâ€™s list. <a href="/bookings/">View bookings â†’</a></div>{% endif %}
 {% endblock %}
-PK       ! 8÷»j   j      templates/cash_assets.html<link rel="stylesheet" href="/cash-chart.css?v=0231">
+PK       ! ”;Dk   k      templates/cash_assets.html<link rel="stylesheet" href="/cash-chart.css?v=0245c">
 <script src="/cash-chart.js?v=0236" defer></script>
 PK       ! KFGË(  (     templates/cash_chart.html{% load cash %}
 <section class="panel cash-chart" data-chart>
@@ -10565,16 +10909,24 @@ PK       ! KFGË(  (     templates/cash_chart.html{% load cash %}
   </div>
   <a class="see-period" href="#transactions" hidden></a>
 </section>
-PK       ! ÄjÈ!È  È     templates/cash_plot.html{% load cash %}
+PK       ! ¶Ø‡S  S     templates/cash_plot.html{% load cash %}
   <div class="plot {% if year %}annual{% endif %}">
     <div class="axis" aria-hidden="true">{% for tick in chart.ticks %}<span>${{ tick|floatformat:"-2g" }}</span>{% endfor %}</div>
     <div class="graph">
       <div class="gridlines" aria-hidden="true">{% for tick in chart.ticks %}<i></i>{% endfor %}</div>
       <svg class="cash-lines" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
         <polyline class="source-1" vector-effect="non-scaling-stroke"></polyline>
-        <polyline class="out-color" vector-effect="non-scaling-stroke"></polyline>
+        {% if not chart.single %}<polyline class="out-color" vector-effect="non-scaling-stroke"></polyline>{% endif %}
       </svg>
       {% for bar in chart.bars %}
+      {% if chart.single %}
+      <button type="button" class="bar-pair" aria-pressed="false" aria-label="{{ bar.title }}, {{ service_metric.label }} {{ bar.amount|usd }}"
+              data-title="{{ bar.title }}" data-amount="{{ bar.amount|usd }}" data-earned="{{ bar.earned|usd }}" data-projected="{{ bar.projected|usd }}">
+        <svg aria-hidden="true" width="100%" height="100%">
+          <rect class="source-1" x="20%" width="60%" height="{{ bar.height }}%" rx="3"></rect>
+          <circle class="source-1" cx="50%" cy="{{ bar.height }}%" r="4"></circle>
+        </svg>
+      {% else %}
       <button type="button" class="bar-pair" aria-pressed="false" aria-label="{{ bar.title }}, in {{ bar.received|usd }}, out {{ bar.paid|usd }}, net {{ bar.net|usd }}"
               data-title="{{ bar.title }}" data-in="{{ bar.received|usd }}" data-out="{{ bar.paid|usd }}" data-net="{{ bar.net|usd }}">
         <svg aria-hidden="true" width="100%" height="100%">
@@ -10583,12 +10935,13 @@ PK       ! ÄjÈ!È  È     templates/cash_plot.html{% load cash %}
           <circle class="source-1" cx="50%" cy="{{ bar.in_height }}%" r="4"></circle>
           <circle class="out-color" cx="50%" cy="{{ bar.out_height }}%" r="3"></circle>
         </svg>
+      {% endif %}
         <span>{{ bar.label }}</span>
       </button>
       {% endfor %}
     </div>
   </div>
-PK       ! .â<ÕÍ  Í     templates/chart_types.html<form class="switcher chart-types" method="post" action="/finance/chart-type/" role="group" aria-label="Cash flow chart type" hidden>
+PK       ! LmUBÃ  Ã     templates/chart_types.html<form class="switcher chart-types" method="post" action="/finance/chart-type/" role="group" aria-label="Chart type" hidden>
   {% csrf_token %}
   <button type="button" data-chart-type="bar" aria-pressed="{% if user.dashboard.chart_type == 'line' %}false{% else %}true{% endif %}">Bar</button>
   <button type="button" data-chart-type="line" aria-pressed="{% if user.dashboard.chart_type == 'line' %}true{% else %}false{% endif %}">Line</button>
@@ -10648,8 +11001,8 @@ PK       ! ±­½R  R     templates/confirmations.html{% if inbox.confirmati
   </a>
   <button type="button" class="plain" data-action="clear" aria-label="Delete {{ item.kind }} reminder for {{ item.stay.names }}" title="Delete notification">{% include "icon.html" with i="x" %}</button>
 </div>
-{% endfor %}{% endif %}PK       ! ƒ»2×   ×      templates/customize.html{% extends "base.html" %}
-{% block assets %}<link rel="stylesheet" href="/dashboard.css?v=0244d">{% endblock %}
+{% endfor %}{% endif %}PK       ! Óÿ¤D×   ×      templates/customize.html{% extends "base.html" %}
+{% block assets %}<link rel="stylesheet" href="/dashboard.css?v=0245i">{% endblock %}
 {% block content %}
 <div class="panel editor">{% include "dashboard_form.html" %}</div>
 {% endblock %}
@@ -10661,7 +11014,7 @@ PK       ! 7œ{„³  ³     templates/daily_updates.html<div class="update-opt
     <label>{{ option.tag }}{{ option.choice_label }}</label>
   {% endfor %}
 </div>
-PK       ! 8'Æ”       templates/dashboard_form.html<form method="post" action="/dashboard/customize/" class="dashboard-form">
+PK       ! 6ŒlZM  M     templates/dashboard_form.html<form method="post" action="/dashboard/customize/" class="dashboard-form">
   {% csrf_token %}
   {% if popup %}
   <div class="section">
@@ -10676,18 +11029,18 @@ PK       ! 8'Æ”       templates/dashboard_form.html<form method="post" a
       <div class="widget" data-key="{{ field.name }}">
         <input type="hidden" name="order" value="{{ field.name }}">
         <label>{{ field }} {{ field.label }}</label>
+        {% if field.name == "rounds" %}
+        <select class="care-style" name="care_style" aria-label="Daily care style">
+          <option value="progress">Progress bars</option>
+          <option value="compact" {% if form.instance.compact_care %}selected{% endif %}>Compact</option>
+        </select>
+        {% endif %}
         <button type="button" class="plain" data-move="-1" aria-label="Move {{ field.label }} up">{% include "icon.html" with i="chevron-left" %}</button>
         <button type="button" class="plain" data-move="1" aria-label="Move {{ field.label }} down">{% include "icon.html" with i="chevron-right" %}</button>
       </div>
       {% endfor %}
     </div>
     <span class="sr-only" role="status"></span>
-    <label class="care-style">Daily care style
-      <select name="care_style">
-        <option value="progress">Progress bars</option>
-        <option value="compact" {% if form.instance.compact_care %}selected{% endif %}>Compact</option>
-      </select>
-    </label>
   </div>
   <div class="actions">
     {% if popup %}<button type="button" class="alt" data-close>Cancel</button>{% else %}<a href="/">Cancel</a>{% endif %}
@@ -11122,44 +11475,65 @@ PK       ! ­Á’­I   I      templates/finance.html{% extends 'money_base.html'
   <a class="report-link" href="/payments/">See unpaid bookings, refunds and owner credits {% include "icon.html" with i="arrow-right" %}</a>
 </div>
 {% endblock %}
-PK       ! m</ûx
-  x
-      templates/financial_summary.html{% load cash %}
+PK       ! Óã¼Xè  è      templates/financial_summary.html{% load cash %}
 <section id="financial-summary">
   <div class="section outer wrap">
     <h2>Financial summary</h2>
-    <a href="/finance/?view=cash&amp;month={{ first|date:'Y-m' }}&amp;range={{ year|yesno:'year,month' }}">Finances {% include "icon.html" with i="chevron-right" %}</a>
+    <a href="/finance/?view={{ report.selected.key }}&amp;month={{ first|date:'Y-m' }}&amp;range={{ year|yesno:'year,month' }}">Finances {% include "icon.html" with i="chevron-right" %}</a>
   </div>
-  <div class="panel cash-overview" {% if report.has_entries %}data-chart{% endif %}>
+  <div class="panel cash-overview" {% if report.has_data %}data-chart{% endif %}>
     <div class="cash-heading">
       {% with unit=year|yesno:"year,month" %}
       <div class="cash-nav">
-        {% if report.prev %}<a class="btn alt" aria-label="Previous cash flow {{ unit }}" href="{% querystring cash_date=report.prev|date:'Y-m' %}#financial-summary">{% include 'icon.html' with i='chevron-left' %}</a>{% endif %}
+        {% if report.prev %}<a class="btn alt" aria-label="Previous financial summary {{ unit }}" href="{% querystring cash_date=report.prev|date:'Y-m' %}#financial-summary">{% include 'icon.html' with i='chevron-left' %}</a>{% endif %}
         <button type="button" class="plain period-trigger" aria-haspopup="dialog" aria-controls="period-picker" data-param="cash_date" data-anchor="#financial-summary" data-period="{{ first|date:'Y-m' }}" data-unit="{{ unit }}">
           {% if year %}{{ first|date:'Y' }}{% else %}{{ first|date:'F Y' }}{% endif %}
           {% include 'icon.html' with i='chevron-right' %}
         </button>
-        {% if report.following %}<a class="btn alt" aria-label="Next cash flow {{ unit }}" href="{% querystring cash_date=report.following|date:'Y-m' %}#financial-summary">{% include 'icon.html' with i='chevron-right' %}</a>{% endif %}
+        {% if report.following %}<a class="btn alt" aria-label="Next financial summary {{ unit }}" href="{% querystring cash_date=report.following|date:'Y-m' %}#financial-summary">{% include 'icon.html' with i='chevron-right' %}</a>{% endif %}
         {% if not report.current %}<a href="{% querystring cash_date=None %}#financial-summary">This {{ unit }}</a>{% endif %}
       </div>
       {% endwith %}
-      <div class="cash-period" role="group" aria-label="Cash flow period">
+      <div class="cash-period" role="group" aria-label="Financial summary period">
         <a href="{% querystring cash='month' %}#financial-summary" {% if not year %}aria-current="true"{% endif %}>Month</a>
         <a href="{% querystring cash='year' %}#financial-summary" {% if year %}aria-current="true"{% endif %}>Year</a>
       </div>
-      {% if report.has_entries %}{% include 'chart_types.html' %}{% endif %}
+      {% if report.has_data %}{% include 'chart_types.html' %}{% endif %}
     </div>
-    {% if report.has_entries %}
+    <div class="summary-metrics" role="group" aria-label="Choose a financial chart">
+      {% for metric in report.metrics %}
+      <a href="{% querystring summary=metric.key %}#financial-summary"{% if metric.key == report.selected.key %} aria-current="true"{% endif %}>
+        <span>{{ metric.label }}</span>
+        <strong>{{ metric.amount|usd }}</strong>
+      </a>
+      {% endfor %}
+    </div>
+    {% if report.has_data %}
     <div class="cash-layout">
       <div class="cash-totals" aria-live="polite">
         <span data-key="title">{% if year %}Full year{% else %}Full month{% endif %}</span>
+        {% if report.selected.key == "cash" %}
         <strong data-key="net">{{ report.net|usd }}</strong>
         <span>Net cash flow</span>
         <div><i class="cash-dot source-1"></i>Money in <b data-key="in">{{ report.received|usd }}</b></div>
         <div><i class="cash-dot out-color"></i>Money out <b data-key="out">{{ report.paid_out|usd }}</b></div>
+        {% else %}
+        <strong data-key="amount">{{ report.selected.amount|usd }}</strong>
+        <span>{{ report.selected.label }}</span>
+        {% if report.selected.key == "total" %}
+        <div>Earned <b data-key="earned">{{ report.earned|usd }}</b></div>
+        <div>Remaining <b data-key="projected">{{ report.projected|usd }}</b></div>
+        {% elif report.selected.key == "earned" %}
+        <p>Completed nights, daycare and fees by service date.</p>
+        {% else %}
+        <p>Booked services still to come, including prepaid stays.</p>
+        {% endif %}
+        {% endif %}
       </div>
-      {% include "cash_plot.html" with chart=report.chart %}
+      {% include "cash_plot.html" with chart=report.chart service_metric=report.selected %}
     </div>
+    {% elif report.selected.key != "cash" %}
+    <p class="no-cash">No {% if report.selected.key == "earned" %}completed{% elif report.selected.key == "projected" %}remaining{% else %}earned or remaining{% endif %} services this {% if year %}year{% else %}month{% endif %}.</p>
     {% else %}
     <p class="no-cash">No transactions recorded this {% if year %}year{% else %}month{% endif %}.</p>
     {% endif %}
@@ -11220,11 +11594,11 @@ PK       ! 8İJ…ƒ  ƒ     templates/health.html{% extends "base.html" %}
 {% empty %}<p>No records yet.</p>{% endfor %}</div>
 {% if missing %}<h2 class="outer">Missing records</h2><div class="panel">{% for dog in missing %}<a class="row" href="/dog/{{ dog.pk }}/{% if request.can_manage %}vaccine/new/{% endif %}">{{ dog.name }} Â· {{ dog.owner.name }} â†’</a>{% endfor %}</div>{% endif %}
 {% endblock %}
-PK       ! 2æLÙ  Ù     templates/home.html{% extends "base.html" %}
+PK       ! S5¨8Ù  Ù     templates/home.html{% extends "base.html" %}
 {% load cash %}
 {% block assets %}
 {% if financial %}{% include "cash_assets.html" %}{% endif %}
-<link rel="stylesheet" href="/dashboard.css?v=0244i">
+<link rel="stylesheet" href="/dashboard.css?v=0245i">
 {% endblock %}
 {% block subtitle %}<p>{{ today|date:"l, F j, Y" }}</p>{% endblock %}
 {% block actions %}
@@ -11480,9 +11854,9 @@ PK       ! Ë¹9‘C  C     templates/meeting.html{% extends "base.html" %}
 </section>
 {% endblock %}
 PK       ! –gş5   5      templates/methods.html{{ form.categories|json_script:"entry-categories" }}
-PK       ! ˜w"è   è      templates/money_base.html{% extends 'base.html' %}
+PK       ! –YÑßé   é      templates/money_base.html{% extends 'base.html' %}
 {% block assets %}
-<link rel="stylesheet" href="/finance.css?v=0231">
+<link rel="stylesheet" href="/finance.css?v=0245i">
 {% if active == "finance" %}{% include "cash_assets.html" %}{% endif %}
 <script src="/finance.js?v=0224" defer></script>
 {% endblock %}
@@ -11867,7 +12241,7 @@ PK       ! ûÂlu
     <a href="{% if owner %}/owner/{{ owner.pk }}/daycare-payment/{% else %}/payments/daycare/{% endif %}">{% include "icon.html" with i="sun" %}Daycare</a>
   </div>
 </details>
-PK       ! SÿkŒ  Œ     templates/revenue.html{% load cash %}
+PK       ! é˜¿«İ  İ     templates/revenue.html{% load cash %}
 <div role="navigation" class="metrics revenue-metrics" aria-label="Financial reports">
   {% for metric in metrics %}
     <a class="panel{% if method == metric.key %} highlight{% endif %}" {% if method == metric.key %}aria-current="page"{% endif %}
@@ -11875,24 +12249,34 @@ PK       ! SÿkŒ  Œ     templates/revenue.html{% load cash %}
       <h3><i class="money-icon">
         {% if metric.key == "cash" %}{% include "icon.html" with i="wallet" %}
         {% elif metric.key == "earned" %}{% include "icon.html" with i="calendar-check" %}
-        {% else %}{% include "icon.html" with i="calendar-days" %}{% endif %}
-      </i>{{ metric.label }}{% include "icon.html" with i="chevron-right" %}</h3>
+        {% elif metric.key == "projected" %}{% include "icon.html" with i="calendar-days" %}
+        {% else %}{% include "icon.html" with i="chart-no-axes-combined" %}{% endif %}
+      </i><span>{{ metric.label }}</span>{% include "icon.html" with i="chevron-right" %}</h3>
       <strong>{{ metric.amount|usd }}</strong>
-      <p>{% if metric.key == "cash" %}Payments, tips and other income{% elif metric.key == "earned" %}Boarding and daycare provided{% else %}Booked services still to come{% endif %}</p>
+      <p>{% if metric.key == "cash" %}Payments, tips and other income{% elif metric.key == "earned" %}Boarding and daycare provided{% elif metric.key == "projected" %}Booked services still to come{% else %}Earned plus remaining revenue{% endif %}</p>
     </a>
   {% endfor %}
 </div>
 {% if method != "cash" %}
 <section class="panel service-report">
-  <h2>{% if method == "earned" %}Revenue earned{% else %}Projected revenue{% endif %} by {% if year %}month{% else %}week{% endif %}</h2>
-  <p>{% if method == "earned" %}Each night counts on the date it starts, once itâ€™s over. Daycare counts at checkout.{% else %}Includes tonight and upcoming visits, even if already paid. Daycare stays here until checkout.{% endif %} Fees count on pickup day. Totals include discounts and exclude tips.</p>
+  <h2>{{ report_label }} by {% if year %}month{% else %}week{% endif %}</h2>
+  <p>
+    {% if method == "earned" %}Each night counts on the date it starts, once itâ€™s over. Daycare counts at checkout.
+    {% elif method == "projected" %}Includes tonight and upcoming visits, even if already paid. Daycare stays here until checkout.
+    {% else %}Includes earned and remaining booked services for this {% if year %}year{% else %}month{% endif %}. Each night counts on its start date. Cash received is tracked separately.
+    {% endif %}
+    Fees count on pickup day. Totals include discounts and exclude tips.
+  </p>
   {% for group in revenue_groups %}
   <details class="forecast-month">
     <summary class="service-row">
       <span class="month-name">{% include "icon.html" with i="chevron-right" %}{% if year %}{{ group.start|date:"F" }}{% else %}{{ group.start|date:"M j" }}{% if group.start != group.end %}â€“{{ group.end|date:"j" }}{% endif %}{% endif %}</span>
-      <span class="forecast-bar"><svg width="100%" height="10" aria-hidden="true"><rect width="{{ group.width }}%" height="10" class="source-1"></rect></svg></span>
+      <span class="forecast-bar"><svg width="100%" height="10" aria-hidden="true"><rect width="{{ group.width }}%" height="10" rx="5" class="source-1"></rect></svg></span>
       <b>{{ group.total|usd }}</b>
     </summary>
+    {% if method == "total" %}
+    <p class="revenue-split">{{ group.earned|usd }} earned Â· {{ group.projected|usd }} remaining</p>
+    {% endif %}
     {% for visit in group.visits %}
     <a href="/stay/{{ visit.stay.pk }}/" class="forecast-visit">
       <div>{{ visit.stay.names }}<span>{{ visit.stay.service }} #{{ visit.stay.pk }} Â· {{ visit.first|date:"M j" }}{% if visit.last != visit.first %} â€“ {{ visit.last|date:"M j" }}{% endif %}</span></div>
@@ -11902,7 +12286,7 @@ PK       ! SÿkŒ  Œ     templates/revenue.html{% load cash %}
     {% endfor %}
   </details>
   {% empty %}
-  <p class="report-empty">{% if method == "earned" %}No completed services in this period.{% else %}No remaining booked services in this period.{% endif %}</p>
+  <p class="report-empty">{% if method == "earned" %}No completed services in this period.{% elif method == "projected" %}No remaining booked services in this period.{% else %}No earned or remaining booked services in this period.{% endif %}</p>
   {% endfor %}
 </section>
 {% endif %}
@@ -11918,7 +12302,7 @@ PK       ! '+Y  Y     templates/security.html{% extends "base.html" %}
 {% if enabled %}<p>Enabled. Enter your password and a fresh code to turn it off.</p>{% else %}<p>Scan this QR code with your authenticator, or enter the key manually. Keep a secure backup of the key.</p><img src="data:image/png;base64,{{ qr }}" class="qr" alt="Authenticator QR code"><code>{{ secret }}</code>{% endif %}
 <label>Current password<input type="password" name="password" autocomplete="current-password" required></label><label>Six-digit code<input name="code" pattern="[0-9]{6}" inputmode="numeric" required></label><button name="action" value="{% if enabled %}disable{% else %}enable{% endif %}">{% if enabled %}Disable{% else %}Enable{% endif %} two-factor</button></form>
 <form class="panel editor" method="post">{% csrf_token %}<h2>Change password</h2>{{ form.as_p }}<button name="action" value="password">Update password</button></form></div>{% endblock %}
-PK       ! ‹¥¢N  N     templates/settings.html{% extends "base.html" %}
+PK       ! A¶5ìM  M     templates/settings.html{% extends "base.html" %}
 {% block actions %}<a href="/welcome/1/">Setup guide</a><a class="btn alt" href="/maintenance/">Backups & updates</a><a class="btn alt" href="/security/">{% include "icon.html" with i="shield-check" %}Password & two-factor</a>{% endblock %}
 {% block content %}
 {% include "appearance.html" %}
@@ -11931,7 +12315,7 @@ PK       ! ‹¥¢N  N     templates/settings.html{% extends "base.html" %}
 </form>
 <form method="post" class="panel editor outer" id="reporting">{% csrf_token %}
   <h2>Financial reporting</h2>
-  <p>Choose which report opens first in <a href="/finance/">Finances</a>. All three totals stay visible.</p>
+  <p>Choose which report opens first in <a href="/finance/">Finances</a>. All four totals stay visible.</p>
   {{ report_form.reporting_method.label_tag }}{{ report_form.reporting_method.errors }}{{ report_form.reporting_method }}
   <button>Save preference</button>
 </form>
@@ -11940,7 +12324,7 @@ PK       ! ‹¥¢N  N     templates/settings.html{% extends "base.html" %}
 <section class="panel list outer"><h2>Holiday nights</h2><p>Add date ranges for the higher nightly rate. Both dates are included.</p>
 {% for h in holidays %}<a class="row" href="/holiday/{{ h.pk }}/edit/">{{ h.name }} Â· {{ h.start }} â€“ {{ h.end }}</a>{% empty %}<p>No holiday dates scheduled.</p>{% endfor %}<a href="/holiday/new/">+ Add holiday</a></section></div></div>
 {% endblock %}
-PK       ! ÅbßÒC  C     templates/setup.html{% extends 'public.html' %}
+PK       ! Q>ñß’  ’     templates/setup.html{% extends 'public.html' %}
 {% block box %}
 <form class="panel editor" method="post">{% csrf_token %}
 <h1>Set up Couch Pups Boarding</h1>
@@ -11954,7 +12338,7 @@ PK       ! ÅbßÒC  C     templates/setup.html{% extends 'public.html' %}
 <p>Paste the code it prints into the field below. Keep it private. You only need it once.</p>
 </section>
 <label>Setup code<input name="token" type="password" required autocomplete="off"></label>{{ form.as_p }}
-<label>Time zone<select {% if detect %}id="detect"{% endif %} name="zone">{% for zone,name in zones %}<option value="{{ zone }}" {% if zone == request.biz.zone %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+<label for="{% if detect %}detect{% else %}setup-zone{% endif %}">Time zone</label><select id="{% if detect %}detect{% else %}setup-zone{% endif %}" name="zone">{% for zone,name in zones %}<option value="{{ zone }}" {% if zone == request.biz.zone %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>
 <button>Create account</button></form>{% endblock %}
 PK       ! 1&D       templates/stay.html{% extends "base.html" %}
 {% load cash %}
@@ -12132,18 +12516,13 @@ PK       ! U]“q¦  ¦     templates/welcome.html{% extends 'base.html' %}
 <button name="action" value="next">{% if step == 6 %}Open dashboard{% else %}Save & continue â†’{% endif %}</button>
 </form></section></main>
 {% endblock %}
-PK       ! $z8ë                 ¤    VERSIONPK       !                        ¤,   desk/__init__.pyPK       ! •2¨KL'  L'             ¤Z   desk/access.pyPK       ! P•×tg  tg             ¤Ò'  desk/forms.pyPK       ! ¥T!>-  -             ¤q  desk/maintenance.pyPK       !                        ¤Ï›  desk/management/__init__.pyPK       !             $           ¤œ  desk/management/commands/__init__.pyPK       ! ê‚‰9¬  ¬  "           ¤Jœ  desk/management/commands/backup.pyPK       ! cš¡Ÿ  Ÿ  &           ¤6Ÿ  desk/management/commands/initialize.pyPK       ! ¿	gĞc  Ğc             ¤¢  desk/migrations/0001_initial.pyPK       ! g«L¨2  2  A           ¤& desk/migrations/0002_business_capacity_medication_dose_vaccine.pyPK       ! ÚÃ;ĞG  G  J           ¤· desk/migrations/0003_business_setup_step_alter_business_closes_and_more.pyPK       ! S¸™    ?           ¤f desk/migrations/0004_remove_business_enforce_window_and_more.pyPK       ! ª®³o    '           ¤È desk/migrations/0005_pickup_deadline.pyPK       ! 78ˆ\x  x  %           ¤#! desk/migrations/0006_pickup_labels.pyPK       ! W—Ê”  ”              ¤Ş% desk/migrations/0007_profiles.pyPK       ! xE    (           ¤°. desk/migrations/0008_breakfast_cutoff.pyPK       ! tñ½ ¢  ¢  &           ¤
+PK       ! eK#ò                 ¤    VERSIONPK       !                        ¤,   desk/__init__.pyPK       ! •2¨KL'  L'             ¤Z   desk/access.pyPK       ! P•×tg  tg             ¤Ò'  desk/forms.pyPK       ! ¥T!>-  -             ¤q  desk/maintenance.pyPK       !                        ¤Ï›  desk/management/__init__.pyPK       !             $           ¤œ  desk/management/commands/__init__.pyPK       ! ê‚‰9¬  ¬  "           ¤Jœ  desk/management/commands/backup.pyPK       ! cš¡Ÿ  Ÿ  &           ¤6Ÿ  desk/management/commands/initialize.pyPK       ! ¿	gĞc  Ğc             ¤¢  desk/migrations/0001_initial.pyPK       ! g«L¨2  2  A           ¤& desk/migrations/0002_business_capacity_medication_dose_vaccine.pyPK       ! ÚÃ;ĞG  G  J           ¤· desk/migrations/0003_business_setup_step_alter_business_closes_and_more.pyPK       ! S¸™    ?           ¤f desk/migrations/0004_remove_business_enforce_window_and_more.pyPK       ! ª®³o    '           ¤È desk/migrations/0005_pickup_deadline.pyPK       ! 78ˆ\x  x  %           ¤#! desk/migrations/0006_pickup_labels.pyPK       ! W—Ê”  ”              ¤Ş% desk/migrations/0007_profiles.pyPK       ! xE    (           ¤°. desk/migrations/0008_breakfast_cutoff.pyPK       ! tñ½ ¢  ¢  &           ¤
 1 desk/migrations/0009_meet_completed.pyPK       ! É
-<ë;  ;  *           ¤ğ2 desk/migrations/0010_team_and_dashboard.pyPK       ! ŸD"²¢  ¢  !           ¤s> desk/migrations/0011_entry_tip.pyPK       !  5©“  “  %           ¤TA desk/migrations/0012_daycare_hours.pyPK       ! ô®—ö  ö  $           ¤*E desk/migrations/0013_owner_credit.pyPK       ! âıµ³  ³  (           ¤bN desk/migrations/0014_daycare_payments.pyPK       ! Yùîm  m  (           ¤[U desk/migrations/0015_expense_receipts.pyPK       ! ƒ-(½Ë  Ë  )           ¤Z desk/migrations/0016_revenue_reporting.pyPK       ! ÉïZ    ,           ¤ a desk/migrations/0017_co_owner_and_address.pyPK       ! ûzê(  (  -           ¤md desk/migrations/0018_dashboard_preferences.pyPK       ! i0<    "           ¤ài desk/migrations/0019_appearance.pyPK       ! )ùœ€„  „  ,           ¤7l desk/migrations/0020_system_theme_default.pyPK       ! ç­¢    %           ¤p desk/migrations/0021_daily_updates.pyPK       ! T"s¬×  ×  ,           ¤Us desk/migrations/0022_dashboard_chart_type.pyPK       ! c¯”Ú  Ú  *           ¤vu desk/migrations/0023_notification_state.pyPK       !                        ¤˜z desk/migrations/__init__.pyPK       ! 	¾ÄÍZT  ZT             ¤Ñz desk/models.pyPK       ! ·'8³  ³             ¤WÏ desk/notifications.pyPK       ! ´ØÆà%  à%             ¤=ï desk/operations.pyPK       ! }f™|  |             ¤M desk/phones.pyPK       ! ¬ÑEûĞ!  Ğ!             ¤õ desk/releases.pyPK       ! qlí$  í$             ¤ó9 desk/reports.pyPK       ! Øîñj  j             ¤_ desk/settings.pyPK       ! ŠOp0  0             ¤¥n desk/team.pyPK       !                        ¤ÿ} desk/templatetags/__init__.pyPK       ! İÖ‹Ià   à              ¤:~ desk/templatetags/cash.pyPK       ! /ƒI™  ™             ¤Q desk/urls.pyPK       ! ŠO¡1  1             ¤‹ desk/versioning.pyPK       ! {(i†]Ï  ]Ï             ¤u£ desk/views.pyPK       ! >îdtG  G             ¤ır desk/welcome.pyPK       ! qëli¤   ¤              ¤qŠ desk/wsgi.pyPK       ! &‚—Ê   Ê   	           ¤?‹ manage.pyPK       ! àCh…                 ¤0Œ requirements.txtPK       ! mŠ’§  §             ¤ş serve.pyPK       ! öBp–  –             ¤Ë¨ static/DM-Sans-LICENSE.txtPK       ! _È.ëˆ  ˆ             ¤™º static/Lucide-LICENSE.txtPK       ! Œ µó&p  &p             ¤XÇ static/app.jsPK       ! •ˆæ  æ             ¤©7 static/appearance.jsPK       ! Ü@Rå  å             ¤Á< static/calendar.jsPK       ! 4
-  
-             ¤ÖB static/cash-chart.cssPK       ! üWØU_  _             ¤K static/cash-chart.jsPK       ! +Á¢³  ³             ¤¤X static/couch-pups.svgPK       ! lìá#a  a             ¤Š[ static/dark.cssPK       ! X/¨%i   i              ¤p static/dashboard.cssPK       ! [„ş	  	             ¤³ static/daycare-invoice.cssPK       ! Ë6¿BD  D             ¤š static/dm.woff2PK       ! ûŸÄxØ1  Ø1             ¤s* static/finance.cssPK       ! ¿Y2y  y             ¤{\ static/finance.jsPK       ! ¯¦ãı'  '             ¤#o static/icons.svgPK       ! öÃ+oÂ  Â             ¤l– static/maintenance.cssPK       ! ÆÀ¾  ¾             ¤b˜ static/maintenance.jsPK       ! n¾J4W  W             ¤S› static/notifications.cssPK       ! d-çñ"  ñ"             ¤à§ static/notifications.jsPK       ! ò‹Ûeñ  ñ             ¤Ë static/period-picker.jsPK       ! fn“w<  w<             ¤,Ú static/pickers.jsPK       ! 0váôR  R             ¤Ò static/record-dialog.jsPK       ! âJOtë’  ë’             ¤Y- static/style.cssPK       ! 8óP½T  T             ¤rÀ templates/appearance.htmlPK       ! ¸ùÒf               ¤ıÄ templates/avatar.htmlPK       ! «’pö  ö             ¤7Æ templates/base.htmlPK       ! Ğåo  o             ¤^Õ templates/boarding_payment.htmlPK       ! 0,)´u  u             ¤
-Û templates/booking_dogs.htmlPK       ! Kµ÷Ş.  .             ¤¸ß templates/bookingrows.htmlPK       ! ®/6À{   {              ¤å templates/calendar.htmlPK       ! Œ@´YÄ  Ä             ¤Îå templates/care.htmlPK       ! 8÷»j   j              ¤Ãû templates/cash_assets.htmlPK       ! KFGË(  (             ¤eü templates/cash_chart.htmlPK       ! ÄjÈ!È  È             ¤Äÿ templates/cash_plot.htmlPK       ! .â<ÕÍ  Í             ¤Â templates/chart_types.htmlPK       ! ÚƒiÊB
+<ë;  ;  *           ¤ğ2 desk/migrations/0010_team_and_dashboard.pyPK       ! ŸD"²¢  ¢  !           ¤s> desk/migrations/0011_entry_tip.pyPK       !  5©“  “  %           ¤TA desk/migrations/0012_daycare_hours.pyPK       ! ô®—ö  ö  $           ¤*E desk/migrations/0013_owner_credit.pyPK       ! âıµ³  ³  (           ¤bN desk/migrations/0014_daycare_payments.pyPK       ! Yùîm  m  (           ¤[U desk/migrations/0015_expense_receipts.pyPK       ! ƒ-(½Ë  Ë  )           ¤Z desk/migrations/0016_revenue_reporting.pyPK       ! ÉïZ    ,           ¤ a desk/migrations/0017_co_owner_and_address.pyPK       ! ûzê(  (  -           ¤md desk/migrations/0018_dashboard_preferences.pyPK       ! i0<    "           ¤ài desk/migrations/0019_appearance.pyPK       ! )ùœ€„  „  ,           ¤7l desk/migrations/0020_system_theme_default.pyPK       ! ç­¢    %           ¤p desk/migrations/0021_daily_updates.pyPK       ! T"s¬×  ×  ,           ¤Us desk/migrations/0022_dashboard_chart_type.pyPK       ! c¯”Ú  Ú  *           ¤vu desk/migrations/0023_notification_state.pyPK       ! JÎt    .           ¤˜z desk/migrations/0024_revenue_report_choices.pyPK       !                        ¤ó} desk/migrations/__init__.pyPK       ! Å¼f’T  ’T             ¤,~ desk/models.pyPK       ! ·'8³  ³             ¤êÒ desk/notifications.pyPK       ! ´ØÆà%  à%             ¤Ğò desk/operations.pyPK       ! }f™|  |             ¤à desk/phones.pyPK       ! ¬ÑEûĞ!  Ğ!             ¤ˆ desk/releases.pyPK       ! š¨±h)  h)             ¤†= desk/reports.pyPK       ! Øîñj  j             ¤g desk/settings.pyPK       ! ŠOp0  0             ¤³v desk/team.pyPK       !                        ¤† desk/templatetags/__init__.pyPK       ! İÖ‹Ià   à              ¤H† desk/templatetags/cash.pyPK       ! /ƒI™  ™             ¤_‡ desk/urls.pyPK       ! ŠO¡1  1             ¤"“ desk/versioning.pyPK       ! oãÌywÓ  wÓ             ¤ƒ« desk/views.pyPK       ! >îdtG  G             ¤% desk/welcome.pyPK       ! qëli¤   ¤              ¤™– desk/wsgi.pyPK       ! &‚—Ê   Ê   	           ¤g— manage.pyPK       ! àCh…                 ¤X˜ requirements.txtPK       ! mŠ’§  §             ¤&› serve.pyPK       ! öBp–  –             ¤ó´ static/DM-Sans-LICENSE.txtPK       ! _È.ëˆ  ˆ             ¤ÁÆ static/Lucide-LICENSE.txtPK       ! æJÃo>p  >p             ¤€Ó static/app.jsPK       ! •ˆæ  æ             ¤éC static/appearance.jsPK       ! Ü@Rå  å             ¤I static/calendar.jsPK       ! ÷*/7“  “             ¤O static/cash-chart.cssPK       ! üWØU_  _             ¤ÜW static/cash-chart.jsPK       ! +Á¢³  ³             ¤me static/couch-pups.svgPK       ! Âsøì  ì             ¤Sh static/dark.cssPK       ! › ô%  ô%             ¤l€ static/dashboard.cssPK       ! [„ş	  	             ¤’¦ static/daycare-invoice.cssPK       ! Ë6¿BD  D             ¤á¯ static/dm.woff2PK       ! ûx(‰¸  ¸             ¤R@ static/dropdowns.jsPK       ! ¯¥6  ¥6             ¤;_ static/finance.cssPK       ! ¿Y2y  y             ¤– static/finance.jsPK       ! ¯¦ãı'  '             ¤¸¨ static/icons.svgPK       ! öÃ+oÂ  Â             ¤Ğ static/maintenance.cssPK       ! ÆÀ¾  ¾             ¤÷Ñ static/maintenance.jsPK       ! ­0©û  û             ¤èÔ static/notifications.cssPK       ! d-çñ"  ñ"             ¤á static/notifications.jsPK       ! ò‹Ûeñ  ñ             ¤? static/period-picker.jsPK       ! fn“w<  w<             ¤e static/pickers.jsPK       ! 0váôR  R             ¤P static/record-dialog.jsPK       ! xu.|š  |š             ¤’f static/style.cssPK       ! 8óP½T  T             ¤< templates/appearance.htmlPK       ! ¸ùÒf               ¤Ç templates/avatar.htmlPK       ! ·*  *             ¤ templates/base.htmlPK       ! Ğåo  o             ¤\ templates/boarding_payment.htmlPK       ! 0,)´u  u             ¤ templates/booking_dogs.htmlPK       ! Kµ÷Ş.  .             ¤¶  templates/bookingrows.htmlPK       ! ®/6À{   {              ¤& templates/calendar.htmlPK       ! Œ@´YÄ  Ä             ¤Ì& templates/care.htmlPK       ! ”;Dk   k              ¤Á< templates/cash_assets.htmlPK       ! KFGË(  (             ¤d= templates/cash_chart.htmlPK       ! ¶Ø‡S  S             ¤Ã@ templates/cash_plot.htmlPK       ! LmUBÃ  Ã             ¤LI templates/chart_types.htmlPK       ! ÚƒiÊB
   B
-             ¤Ç templates/checkout.htmlPK       ! ±­½R  R             ¤> templates/confirmations.htmlPK       ! ƒ»2×   ×              ¤Ê templates/customize.htmlPK       ! 7œ{„³  ³             ¤× templates/daily_updates.htmlPK       ! 8'Æ”               ¤Ä templates/dashboard_form.htmlPK       ! ˜š/±i  i             ¤ templates/daycare_accounts.htmlPK       ! ë0½ø  ø             ¤¹# templates/daycare_dates.htmlPK       ! 	½ub¯	  ¯	             ¤ë& templates/daycare_invoice.htmlPK       ! h”nÉ¡
+             ¤GK templates/checkout.htmlPK       ! ±­½R  R             ¤¾U templates/confirmations.htmlPK       ! Óÿ¤D×   ×              ¤JY templates/customize.htmlPK       ! 7œ{„³  ³             ¤WZ templates/daily_updates.htmlPK       ! 6ŒlZM  M             ¤D\ templates/dashboard_form.htmlPK       ! ˜š/±i  i             ¤Ìb templates/daycare_accounts.htmlPK       ! ë0½ø  ø             ¤rg templates/daycare_dates.htmlPK       ! 	½ub¯	  ¯	             ¤¤j templates/daycare_invoice.htmlPK       ! h”nÉ¡
   ¡
-             ¤Ö0 templates/daycare_payment.htmlPK       ! Œ|Ñy|  |             ¤³; templates/daycare_receipt.htmlPK       ! (şsí	  í	             ¤kB templates/directory.htmlPK       ! À‹“ÂÔ  Ô             ¤L templates/dog.htmlPK       ! ù©Ä§  §             ¤’Z templates/dog_owner.htmlPK       ! Jw_Ú  Ú             ¤o` templates/edit.htmlPK       ! ”'ğ6  6             ¤zp templates/entries.htmlPK       ! HìÄá  á             ¤äs templates/fee-row.htmlPK       ! âDdğ  ğ             ¤ùu templates/fields.htmlPK       ! ­Á’­I   I              ¤z templates/finance.htmlPK       ! m</ûx
-  x
-              ¤™š templates/financial_summary.htmlPK       ! S:…Ê	  Ê	             ¤O¥ templates/forecast.htmlPK       ! 8İJ…ƒ  ƒ             ¤N¯ templates/health.htmlPK       ! 2æLÙ  Ù             ¤´ templates/home.htmlPK       !  ıFRX   X              ¤Ï templates/icon.htmlPK       ! 
-+\c  c             ¤—Ï templates/install_update.htmlPK       ! àCş               ¤5Ò templates/intake.htmlPK       ! ­ãp  p             ¤‚Ô templates/invites.htmlPK       ! =©hÎ  Î             ¤&Ø templates/invoice.htmlPK       ! <NİJ6  6             ¤(à templates/join.htmlPK       ! DO-®   ®              ¤â templates/list_controls.htmlPK       ! ¯z{‰R  R             ¤wã templates/login.htmlPK       ! ”ÿ©"¡  ¡             ¤ûå templates/maintenance.htmlPK       ! }ûbÇ  Ç             ¤Ôö templates/meet_action.htmlPK       ! Ë¹9‘C  C             ¤Óø templates/meeting.htmlPK       ! –gş5   5              ¤Jı templates/methods.htmlPK       ! ˜w"è   è              ¤³ı templates/money_base.htmlPK       ! `1»+ô  ô             ¤Òş templates/month.htmlPK       ! ¢¨Kàr   r              ¤ø templates/nav.htmlPK       ! [Ü±ìN  N             ¤š templates/new.htmlPK       ! É;ã  ã  "           ¤ templates/notification_button.htmlPK       ! ‹òë    !           ¤; templates/notification_panel.htmlPK       ! ñà½&  &             ¤‘  templates/notifications.htmlPK       ! #VÛ¦Â  Â             ¤ñ% templates/owner.htmlPK       ! @fæâ(  (             ¤å4 templates/owner_credit.htmlPK       ! wô½Âf  f             ¤F< templates/owner_dialog.htmlPK       ! šŠ£u  u             ¤å> templates/payments.htmlPK       ! _íV  V             ¤P templates/period_picker.htmlPK       ! r[l±ê   ê               ¤T templates/personal_settings.htmlPK       ! å´×õ  õ             ¤GU templates/preview_dialog.htmlPK       ! vÿÓàæ  æ             ¤wW templates/profile_fields.htmlPK       ! .×jî   î              ¤˜Z templates/public.htmlPK       ! :âë±  ±             ¤¹[ templates/quote.htmlPK       ! §ÇÒKG  G             ¤œ_ templates/ranked_amounts.htmlPK       ! d—ÅB4  4             ¤b templates/receipt_link.htmlPK       ! †°¢e‘  ‘             ¤‹c templates/record.htmlPK       ! ûÂlu
+             ¤t templates/daycare_payment.htmlPK       ! Œ|Ñy|  |             ¤l templates/daycare_receipt.htmlPK       ! (şsí	  í	             ¤$† templates/directory.htmlPK       ! À‹“ÂÔ  Ô             ¤G templates/dog.htmlPK       ! ù©Ä§  §             ¤K templates/dog_owner.htmlPK       ! Jw_Ú  Ú             ¤(¤ templates/edit.htmlPK       ! ”'ğ6  6             ¤3´ templates/entries.htmlPK       ! HìÄá  á             ¤· templates/fee-row.htmlPK       ! âDdğ  ğ             ¤²¹ templates/fields.htmlPK       ! ­Á’­I   I              ¤Õ½ templates/finance.htmlPK       ! Óã¼Xè  è              ¤RŞ templates/financial_summary.htmlPK       ! S:…Ê	  Ê	             ¤xî templates/forecast.htmlPK       ! 8İJ…ƒ  ƒ             ¤wø templates/health.htmlPK       ! S5¨8Ù  Ù             ¤-ı templates/home.htmlPK       !  ıFRX   X              ¤7 templates/icon.htmlPK       ! 
++\c  c             ¤À templates/install_update.htmlPK       ! àCş               ¤^ templates/intake.htmlPK       ! ­ãp  p             ¤« templates/invites.htmlPK       ! =©hÎ  Î             ¤O! templates/invoice.htmlPK       ! <NİJ6  6             ¤Q) templates/join.htmlPK       ! DO-®   ®              ¤¸+ templates/list_controls.htmlPK       ! ¯z{‰R  R             ¤ , templates/login.htmlPK       ! ”ÿ©"¡  ¡             ¤$/ templates/maintenance.htmlPK       ! }ûbÇ  Ç             ¤ı? templates/meet_action.htmlPK       ! Ë¹9‘C  C             ¤üA templates/meeting.htmlPK       ! –gş5   5              ¤sF templates/methods.htmlPK       ! –YÑßé   é              ¤ÜF templates/money_base.htmlPK       ! `1»+ô  ô             ¤üG templates/month.htmlPK       ! ¢¨Kàr   r              ¤"a templates/nav.htmlPK       ! [Ü±ìN  N             ¤Äa templates/new.htmlPK       ! É;ã  ã  "           ¤Bd templates/notification_button.htmlPK       ! ‹òë    !           ¤ef templates/notification_panel.htmlPK       ! ñà½&  &             ¤»i templates/notifications.htmlPK       ! #VÛ¦Â  Â             ¤o templates/owner.htmlPK       ! @fæâ(  (             ¤~ templates/owner_credit.htmlPK       ! wô½Âf  f             ¤p… templates/owner_dialog.htmlPK       ! šŠ£u  u             ¤ˆ templates/payments.htmlPK       ! _íV  V             ¤¹™ templates/period_picker.htmlPK       ! r[l±ê   ê               ¤I templates/personal_settings.htmlPK       ! å´×õ  õ             ¤q templates/preview_dialog.htmlPK       ! vÿÓàæ  æ             ¤¡  templates/profile_fields.htmlPK       ! .×jî   î              ¤Â£ templates/public.htmlPK       ! :âë±  ±             ¤ã¤ templates/quote.htmlPK       ! §ÇÒKG  G             ¤Æ¨ templates/ranked_amounts.htmlPK       ! d—ÅB4  4             ¤H« templates/receipt_link.htmlPK       ! †°¢e‘  ‘             ¤µ¬ templates/record.htmlPK       ! ûÂlu
   
-             ¤Of templates/record_payment.htmlPK       ! SÿkŒ  Œ             ¤”h templates/revenue.htmlPK       ! '+Y  Y             ¤Tt templates/security.htmlPK       ! ‹¥¢N  N             ¤âx templates/settings.htmlPK       ! ÅbßÒC  C             ¤e templates/setup.htmlPK       ! 1&D               ¤Ú† templates/stay.htmlPK       ! Õ²aÁ  Á             ¤” templates/team.htmlPK       ! 	N¾WR   R               ¤  templates/transaction_total.htmlPK       ! Ò“ãª«	  «	             ¤‘  templates/upcoming.htmlPK       ! ;@búô   ô              ¤qª templates/verify.htmlPK       ! d¥R   R              ¤˜« templates/warnings.htmlPK       ! U]“q¦  ¦             ¤¬ templates/welcome.htmlPK    ˜ ˜ ]*  ù»   
+             ¤y¯ templates/record_payment.htmlPK       ! é˜¿«İ  İ             ¤¾± templates/revenue.htmlPK       ! '+Y  Y             ¤Ï¿ templates/security.htmlPK       ! A¶5ìM  M             ¤]Ä templates/settings.htmlPK       ! Q>ñß’  ’             ¤ßÌ templates/setup.htmlPK       ! 1&D               ¤£Ò templates/stay.htmlPK       ! Õ²aÁ  Á             ¤Øß templates/team.htmlPK       ! 	N¾WR   R               ¤Êë templates/transaction_total.htmlPK       ! Ò“ãª«	  «	             ¤Zì templates/upcoming.htmlPK       ! ;@búô   ô              ¤:ö templates/verify.htmlPK       ! d¥R   R              ¤a÷ templates/warnings.htmlPK       ! U]“q¦  ¦             ¤è÷ templates/welcome.htmlPK    š š ú*  Â	   
