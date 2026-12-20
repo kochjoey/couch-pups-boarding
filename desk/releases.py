@@ -63,9 +63,23 @@ def message(tag, digest):
     return f"{PRODUCT} {tag} {digest}\n".encode("ascii")
 
 
+def verifier():
+    # Use the trust roots shipped in the pinned dependency. The system user
+    # may have no writable home directory or access to the internet.
+    from importlib.resources import files
+
+    from sigstore.models import TrustedRoot
+    from sigstore.verify import Verifier
+
+    root = files("sigstore").joinpath(
+        "_store", "https%3A%2F%2Ftuf-repo-cdn.sigstore.dev", "trusted_root.json"
+    )
+    return Verifier(trusted_root=TrustedRoot.from_file(str(root)))
+
+
 def verify_proof(payload, signature):
     from sigstore.models import Bundle
-    from sigstore.verify import Verifier, policy
+    from sigstore.verify import policy
 
     identity = f"{REPOSITORY}/.github/workflows/sign.yml@{SIGNER_REVISION}"
     expected = policy.AllOf(
@@ -82,7 +96,7 @@ def verify_proof(payload, signature):
         ]
     )
     proof = Bundle.from_json(signature)
-    Verifier.production(offline=True).verify_artifact(payload, proof, expected)
+    verifier().verify_artifact(payload, proof, expected)
 
 
 def verify(raw):

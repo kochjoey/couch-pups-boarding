@@ -59,6 +59,10 @@ class UpdateTests(TestCase):
         if signature != "test:" + hashlib.sha256(payload).hexdigest():
             raise ValueError
 
+    def test_offline_trust_without_home_directory(self):
+        with patch.dict(os.environ, HOME="/dev/null"):
+            self.assertIsNotNone(releases.verifier())
+
     def test_period_and_failures(self):
         data = self.data
         self.assertEqual(releases.check(data, now=1)["tag"], self.tag)
