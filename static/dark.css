@@ -53,6 +53,7 @@ input::placeholder,textarea::placeholder{color:#95adcc;opacity:1}
 .cal-bar .departure{color:#ffda96}
 .week-dates .today{background:#393223}
 .week-dates .muted{background:var(--paper)}
+.rounds{background:var(--accent-soft)}
 .care-item:hover{background:#ffffff12}
 .care-status{color:#86efda}
 .care-status.skipped{color:var(--amber)}

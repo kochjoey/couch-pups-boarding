@@ -1,6 +1,6 @@
 # Couch Pups Boarding
 
-Self-hosted overnight boarding and daycare for a small business. Django, SQLite and local static assets. No cloud account, email service or API key required. The app uses USD and pounds. Version 0.2.42.
+Self-hosted overnight boarding and daycare for a small business. Django, SQLite and local static assets. No cloud account, email service or API key required. The app uses USD and pounds. Version 0.2.43.
 
 ## Fresh installation
 

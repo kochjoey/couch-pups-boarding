@@ -1,7 +1,5 @@
-# Couch Pups Boarding v0.2.42
+# Couch Pups Boarding v0.2.43
 
-- Administrators can check for signed updates, pause daily checks, and see new versions in the notification bell.
-- Updates can be downloaded from GitHub or uploaded from a signed offline package.
-- Installation verifies the package before restarting. Settings shows local backups and the previous version when rollback is available.
+In dark mode, the Daily care bar now matches the highlighted Dashboard link in the sidebar. Light mode is unchanged.
 
-This release introduces the package updater. Existing installations using the legacy Git tag updater need the one-time host upgrade described in [the installation guide](README.md#signed-github-updates). No database migration is required from v0.2.41.
+No database migration or dependency changes are required from v0.2.42.
