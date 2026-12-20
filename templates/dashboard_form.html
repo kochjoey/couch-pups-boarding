@@ -13,18 +13,18 @@
       <div class="widget" data-key="{{ field.name }}">
         <input type="hidden" name="order" value="{{ field.name }}">
         <label>{{ field }} {{ field.label }}</label>
+        {% if field.name == "rounds" %}
+        <select class="care-style" name="care_style" aria-label="Daily care style">
+          <option value="progress">Progress bars</option>
+          <option value="compact" {% if form.instance.compact_care %}selected{% endif %}>Compact</option>
+        </select>
+        {% endif %}
         <button type="button" class="plain" data-move="-1" aria-label="Move {{ field.label }} up">{% include "icon.html" with i="chevron-left" %}</button>
         <button type="button" class="plain" data-move="1" aria-label="Move {{ field.label }} down">{% include "icon.html" with i="chevron-right" %}</button>
       </div>
       {% endfor %}
     </div>
     <span class="sr-only" role="status"></span>
-    <label class="care-style">Daily care style
-      <select name="care_style">
-        <option value="progress">Progress bars</option>
-        <option value="compact" {% if form.instance.compact_care %}selected{% endif %}>Compact</option>
-      </select>
-    </label>
   </div>
   <div class="actions">
     {% if popup %}<button type="button" class="alt" data-close>Cancel</button>{% else %}<a href="/">Cancel</a>{% endif %}

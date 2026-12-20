@@ -632,6 +632,66 @@ class Workflows(TestCase):
         self.client.post("/dashboard/customize/", {"calendar": "on"})
         self.assertNotContains(self.client.get("/?cash=year"), 'id="financial-summary"')
 
+    def test_dashboard_service_charts_follow_finance_without_cash(self):
+        self.client.post("/dashboard/customize/", {"payments": "on"})
+        stay = Stay.objects.create(
+            start=date(2027, 1, 30),
+            end=date(2027, 2, 3),
+            departure=time(11),
+            status="Checked in",
+            total=300,
+        )
+        stay.dogs.add(self.d)
+        Entry.objects.create(
+            kind="Payment", stay=stay, day=date(2027, 1, 4), amount=300
+        )
+        with patch("desk.views.timezone.localdate", return_value=date(2027, 2, 2)):
+            for unit, expected, first_period in (
+                ("month", [0, 75, 75, 150], [75, 75, 150]),
+                ("year", [300, 225, 75, 300], [150, 0, 150]),
+            ):
+                url = f"/?month=2035-03&cash_date=2027-02&cash={unit}"
+                for method, first_amount in zip(
+                    ("earned", "projected", "total"), first_period, strict=True
+                ):
+                    with self.subTest(unit=unit, method=method):
+                        page = self.client.get(url + "&summary=" + method)
+                        summary = page.context["financial"]
+                        report = self.client.get(
+                            f"/finance/?month=2027-02&range={unit}&view={method}"
+                        )
+                        self.assertEqual(summary["metrics"], report.context["metrics"])
+                        self.assertEqual(
+                            [m["amount"] for m in summary["metrics"]], expected
+                        )
+                        self.assertTrue(summary["has_data"])
+                        self.assertEqual(summary["selected"]["key"], method)
+                        bars = summary["chart"]["bars"]
+                        self.assertEqual(len(bars), 12 if unit == "year" else 4)
+                        self.assertEqual(
+                            sum(b["amount"] for b in bars),
+                            summary["selected"]["amount"],
+                        )
+                        self.assertEqual(bars[0]["amount"], first_amount)
+                        self.assertEqual(bars[-1]["amount"], 0)
+                        self.assertContains(page, 'class="bar-pair"', count=len(bars))
+                        self.assertContains(page, "<polyline ", count=1)
+                        self.assertContains(page, f"/finance/?view={method}&amp;month=")
+                        self.assertContains(
+                            page, f"cash={unit}&amp;summary={method}#financial-summary"
+                        )
+            empty = self.client.get("/?cash_date=2027-01&summary=projected")
+            self.assertContains(empty, "No remaining services this month.")
+            self.assertNotContains(empty, 'class="bar-pair"')
+            fallback = self.client.get("/?cash_date=2027-02&summary=bogus")
+            self.assertEqual(fallback.context["financial"]["selected"]["key"], "cash")
+            self.assertContains(fallback, "No transactions recorded this month.")
+            self.assertContains(fallback, "summary=total#financial-summary")
+        self.client.force_login(User.objects.create_user("team"))
+        self.assertNotContains(
+            self.client.get("/?summary=total"), 'class="summary-metrics"'
+        )
+
     def test_detail_popups_by_role(self):
         stay = self.book()
         stay.notes = "Sample visit"
@@ -1460,7 +1520,7 @@ class Workflows(TestCase):
             )
             self.assertIn(date(2027, 2, 1), jan.context["periods"])
             feb = self.client.get("/finance/?month=2027-02&view=projected")
-            self.assertContains(feb, "Projected revenue by week")
+            self.assertContains(feb, "Remaining projected revenue by week")
             self.assertEqual(
                 (
                     feb.context["received"],
@@ -1490,6 +1550,68 @@ class Workflows(TestCase):
                 (230, 150, 0),
             )
 
+    def test_total_projected_includes_each_service_once_independent_of_cash(self):
+        stay = Stay(
+            start=date(2027, 1, 30),
+            end=date(2027, 2, 4),
+            departure=time(11),
+            status="Checked in",
+        )
+        stay.price(self.biz, 1)
+        stay.save()
+        stay.dogs.add(self.d)
+        Entry.objects.create(
+            day=stay.start, stay=stay, amount=stay.total, tip=10, kind="Payment"
+        )
+        self.assertRedirects(
+            self.client.post("/settings/", {"reporting_method": "total"}),
+            "/settings/#reporting",
+            fetch_redirect_response=False,
+        )
+        with patch("desk.views.timezone.localdate", return_value=date(2027, 2, 2)):
+            feb = self.client.get("/finance/?month=2027-02")
+            self.assertEqual(feb.context["method"], "total")
+            self.assertContains(feb, "Total projected revenue by week")
+            self.assertContains(feb, "$60.00 earned · $120.00 remaining")
+            self.assertEqual(
+                [(m["label"], m["amount"]) for m in feb.context["metrics"]],
+                [
+                    ("Cash received", 0),
+                    ("Earned revenue", 60),
+                    ("Remaining projected revenue", 120),
+                    ("Total projected revenue", 180),
+                ],
+            )
+            (group,) = feb.context["revenue_groups"]
+            self.assertEqual(group["total"], 180)
+            (visit,) = group["visits"]
+            self.assertEqual(visit["total"], 180)
+            annual = self.client.get("/finance/?month=2027-02&range=year&view=total")
+            self.assertContains(annual, "Total projected revenue by month")
+            self.assertEqual(annual.context["received"], 310)
+            self.assertEqual(annual.context["total_projected"], 300)
+            self.assertEqual(
+                [
+                    (g["earned"], g["projected"], g["total"])
+                    for g in annual.context["revenue_groups"]
+                ],
+                [(120, 0, 120), (60, 120, 180)],
+            )
+            cash = self.client.get("/finance/?month=2027-02&view=cash")
+            self.assertEqual(cash.context["method"], "cash")
+            self.assertEqual(cash.context["revenue_groups"], [])
+        for day, earned, remaining in [(1, 0, 180), (3, 120, 60), (4, 180, 0)]:
+            with patch(
+                "desk.views.timezone.localdate", return_value=date(2027, 2, day)
+            ):
+                report = self.client.get("/finance/?month=2027-02&view=projected")
+                self.assertEqual(report.context["earned"], earned)
+                self.assertEqual(report.context["projected"], remaining)
+                self.assertEqual(report.context["total_projected"], 180)
+                self.assertEqual(
+                    sum(g["total"] for g in report.context["revenue_groups"]), remaining
+                )
+
     def test_revenue_holiday_discount_and_fee_across_years(self):
         from .reports import service_charges
 
@@ -1517,6 +1639,7 @@ class Workflows(TestCase):
         for month, expected in [("2026-12", 204), ("2027-01", Decimal("181.25"))]:
             report = self.client.get(f"/finance/?month={month}&range=year&view=earned")
             self.assertEqual(report.context["earned"], expected)
+            self.assertEqual(report.context["total_projected"], expected)
         self.biz.discount = Decimal("13.17")
         self.biz.rate = Decimal("49.99")
         stay.price(self.biz, 2)
@@ -1545,6 +1668,15 @@ class Workflows(TestCase):
                 ),
                 (30, earned, projected),
             )
+            self.assertEqual(report.context["total_projected"], earned + projected)
+        stay.status = "Booked"
+        stay.save()
+        with patch(
+            "desk.views.timezone.localdate", return_value=self.today + timedelta(days=1)
+        ):
+            report = self.client.get(f"/finance/?month={self.today:%Y-%m}&view=total")
+            self.assertEqual(report.context["total_projected"], 0)
+            self.assertContains(report, "No earned or remaining booked services")
 
     def test_upcoming_collections_by_pickup_month(self):
         today = date(2025, 12, 28)

@@ -5,9 +5,17 @@
       <div class="gridlines" aria-hidden="true">{% for tick in chart.ticks %}<i></i>{% endfor %}</div>
       <svg class="cash-lines" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
         <polyline class="source-1" vector-effect="non-scaling-stroke"></polyline>
-        <polyline class="out-color" vector-effect="non-scaling-stroke"></polyline>
+        {% if not chart.single %}<polyline class="out-color" vector-effect="non-scaling-stroke"></polyline>{% endif %}
       </svg>
       {% for bar in chart.bars %}
+      {% if chart.single %}
+      <button type="button" class="bar-pair" aria-pressed="false" aria-label="{{ bar.title }}, {{ service_metric.label }} {{ bar.amount|usd }}"
+              data-title="{{ bar.title }}" data-amount="{{ bar.amount|usd }}" data-earned="{{ bar.earned|usd }}" data-projected="{{ bar.projected|usd }}">
+        <svg aria-hidden="true" width="100%" height="100%">
+          <rect class="source-1" x="20%" width="60%" height="{{ bar.height }}%" rx="3"></rect>
+          <circle class="source-1" cx="50%" cy="{{ bar.height }}%" r="4"></circle>
+        </svg>
+      {% else %}
       <button type="button" class="bar-pair" aria-pressed="false" aria-label="{{ bar.title }}, in {{ bar.received|usd }}, out {{ bar.paid|usd }}, net {{ bar.net|usd }}"
               data-title="{{ bar.title }}" data-in="{{ bar.received|usd }}" data-out="{{ bar.paid|usd }}" data-net="{{ bar.net|usd }}">
         <svg aria-hidden="true" width="100%" height="100%">
@@ -16,6 +24,7 @@
           <circle class="source-1" cx="50%" cy="{{ bar.in_height }}%" r="4"></circle>
           <circle class="out-color" cx="50%" cy="{{ bar.out_height }}%" r="3"></circle>
         </svg>
+      {% endif %}
         <span>{{ bar.label }}</span>
       </button>
       {% endfor %}

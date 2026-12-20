@@ -30,6 +30,7 @@ desk/migrations/0020_system_theme_default.py
 desk/migrations/0021_daily_updates.py
 desk/migrations/0022_dashboard_chart_type.py
 desk/migrations/0023_notification_state.py
+desk/migrations/0024_revenue_report_choices.py
 desk/migrations/__init__.py
 desk/models.py
 desk/notifications.py
@@ -61,6 +62,7 @@ static/dark.css
 static/dashboard.css
 static/daycare-invoice.css
 static/dm.woff2
+static/dropdowns.js
 static/finance.css
 static/finance.js
 static/icons.svg

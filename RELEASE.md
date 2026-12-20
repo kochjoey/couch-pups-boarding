@@ -1,9 +1,9 @@
-# Couch Pups Boarding v0.2.44
+# Couch Pups Boarding v0.2.45
 
-The wider sidebar keeps your profile and sign-out button in view. Menu items fade at the edges as you scroll. The top stays clear until you scroll down.
+Finances now shows Cash received, Earned revenue, Remaining projected revenue and Total projected revenue. The total combines earned and remaining services for the selected month or year. Expand a week or month to see the split and individual bookings.
 
-Select the month on either calendar to jump to another month or year. The dashboard calendar and Financial summary keep their dates independently. Larger arrows and clearer event colors make the calendar easier to scan.
+Existing report preferences keep their meaning. You can choose the new total as your default in Settings under Financial reporting. Saved bookings, payments and prices are unchanged.
 
-Dashboard sections, dog cards and buttons have fewer borders. Keyboard focus remains visible. Dark mode uses consistent colors for links, page actions and buttons inside sections.
+The dashboard Financial summary now shows all four totals. Select any total to change the chart. The hover highlight sits behind the line. Dog cards stay still on hover, and the medication icon has its original orientation. Panels, dialogs and menus use borderless styling across the app.
 
-No database migration or dependency changes are required from v0.2.43.
+Single-choice dropdowns across the app now use the same rounded menu, highlighted selection and checkmark as Customize dashboard. Long lists support keyboard navigation and typing to jump to a choice.

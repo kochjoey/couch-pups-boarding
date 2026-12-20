@@ -11,7 +11,7 @@
 </form>
 <form method="post" class="panel editor outer" id="reporting">{% csrf_token %}
   <h2>Financial reporting</h2>
-  <p>Choose which report opens first in <a href="/finance/">Finances</a>. All three totals stay visible.</p>
+  <p>Choose which report opens first in <a href="/finance/">Finances</a>. All four totals stay visible.</p>
   {{ report_form.reporting_method.label_tag }}{{ report_form.reporting_method.errors }}{{ report_form.reporting_method }}
   <button>Save preference</button>
 </form>

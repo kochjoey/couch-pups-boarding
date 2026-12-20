@@ -352,7 +352,7 @@ for (const form of document.querySelectorAll('.dashboard-form')) {
     if (button.dataset.move === '-1') row.previousElementSibling.before(row);
     else row.nextElementSibling.after(row);
     updateButtons();
-    (button.disabled ? row.querySelector('button:enabled') : button).focus({preventScroll:true});
+    (button.disabled ? row.querySelector('[data-move]:enabled') : button).focus({preventScroll:true});
     row.scrollIntoView({block:'nearest'});
     const position = Array.from(list.children).indexOf(row) + 1;
     form.querySelector('[role=status]').textContent =
@@ -376,7 +376,7 @@ for (const form of document.querySelectorAll('.dashboard-form')) {
 function enhanceRecordForms(root) {
   for (const form of root.querySelectorAll('form.confirm')) {
     form.addEventListener('submit', e => {
-      if (!confirm(form.querySelector('button').textContent.trim() + '?')) e.preventDefault();
+      if (!confirm(form.querySelector('button:not([type=button])').textContent.trim() + '?')) e.preventDefault();
     });
   }
 

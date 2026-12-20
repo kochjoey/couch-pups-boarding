@@ -27,16 +27,15 @@ def slices(groups):
     return parts
 
 
-def cash_chart(first, last, year, buckets):
-    # One pair of bars per month, or per seven-day block starting on the first.
-    peak = max((max(pair) for pair in buckets), default=0)
+def chart_frame(first, last, year, peak):
+    """Use the same calendar buckets and axis for cash and service charts."""
     step = Decimal("0.01")
     if peak:
         quarter = peak / 4
         unit = Decimal(10) ** max(-2, quarter.adjusted())
         step = (quarter / unit).to_integral_value(rounding=ROUND_CEILING) * unit
     bars = []
-    for i, (received, paid) in enumerate(buckets):
+    for i in range(12 if year else (last.day + 6) // 7):
         if year:
             label = first.replace(month=i + 1).strftime("%b")
             title = label
@@ -44,18 +43,41 @@ def cash_chart(first, last, year, buckets):
             start, end = i * 7 + 1, min(i * 7 + 7, last.day)
             label = str(start) if start == end else f"{start}–{end}"
             title = f"{first:%b} {label}"
-        bars.append(
-            dict(
-                label=label,
-                title=title,
-                received=received,
-                paid=paid,
-                net=received - paid,
-                in_height=round(received * 25 / step, 4),
-                out_height=round(paid * 25 / step, 4),
-            )
+        bars.append({"label": label, "title": title})
+    return {"bars": bars, "ticks": [step * i for i in range(4, -1, -1)]}
+
+
+def cash_chart(first, last, year, buckets):
+    chart = chart_frame(first, last, year, max(map(max, buckets)))
+    scale = chart["ticks"][0]
+    for bar, (received, paid) in zip(chart["bars"], buckets, strict=True):
+        bar.update(
+            received=received,
+            paid=paid,
+            net=received - paid,
+            in_height=round(received * 100 / scale, 4),
+            out_height=round(paid * 100 / scale, 4),
         )
-    return dict(bars=bars, ticks=[step * i for i in range(4, -1, -1)])
+    return chart
+
+
+def service_chart(first, last, year, groups, method):
+    chart = chart_frame(first, last, year, max((g[method] for g in groups), default=0))
+    scale = chart["ticks"][0]
+    chart["single"] = True
+    # Keep empty weeks/months in the plot, even if no service fell in them.
+    for bar in chart["bars"]:
+        bar.update(amount=0, height=0, earned=0, projected=0)
+    for group in groups:
+        start = group["start"]
+        index = start.month - 1 if year else (start.day - 1) // 7
+        chart["bars"][index].update(
+            amount=group[method],
+            height=round(group[method] * 100 / scale, 4),
+            earned=group["earned"],
+            projected=group["projected"],
+        )
+    return chart
 
 
 def cash_report(rows, first, last, year):
@@ -132,7 +154,7 @@ def service_charges(stay):
         yield stay.end, fees
 
 
-def revenue_report(bookings, first, last, today, year, method):
+def revenue_report(bookings, first, last, today, year, method, *, include_visits=True):
     """Separate delivered services from remaining booked services by local day."""
     totals = {"earned": Decimal(0), "projected": Decimal(0)}
     groups = {}
@@ -154,13 +176,17 @@ def revenue_report(bookings, first, last, today, year, method):
                 # An unconfirmed past arrival isn't evidence of a service.
                 continue
             totals[key] += amount
-            if key != method:
+            if method != "total" and key != method:
                 continue
             start = day.replace(day=1 if year else 1 + 7 * ((day.day - 1) // 7))
             group = groups.setdefault(
-                start, dict(start=start, total=Decimal(0), visits={})
+                start,
+                dict(start=start, earned=Decimal(0), projected=Decimal(0), visits={}),
             )
-            group["total"] += amount
+            group[key] += amount
+            group["total"] = group["earned"] + group["projected"]
+            if not include_visits:
+                continue
             row = group["visits"].setdefault(
                 stay.pk, dict(stay=stay, first=day, total=Decimal(0))
             )
@@ -175,7 +201,11 @@ def revenue_report(bookings, first, last, today, year, method):
         group["width"] = round(group["total"] * 100 / peak, 3)
         group["visits"] = list(group["visits"].values())
         details.append(group)
-    return dict(**totals, revenue_groups=details)
+    return dict(
+        **totals,
+        total_projected=totals["earned"] + totals["projected"],
+        revenue_groups=details,
+    )
 
 
 def reporting_periods(bookings, periods, year):

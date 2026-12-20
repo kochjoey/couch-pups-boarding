@@ -70,6 +70,7 @@ from .reports import (
     ledger_rows,
     reporting_periods,
     revenue_report,
+    service_chart,
 )
 
 
@@ -283,6 +284,19 @@ def save_chart_type(r):
     return JsonResponse({"chart_type": chart_type})
 
 
+def financial_metrics(report, revenue):
+    amounts = {
+        "cash": report["received"],
+        "earned": revenue["earned"],
+        "projected": revenue["projected"],
+        "total": revenue["total_projected"],
+    }
+    return [
+        dict(key=key, label=label, amount=amounts[key])
+        for key, label in Business.REPORTS
+    ]
+
+
 def dashboard_cash(r, today):
     # Cash navigation and the embedded calendar have independent query parameters.
     year = r.GET.get("cash") == "year"
@@ -305,14 +319,39 @@ def dashboard_cash(r, today):
         .select_related("stay")
         .only("day", "amount", "tip", "kind", "category", "method", "stay__service")
     )
+    report = cash_report(entries, first, last, year)
+    revenue = revenue_report(
+        Stay.objects.only(
+            "start", "end", "status", "service", "rates", "total", "late", "fee"
+        ),
+        first,
+        last,
+        today,
+        year,
+        "total",
+        include_visits=False,
+    )
+    metrics = financial_metrics(report, revenue)
+    method = r.GET.get("summary", "cash")
+    selected_metric = next((m for m in metrics if m["key"] == method), metrics[0])
+    plot = report["chart"]
+    has_data = bool(entries)
+    if selected_metric["key"] != "cash":
+        plot = service_chart(first, last, year, revenue["revenue_groups"], method)
+        has_data = bool(selected_metric["amount"])
     return {
         "first": first,
         "year": year,
         "prev": prev if prev.year >= 1900 else None,
         "following": following if following.year <= 2200 else None,
         "current": first == current,
-        "has_entries": bool(entries),
-        **cash_report(entries, first, last, year),
+        **report,
+        "metrics": metrics,
+        "selected": selected_metric,
+        "earned": revenue["earned"],
+        "projected": revenue["projected"],
+        "has_data": has_data,
+        "chart": plot,
     }
 
 
@@ -1539,15 +1578,7 @@ def finance(r):
     revenue = revenue_report(
         Stay.objects.prefetch_related("dogs"), lo, hi, today, year, method
     )
-    amounts = {
-        "cash": report["received"],
-        "earned": revenue["earned"],
-        "projected": revenue["projected"],
-    }
-    metrics = [
-        dict(key=key, label=label, amount=amounts[key])
-        for key, label in Business.REPORTS
-    ]
+    metrics = financial_metrics(report, revenue)
     if year:
         p["prev"] = p["first"].replace(year=lo.year - 1)
         p["following"] = p["first"].replace(year=lo.year + 1)
@@ -1563,6 +1594,7 @@ def finance(r):
         selected_period=lo,
         method=method,
         metrics=metrics,
+        report_label=dict(Business.REPORTS)[method],
         **revenue,
         forecast=booking_forecast(stays(), today),
         current=lo <= today <= hi,

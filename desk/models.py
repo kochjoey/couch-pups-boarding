@@ -114,8 +114,9 @@ class Business(m.Model):
 
     REPORTS = [
         ("cash", "Cash received"),
-        ("earned", "Revenue earned"),
-        ("projected", "Projected revenue"),
+        ("earned", "Earned revenue"),
+        ("projected", "Remaining projected revenue"),
+        ("total", "Total projected revenue"),
     ]
     reporting_method = m.CharField(
         "Preferred reporting method", max_length=12, choices=REPORTS, default="cash"

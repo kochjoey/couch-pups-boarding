@@ -12,5 +12,5 @@
 <p>Paste the code it prints into the field below. Keep it private. You only need it once.</p>
 </section>
 <label>Setup code<input name="token" type="password" required autocomplete="off"></label>{{ form.as_p }}
-<label>Time zone<select {% if detect %}id="detect"{% endif %} name="zone">{% for zone,name in zones %}<option value="{{ zone }}" {% if zone == request.biz.zone %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+<label for="{% if detect %}detect{% else %}setup-zone{% endif %}">Time zone</label><select id="{% if detect %}detect{% else %}setup-zone{% endif %}" name="zone">{% for zone,name in zones %}<option value="{{ zone }}" {% if zone == request.biz.zone %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>
 <button>Create account</button></form>{% endblock %}

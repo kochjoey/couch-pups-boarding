@@ -2,38 +2,61 @@
 <section id="financial-summary">
   <div class="section outer wrap">
     <h2>Financial summary</h2>
-    <a href="/finance/?view=cash&amp;month={{ first|date:'Y-m' }}&amp;range={{ year|yesno:'year,month' }}">Finances {% include "icon.html" with i="chevron-right" %}</a>
+    <a href="/finance/?view={{ report.selected.key }}&amp;month={{ first|date:'Y-m' }}&amp;range={{ year|yesno:'year,month' }}">Finances {% include "icon.html" with i="chevron-right" %}</a>
   </div>
-  <div class="panel cash-overview" {% if report.has_entries %}data-chart{% endif %}>
+  <div class="panel cash-overview" {% if report.has_data %}data-chart{% endif %}>
     <div class="cash-heading">
       {% with unit=year|yesno:"year,month" %}
       <div class="cash-nav">
-        {% if report.prev %}<a class="btn alt" aria-label="Previous cash flow {{ unit }}" href="{% querystring cash_date=report.prev|date:'Y-m' %}#financial-summary">{% include 'icon.html' with i='chevron-left' %}</a>{% endif %}
+        {% if report.prev %}<a class="btn alt" aria-label="Previous financial summary {{ unit }}" href="{% querystring cash_date=report.prev|date:'Y-m' %}#financial-summary">{% include 'icon.html' with i='chevron-left' %}</a>{% endif %}
         <button type="button" class="plain period-trigger" aria-haspopup="dialog" aria-controls="period-picker" data-param="cash_date" data-anchor="#financial-summary" data-period="{{ first|date:'Y-m' }}" data-unit="{{ unit }}">
           {% if year %}{{ first|date:'Y' }}{% else %}{{ first|date:'F Y' }}{% endif %}
           {% include 'icon.html' with i='chevron-right' %}
         </button>
-        {% if report.following %}<a class="btn alt" aria-label="Next cash flow {{ unit }}" href="{% querystring cash_date=report.following|date:'Y-m' %}#financial-summary">{% include 'icon.html' with i='chevron-right' %}</a>{% endif %}
+        {% if report.following %}<a class="btn alt" aria-label="Next financial summary {{ unit }}" href="{% querystring cash_date=report.following|date:'Y-m' %}#financial-summary">{% include 'icon.html' with i='chevron-right' %}</a>{% endif %}
         {% if not report.current %}<a href="{% querystring cash_date=None %}#financial-summary">This {{ unit }}</a>{% endif %}
       </div>
       {% endwith %}
-      <div class="cash-period" role="group" aria-label="Cash flow period">
+      <div class="cash-period" role="group" aria-label="Financial summary period">
         <a href="{% querystring cash='month' %}#financial-summary" {% if not year %}aria-current="true"{% endif %}>Month</a>
         <a href="{% querystring cash='year' %}#financial-summary" {% if year %}aria-current="true"{% endif %}>Year</a>
       </div>
-      {% if report.has_entries %}{% include 'chart_types.html' %}{% endif %}
+      {% if report.has_data %}{% include 'chart_types.html' %}{% endif %}
     </div>
-    {% if report.has_entries %}
+    <div class="summary-metrics" role="group" aria-label="Choose a financial chart">
+      {% for metric in report.metrics %}
+      <a href="{% querystring summary=metric.key %}#financial-summary"{% if metric.key == report.selected.key %} aria-current="true"{% endif %}>
+        <span>{{ metric.label }}</span>
+        <strong>{{ metric.amount|usd }}</strong>
+      </a>
+      {% endfor %}
+    </div>
+    {% if report.has_data %}
     <div class="cash-layout">
       <div class="cash-totals" aria-live="polite">
         <span data-key="title">{% if year %}Full year{% else %}Full month{% endif %}</span>
+        {% if report.selected.key == "cash" %}
         <strong data-key="net">{{ report.net|usd }}</strong>
         <span>Net cash flow</span>
         <div><i class="cash-dot source-1"></i>Money in <b data-key="in">{{ report.received|usd }}</b></div>
         <div><i class="cash-dot out-color"></i>Money out <b data-key="out">{{ report.paid_out|usd }}</b></div>
+        {% else %}
+        <strong data-key="amount">{{ report.selected.amount|usd }}</strong>
+        <span>{{ report.selected.label }}</span>
+        {% if report.selected.key == "total" %}
+        <div>Earned <b data-key="earned">{{ report.earned|usd }}</b></div>
+        <div>Remaining <b data-key="projected">{{ report.projected|usd }}</b></div>
+        {% elif report.selected.key == "earned" %}
+        <p>Completed nights, daycare and fees by service date.</p>
+        {% else %}
+        <p>Booked services still to come, including prepaid stays.</p>
+        {% endif %}
+        {% endif %}
       </div>
-      {% include "cash_plot.html" with chart=report.chart %}
+      {% include "cash_plot.html" with chart=report.chart service_metric=report.selected %}
     </div>
+    {% elif report.selected.key != "cash" %}
+    <p class="no-cash">No {% if report.selected.key == "earned" %}completed{% elif report.selected.key == "projected" %}remaining{% else %}earned or remaining{% endif %} services this {% if year %}year{% else %}month{% endif %}.</p>
     {% else %}
     <p class="no-cash">No transactions recorded this {% if year %}year{% else %}month{% endif %}.</p>
     {% endif %}

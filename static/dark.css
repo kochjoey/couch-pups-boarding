@@ -19,19 +19,30 @@
   --button-hover:var(--section-action-hover);
 }
 /* Record dialogs contain a page with its own panels. */
-.event-content{--button-fill:initial;--button-hover:initial}
+.event-content{background:inherit;--button-fill:initial;--button-hover:initial}
 a:hover{color:#cbe5ff}
 button:hover,.btn:hover{background:var(--button-hover,var(--action-hover))}
-.alt{background:var(--button-fill,var(--raised));border-color:#405b80}
+.alt{background:var(--button-fill,var(--raised))}
 .alt:hover{background:var(--button-hover,var(--accent-soft))}
 .panel .alt:hover{color:var(--ink)}
 .event:hover,.chosen-dog button:hover{background:var(--accent-soft)}
 .plain,.plain:hover{background:transparent}
-aside,.mobile,.panel,.card,.stats>div,dialog,.picker,.add-event>div,
-.dog-lookup [role=listbox],.upcoming-pages a,
+aside,.mobile,.panel,.card,.stats>div,.picker,.upcoming-pages a,
 [data-day-list] button,[data-day-list] span,.code-row code,
 [data-record-view] form.editor>.actions:last-child{background:var(--surface)}
-:is(#owner-dialog,.modal)::backdrop{background:#030918b8}
+/* Keep titles darker than the dialog body without a divider. */
+:is(#owner-dialog,.modal){background:var(--raised);box-shadow:0 20px 60px #01050e80}
+:is(#owner-dialog,.modal)::backdrop{background:#020713c7}
+.record-header,#dashboard-dialog .section,.notice-top,
+#owner-dialog form>.section,#period-picker>.section{background:var(--surface)}
+/* Extend the heading across the inset dialogs, including their rounded corners. */
+#owner-dialog{--dialog-inset:24px}
+#period-picker{--dialog-inset:18px}
+@media(max-width:590px){#owner-dialog{--dialog-inset:17px}}
+#owner-dialog form>.section,#period-picker>.section{
+  margin-inline:calc(-1 * var(--dialog-inset));margin-top:calc(-1 * var(--dialog-inset));
+  padding:13px var(--dialog-inset)
+}
 nav small{color:#99b0d0}
 nav a,.switcher a,.metrics h3{color:#c9d8ed}
 nav a[aria-current]{color:var(--accent)}
@@ -40,7 +51,7 @@ th,.setup-help,.tabs a,.tag{background:var(--raised);color:var(--muted)}
 em,.notice,.apply-credit,.forecast-total{background:var(--accent-soft);color:#c1dfff;border-color:#365884}
 .tabs a.on,.tabs a:hover,.upcoming-pages a[aria-current],.picker button[aria-pressed],
 .period-options button[aria-pressed=true],#appearance button[aria-pressed=true]{background:var(--button-fill,var(--action));color:white}
-input,select,textarea{background:#0d1a30;border-color:#496386}
+input,select,textarea,.choice-trigger{background:#0d1a30}
 input::placeholder,textarea::placeholder{color:#95adcc;opacity:1}
 .picker button:disabled{color:#8095b3}
 .guide progress{background:var(--raised)}
@@ -49,6 +60,10 @@ input::placeholder,textarea::placeholder{color:#95adcc;opacity:1}
 .editor .hours-warning,.hours-warning,.ledger-amount.negative{color:var(--amber)}
 .hours-warning:not(:empty),.load.warn,.money-icon.amber,#booking-vaccines:not(:empty){
   background:var(--amber-bg);color:var(--amber)
+}
+/* Separate a floating menu from the panel beneath it without an outline. */
+.picker:not(.visit-picker),#notification-panel{
+  background:var(--raised);box-shadow:0 12px 36px #03091866
 }
 /* Keep the same color cues for care, services and calendar events. */
 .avatar,.shadea{background:#52402a}
@@ -73,16 +88,16 @@ input::placeholder,textarea::placeholder{color:#95adcc;opacity:1}
 .week-dates .today{background:#393223}
 .week-dates .muted{background:#21344f}
 .rounds{background:var(--accent-soft)}
-.dashboard .range select,.dashboard .upcoming-pages a:not([aria-current]):not(:hover){background:var(--raised)}
+.dashboard .range :is(select,.choice-trigger),.dashboard .upcoming-pages a:not([aria-current]):not(:hover){background:var(--raised)}
 .care-item:hover{background:#ffffff12}
 .care-status{color:#86efda}
 .care-status.skipped{color:var(--amber)}
 
 /* Financial summaries, ledger and charts. */
-.cash-period,.cash-overview .chart-types,.switcher,.forecast-bar,.rank-row svg{background:var(--paper)}
-.switcher a:hover,.period-nav .period-select:hover,.forecast-month summary:hover,
+.summary-metrics a,.cash-period,.cash-overview .chart-types,.switcher,.forecast-bar,.rank-row svg{background:var(--paper)}
+.summary-metrics a:hover,.switcher a:hover,.period-nav .period-select:hover,.forecast-month summary:hover,
 .forecast-visit:hover,.visit-option:has(:checked),.bar-pair:hover,.bar-pair[aria-pressed=true]{background:var(--accent-soft)}
-.switcher a[aria-current],.cash-period a[aria-current],.chart-types button[aria-pressed=true]{
+.summary-metrics a[aria-current],.switcher a[aria-current],.cash-period a[aria-current],.chart-types button[aria-pressed=true]{
   background:var(--button-fill,var(--action))
 }
 .report-controls>.period-actions .switcher a[aria-current]{color:white}

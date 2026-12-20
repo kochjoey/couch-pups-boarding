@@ -1,4 +1,4 @@
-<form class="switcher chart-types" method="post" action="/finance/chart-type/" role="group" aria-label="Cash flow chart type" hidden>
+<form class="switcher chart-types" method="post" action="/finance/chart-type/" role="group" aria-label="Chart type" hidden>
   {% csrf_token %}
   <button type="button" data-chart-type="bar" aria-pressed="{% if user.dashboard.chart_type == 'line' %}false{% else %}true{% endif %}">Bar</button>
   <button type="button" data-chart-type="line" aria-pressed="{% if user.dashboard.chart_type == 'line' %}true{% else %}false{% endif %}">Line</button>
